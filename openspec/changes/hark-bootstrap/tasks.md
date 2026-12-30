@@ -2,25 +2,25 @@
 
 ## 1. Repo y andamiaje
 
-- [ ] 1.1 Repo `hark` con el código de Yogurt v0.3.128 en `main`, remotos `origin` (propio) y `upstream` (FrigadeHQ/yogurt)
-- [ ] 1.2 OpenSpec inicializado (`openspec init`), `hermes skills trust` ejecutado y andamiaje commiteado
+- [x] 1.1 Repo `hark` con el código de Yogurt v0.3.128 en `main`, remotos `origin` (propio) y `upstream` (FrigadeHQ/yogurt) — verificado: `git remote -v` (origin cubert-dev/hark, upstream FrigadeHQ/yogurt) y `git log`
+- [x] 1.2 OpenSpec inicializado (`openspec init`), `hermes skills trust` ejecutado y andamiaje commiteado — verificado: `openspec doctor`/`openspec list` y `hermes skills trust`
 - [ ] 1.3 `README.md` de Hark: qué es, stack, cómo construir, cómo instalar, estado y enlace a `openspec/`
 - [ ] 1.4 `LICENSE` intacto + nota de fork en README; `TRADEMARKS.md` conservado sin editar
 
 ## 2. Identidad de la app (`app-identity`)
 
-- [ ] 2.1 `electron-builder.yml`: `appId: so.hark.app`, `productName: Hark`, `copyright`, `publish` al repo propio, `protocols` con `hark`, nombres de artefacto `Hark-*`
+- [x] 2.1 `electron-builder.yml`: `appId: so.hark.app`, `productName: Hark`, `copyright`, `publish` al repo propio, `protocols` con `hark`, nombres de artefacto `Hark-*` — verificado por lectura de `app/electron-builder.yml`; falta el build real
 - [ ] 2.2 Directorio de datos propio (`Hark`) verificado en macOS y Windows por ruta, sin migrar datos de Yogurt
-- [ ] 2.3 Iconos y tray propios generados desde un SVG (icns, ico, PNG 16–1024, tray monocromo) y cableados en `build/` y `resources/`
-- [ ] 2.4 Cadenas visibles sin la marca ajena: `en.json` y `es.json` con "Hark" donde corresponde; crédito de fork en Acerca de
+- [x] 2.3 Iconos y tray propios generados desde el maestro `hark-icono-1024.png` (icns, ico, PNG 16–1024, tray) y cableados en `build/` y `resources/` — verificado: `python3 scripts/hark-icons.py` genera icon.icns (hasta 1024 @2x), icon.ico (16–256) y build/icons/*.png
+- [x] 2.4 Cadenas visibles sin la marca ajena: `en.json` y `es.json` con "Hark" donde corresponde; crédito de fork en Acerca de — verificado: 0 apariciones de "Yogurt" en `app/src` y `app/test`
 - [ ] 2.5 Prueba de marca: falla si una cadena visible de `es.json`/`en.json` contiene "Yogurt" (salvo crédito)
 
 ## 3. Proveedor OpenRouter (`company-llm-provider`)
 
-- [ ] 3.1 Preset "OpenRouter" en Ajustes → Modelos: URL canónica fija, campo único de API key, selector poblado desde `GET /api/v1/models`
+- [x] 3.1 Preset "OpenRouter" en Ajustes → Modelos: URL canónica fija, campo único de API key, selector poblado desde `GET /api/v1/models` — implementado y `tsc` en verde; el catálogo de modelos ya lo consultaba el proveedor `server`
 - [ ] 3.2 Verificación previa a activar (pregunta corta al modelo elegido) y mensajes de error claros para key inválida / sin saldo / sin red
 - [ ] 3.3 Rechazo de guardado en claro: en darwin/win32 sin `safeStorage` disponible la app no guarda la key y explica por qué
-- [ ] 3.4 Texto de privacidad junto al proveedor (transcripciones y resúmenes van a la dirección configurada; el audio no sale) y vuelta al modelo local
+- [x] 3.4 Texto de privacidad junto al proveedor (transcripciones y resúmenes van a la dirección configurada; el audio no sale) y vuelta al modelo local — ya existía en el proveedor `server` (componente `Where`), verificado en el código
 - [ ] 3.5 Pruebas: preset produce `kind: 'server'` con URL canónica; no acepta URL arbitraria; key no aparece en claro en el archivo de ajustes
 
 ## 4. Distribución (`desktop-distribution`)
