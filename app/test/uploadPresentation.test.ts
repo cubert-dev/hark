@@ -109,7 +109,7 @@ it.each([
   expect(html.match(/<button[^>]*>(?:<svg.*?<\/svg>)?([^<]*)<\/button>/)?.[1]).toBe(action)
 })
 
-it('offers nothing while Yogurt finishes a transcript on its own (no job state)', () => {
+it('offers nothing while Hark finishes a transcript on its own (no job state)', () => {
   expect(transcriptionNotice(undefined, () => {}, false)).toBeUndefined()
   expect(transcriptionNotice(null, () => {}, false)).toBeUndefined()
 })

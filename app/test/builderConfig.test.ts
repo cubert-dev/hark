@@ -12,7 +12,7 @@ it('declares the companion Bonjour service alongside its Local Network explanati
 })
 
 it('registers yogurt:// links for the Mac app and the Linux AppImage', () => {
-  expect(config).toMatch(/^protocols:\n  - name: Yogurt\n    schemes: \[yogurt\]$/m)
+  expect(config).toMatch(/^protocols:\n  - name: Hark\n    schemes: \[yogurt\]$/m)
 })
 
 it('uninstalling on Windows never deletes the profile: it holds every meeting', () => {
@@ -21,9 +21,9 @@ it('uninstalling on Windows never deletes the profile: it holds every meeting', 
 })
 
 it('Windows and Linux builds have fixed file names, like the Mac one', () => {
-  expect(config).toContain('artifactName: Yogurt-mac-${arch}.${ext}')
-  expect(config).toContain('artifactName: Yogurt-windows-${arch}.${ext}')
-  expect(config).toContain('artifactName: Yogurt-linux-${arch}.${ext}')
+  expect(config).toContain('artifactName: Hark-mac-${arch}.${ext}')
+  expect(config).toContain('artifactName: Hark-windows-${arch}.${ext}')
+  expect(config).toContain('artifactName: Hark-linux-${arch}.${ext}')
 })
 
 it('ships the compact and titled Mac tray templates at both display scales', () => {

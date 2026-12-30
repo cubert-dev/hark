@@ -40,7 +40,7 @@ describe('the MCP server', () => {
     }
     const mac = "A meeting's recording as files on this Mac: one per side (track me: the person's microphone; them: the other side of the call), AAC in .m4a. Gives paths, which apps on this Mac can open."
     const here = await audioText()
-    expect(here).toEqual([expect.stringMatching(/^Yogurt holds the person's meeting notes, transcripts and recordings on this Mac\. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio\./), mac])
+    expect(here).toEqual([expect.stringMatching(/^Hark holds the person's meeting notes, transcripts and recordings on this Mac\. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio\./), mac])
     expect(await audioText('darwin')).toEqual(here)
     for (const p of ['win32', 'linux']) {
       const [instructions, audio] = await audioText(p)
@@ -105,7 +105,7 @@ describe('the MCP server', () => {
     expect(hits[0]).toMatchObject({ meeting_id: older.id, title: 'Budget review' })
     expect(hits[0].snippet).toMatch(/\*\*travel\*\*/i)
   })
-  it('gives each meeting a link that opens it in Yogurt, wherever it names one', async () => {
+  it('gives each meeting a link that opens it in Hark, wherever it names one', async () => {
     const { mcp, older } = setup()
     const link = `yogurt://meeting/${older.id}`
     expect((await json(mcp, 'list_meetings', { query: 'travel' }))[0].link).toBe(link)

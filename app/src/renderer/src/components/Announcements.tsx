@@ -123,7 +123,7 @@ export function Announcements({ covered = false }: { covered?: boolean }) {
   if (visible.dictation && !cleared.current.has('dictation')) cards.push({ id: 'dictation', title: t('Dictate anywhere'), body: t('Talk instead of type in any app.'), action: t('Try dictation'),
     art: <DictationAnnouncementArt shortcut={visible.dictation.shortcut} />, open: () => open('dictation', '/settings/dictation'), dismiss: () => clear('dictation'),
   })
-  if (visible.granola && !cleared.current.has('granola')) cards.push({ id: 'granola', title: t('Use Granola?'), body: t('Connect Granola to bring your meetings into Yogurt.'), action: t('Import now'), art: <ImportAnnouncementArt />,
+  if (visible.granola && !cleared.current.has('granola')) cards.push({ id: 'granola', title: t('Use Granola?'), body: t('Connect Granola to bring your meetings into Hark.'), action: t('Import now'), art: <ImportAnnouncementArt />,
     open: () => open('granola', '/settings/import'), dismiss: () => clear('granola'),
   })
   return <AnnouncementDeck cards={cards} covered={covered} />

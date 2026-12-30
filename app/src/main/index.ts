@@ -1,4 +1,4 @@
-// first: a preview sets itself up before anything below reads how Yogurt was started
+// first: a preview sets itself up before anything below reads how Hark was started
 import './preview'
 import { appIconOf, type AppIcon } from '../shared/appIcon'
 import { isSpoken } from '../shared/spoken'
@@ -97,7 +97,7 @@ import { hookRecordingShortcut } from './recordingShortcut'
 import { hookOpenShortcut } from './openShortcut'
 import { createKeepAwake } from './keepAwake'
 import { setGenericTitles } from './titles'
-import { hideYogurt, installAppMenu } from './appMenu'
+import { hideHark, installAppMenu } from './appMenu'
 import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
 import { createNotesModel } from './notes/model'
 import { createNotesRouter, providerLlm, type SavedNotesAi } from './notesAi/router'
@@ -152,7 +152,7 @@ import type { MeetingCardsRequest, RecordingIndicator, NoteSaveResult, StartResu
 // the transcript's player streams each meeting's audio from here; seeking needs stream support (before ready)
 protocol.registerSchemesAsPrivileged([{ scheme: AUDIO_SCHEME, privileges: { standard: true, secure: true, stream: true } }])
 
-app.setName('Yogurt')
+app.setName('Hark')
 // Windows shows notifications only for an app with this id (the installer's shortcut carries the same one, electron-builder appId)
 if (process.platform === 'win32') app.setAppUserModelId('so.yogurt.app')
 app.setPath('userData', userDataDir())
@@ -170,7 +170,7 @@ process.on('uncaughtException', (err) => console.error('uncaught exception', err
 // Linux on Wayland: once more through XWayland, so the widget and the card can float (display.ts)
 const x11 = x11Relaunch(process.platform, process.argv, process.env, process.execPath)
 /**
- * One Yogurt at a time: a second launch hands its arguments to the running one (second-instance) and quits. It does
+ * One Hark at a time: a second launch hands its arguments to the running one (second-instance) and quits. It does
  * nothing else on the way out (#156: an AI app's --hidden start ran the whole start-up, and wrote its own mcp.pipe).
  */
 const primary = !x11 && app.requestSingleInstanceLock()
@@ -191,13 +191,13 @@ const shareGuard = createShareGuard({ now: () => (isFake() ? fakeNow() : Date.no
 let shareMicChanged = () => {}
 /** test runs: no window on screen, never takes focus from what the person is doing */
 const BACKGROUND = process.env.YOGURT_BACKGROUND === '1'
-/** how this Yogurt started (#147): an AI app's start waits quietly, with no call watching, until the person opens it */
+/** how this Hark started (#147): an AI app's start waits quietly, with no call watching, until the person opens it */
 let quietStart: ReturnType<typeof createQuietStart> | undefined
-/** work a quiet Yogurt waits for before quitting by itself (set once notes and setup exist) */
+/** work a quiet Hark waits for before quitting by itself (set once notes and setup exist) */
 let busyNow = () => !!activeMeeting()
-/** Linux: the program that started Yogurt (an older yogurt-mcp passed only --hidden); elsewhere it costs a process to ask */
+/** Linux: the program that started Hark (an older yogurt-mcp passed only --hidden); elsewhere it costs a process to ask */
 const parentName = () => { if (process.platform !== 'linux') return undefined; try { return readFileSync(`/proc/${process.ppid}/comm`, 'utf8').trim() } catch { return undefined } }
-// an AI app's yogurt-mcp or the login item starting Yogurt while it was still opening (--hidden) brings no window forward
+// an AI app's yogurt-mcp or the login item starting Hark while it was still opening (--hidden) brings no window forward
 app.on('second-instance', (_e, argv) => {
   const link = linkInArgs(argv)
   if (!app.isReady()) { if (link) openLink(link); return }
@@ -207,10 +207,10 @@ app.on('second-instance', (_e, argv) => {
   else if (why === 'ai-app' || why === 'login') quietStart?.startedAgain(why)
   else showMain()
 })
-/** A yogurt:// link was opened (meetingLink.ts); one that arrives before Yogurt has started waits here until it has */
+/** A yogurt:// link was opened (meetingLink.ts); one that arrives before Hark has started waits here until it has */
 let firstLink: string | undefined
 let openLink = (link: string) => { firstLink = link }
-// a Mac sends the link as an event, to a running Yogurt or one it has just started; Windows and Linux pass an argument
+// a Mac sends the link as an event, to a running Hark or one it has just started; Windows and Linux pass an argument
 app.on('open-url', (e, url) => { e.preventDefault(); openLink(url) })
 
 /** Links open in the user's browser, never inside the app window. */
@@ -242,7 +242,7 @@ function createWindow() {
   const place = placeWindow(remember ? loadWindowState(stateFile) : null, screen.getAllDisplays().map((d) => d.workArea), { width: 1100, height: 760, minWidth: 720, minHeight: 520 })
   win = newWindow({
     x: place.x, y: place.y, width: place.width, height: place.height, minWidth: 720, minHeight: 520,
-    title: 'Yogurt',
+    title: 'Hark',
     // Linux takes the dock and Alt+Tab icon from the window itself when no installed .desktop file claims it
     // (an AppImage, or pnpm dev); without one the desktop shows a generic gear
     ...(process.platform === 'linux' ? { icon: linuxWindowIcon() } : {}),
@@ -359,7 +359,7 @@ const wantsWhisper = (): boolean => {
   const s = loadSettings(join(userDataDir(), 'settings.json'))
   return s.asrWhisperWanted === true || needsWhisper(spokenSetting(s), localeOf(s, systemLocale()))
 }
-/** the speech program being timed keeps its pid here: one left running when Yogurt quit mid-timing is ended at the next start */
+/** the speech program being timed keeps its pid here: one left running when Hark quit mid-timing is ended at the next start */
 const timingPid = () => join(userDataDir(), 'speech-timing.pid')
 /** what the speed check found (Windows and Linux) */
 const speedFile = () => join(userDataDir(), 'speech-speed.json')
@@ -414,7 +414,7 @@ function goTo(next: string, resume = false, present = true) {
   quietStart?.opened()
   route = next
   resumeRequested = resume
-  // The card and widget never take focus, so their explicit navigation brings Yogurt forward.
+  // The card and widget never take focus, so their explicit navigation brings Hark forward.
   sendTo({ window: () => win, create: createWindow, present: () => { presented++; presentMain(true) } }, route, resumeRequested, present)
 }
 function openSettings() { goTo('/settings') }
@@ -426,9 +426,9 @@ let refreshCalendarConsumers = () => {}
 /** a call is on (recording or not): the corner never offers Restart then */
 /** fake mode: the System Settings panes the permission steps and Settings would have opened */
 const systemSettings: string[] = []
-/** fake mode: how many times Yogurt would have quit and opened again for a permission */
+/** fake mode: how many times Hark would have quit and opened again for a permission */
 let relaunched = 0
-/** fake mode: how many times Yogurt would have restarted to install a new version */
+/** fake mode: how many times Hark would have restarted to install a new version */
 let updateRestarts = 0
 
 async function readCalendar(...range: Parameters<typeof upcoming>): Promise<CalEvent[]> {
@@ -515,7 +515,7 @@ function startDetection(refreshCalendarLinks: () => void, mics: ReturnType<typeo
     read: async (at, o) => {
       const current = signals
       const reading = await current.read(at, o)
-      // a call seen protects Yogurt before the card or anything else shows
+      // a call seen protects Hark before the card or anything else shows
       if (signals === current) { readings++; lastReading = reading; shareGuard.call(callOnMic(reading)); await preCall.tick(reading) }
       return reading
     }, now, active: activeMeeting, bindApp: bindMeetingApp,
@@ -721,7 +721,7 @@ function startDetection(refreshCalendarLinks: () => void, mics: ReturnType<typeo
   })
   recordingControls = { start: startNotes, pause: pauseRecording }
   ipcMain.handle('meetings:retry-stop-save', (_e, id: unknown) => isId(id) && retryStopSave(id))
-  // the menu bar: open, new note or stop, quit; Yogurt stays there with its window closed
+  // the menu bar: open, new note or stop, quit; Hark stays there with its window closed
   const tray = createTray({
     show: !BACKGROUND, visible: visibility.showInMenuBar, showNextMeeting: preferences.showNextMeeting,
     recordingIndicatorVisible: () => recordingIndicator !== 'off',
@@ -762,12 +762,12 @@ function startDetection(refreshCalendarLinks: () => void, mics: ReturnType<typeo
     widget.visibilityChanged()
     tray.refresh()
   }
-  // cheap, and only while Yogurt runs; more often while recording, so the end of a quiet call is noticed promptly
+  // cheap, and only while Hark runs; more often while recording, so the end of a quiet call is noticed promptly
   let timer: NodeJS.Timeout | undefined
   const watchRound = async () => {
     const before = readings
     await quietStart!.detect(() => watcher.tick())
-    // hide when sharing reads the mic itself when call detection is off (or Yogurt started quietly)
+    // hide when sharing reads the mic itself when call detection is off (or Hark started quietly)
     if (readings === before && shareGuard.wanted()) shareGuard.call(callOnMic(await signals.read(now(), { micOnly: true })))
   }
   const watchLoop = () => { timer = setTimeout(() => { void watchRound().catch((e) => console.error('detect failed', e)).finally(watchLoop) }, watchEveryMs(!!activeMeeting())) }
@@ -820,11 +820,11 @@ app.whenReady().then(() => {
   const updateAppIcon = hookAppIcon({ show: !BACKGROUND, appIcon: () => appIcon, os: process.platform })
   appIconChanged = value => { appIcon = value; updateAppIcon() }
   console.info('APP', `trusting ${systemCerts} certificates from the system on top of the built-in ones`)
-  // #147: which start this was (login, an AI app, an update, the person), so a log says what opened Yogurt
+  // #147: which start this was (login, an AI app, an update, the person), so a log says what opened Hark
   const started = startReason({ argv: process.argv, env: process.env, parent: parentName(), openedAtLogin: openedAtLogin() })
   console.info('APP', `started by=${started} args=${startArgs(process.argv)}`)
-  // #147: the person quit Yogurt, so an AI app (an older yogurt-mcp) doesn't start it until they open it themselves
-  if (startedAfterQuit(userDataDir(), started)) { console.info('APP the person quit Yogurt: not starting for an AI app'); app.quit(); return }
+  // #147: the person quit Hark, so an AI app (an older yogurt-mcp) doesn't start it until they open it themselves
+  if (startedAfterQuit(userDataDir(), started)) { console.info('APP the person quit Hark: not starting for an AI app'); app.quit(); return }
   app.on('will-quit', () => quitting(userDataDir()))
   quietStart = createQuietStart({ reason: started, quit: () => app.quit(), busy: () => busyNow() })
   // GNOME shows the dock icon only from an installed desktop file; an AppImage or pnpm dev has none (test runs leave the home folder alone)
@@ -847,14 +847,14 @@ app.whenReady().then(() => {
   // the theme picked in Settings; the system's when none
   nativeTheme.themeSource = settings.theme ?? 'system'
   shareGuard.setting(settings.hideWhenSharing === true)
-  // a recording protects Yogurt at once, before its pill or notch shows
+  // a recording protects Hark at once, before its pill or notch shows
   const recordingNow = () => shareGuard.recording(!!activeMeeting())
   onMeetingStart(recordingNow); onMeetingStop(recordingNow)
   setLanguage(localeOf(settings, systemLocale()))
-  updateMainMenu = installAppMenu(() => win, showMain, process.platform, () => hideYogurt({
+  updateMainMenu = installAppMenu(() => win, showMain, process.platform, () => hideHark({
     pill: () => pillInBackground(), windows: () => BrowserWindow.getAllWindows(), isPill: (w) => isPillWindow(w), appHide: () => app.hide(),
   }), openSettings)
-  // the interface language's generic titles, so one Yogurt gave in that language is known as generic
+  // the interface language's generic titles, so one Hark gave in that language is known as generic
   const generic = () => setGenericTitles({ meeting: t('Meeting'), appCall: t('{app} call', { app: '\u0000' }) })
   generic()
   onLanguage(generic)
@@ -867,7 +867,7 @@ app.whenReady().then(() => {
     updateWidgetVisibility()
     if (availabilityChanged) win?.webContents.send('settings:notch-available', !!notch)
   })
-  // a moved or reinstalled Yogurt loses its login item: put it back if the person wanted it
+  // a moved or reinstalled Hark loses its login item: put it back if the person wanted it
   if (!isFake()) syncLoginItem(settings.openAtLogin)
   // Windows and Linux: the calendar is a pasted private calendar address, kept sealed with the system keychain
   // a Mac: the same links, next to its own calendars (Settings → Calendars → Add a calendar link)
@@ -1690,8 +1690,8 @@ app.whenReady().then(() => {
       const flushed = await flushRenderer()
       const saved = notes.retryDrafts()
       if (!flushed || !saved) {
-        const options = { type: 'warning' as const, title: t("Yogurt couldn't finish saving"),
-          message: t("Yogurt couldn't finish saving"), detail: t('Return to your notes to try again. Quitting now may discard your latest changes.'),
+        const options = { type: 'warning' as const, title: t("Hark couldn't finish saving"),
+          message: t("Hark couldn't finish saving"), detail: t('Return to your notes to try again. Quitting now may discard your latest changes.'),
           buttons: [t('Return to notes'), t('Quit without saving')], defaultId: 0, cancelId: 0, noLink: true }
         const answer = win && !win.isDestroyed() ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options)
         if (answer.response !== 1) {
@@ -1817,7 +1817,7 @@ app.whenReady().then(() => {
   ipcMain.handle('meetings:restore', (_e, id: unknown) => { restoreMeeting(id) })
   ipcMain.handle('meetings:trashed', () => store.trashed())
   ipcMain.handle('meetings:empty-trash', () => emptyTrash({ store, remove: removeForGood }))
-  // a meeting in the Trash for 30 days goes for good: at launch, and twice a day for a Yogurt that stays open
+  // a meeting in the Trash for 30 days goes for good: at launch, and twice a day for a Hark that stays open
   const purge = () => void purgeTrash({ store, remove: removeForGood })
   purge(); setInterval(purge, 12 * 60 * 60 * 1000).unref()
   const tidyPrepared = () => {
@@ -2007,12 +2007,12 @@ app.whenReady().then(() => {
       } : undefined,
     } : undefined })
     .catch((err) => console.warn("couldn't start looking for new versions", err))
-  // the Dock icon, or opening Yogurt again (Spotlight, Applications, Finder) with no Dock or menu bar icon: the main window,
+  // the Dock icon, or opening Hark again (Spotlight, Applications, Finder) with no Dock or menu bar icon: the main window,
   // even while the widget is up or after its window was closed
   app.on('activate', showMain)
 })
 
-// Yogurt lives on in the menu bar / notification area with no window, so it still notices calls; Quit is in its menu.
-// The listener must stay (without one Electron quits by itself). Quitting here on Windows ended a Yogurt started at
+// Hark lives on in the menu bar / notification area with no window, so it still notices calls; Quit is in its menu.
+// The listener must stay (without one Electron quits by itself). Quitting here on Windows ended a Hark started at
 // login: its main window never opened, so clicking "Take notes" on the call card closed its only window and quit.
 app.on('window-all-closed', () => {})

@@ -13,7 +13,7 @@ import { TRASH_DAYS } from '../../../shared/trash'
 import { detailFor, sectionFor, sections } from '../settingsSections'
 import { BETA_FEATURES } from '../../../shared/beta'
 import { ImportSettings } from '../components/GranolaImport'
-import { AboutYogurt } from '../components/AboutYogurt'
+import { AboutHark } from '../components/AboutHark'
 import { retryToast, toasts } from '../components/TrashToast'
 import { LoadingContent } from '../components/LoadingContent'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
@@ -46,9 +46,9 @@ export function NextMeetingSetting({ visible, on, onChange }: { visible: boolean
     <div className="settings-row-copy">
       <SettingsLabel htmlFor="settings-next-meeting" className="settings-label">{t('Show the next meeting')}</SettingsLabel>
       <SettingsInfo id="next-meeting-description">{osWords({
-        mac: t('Beside the Yogurt icon in the menu bar.'),
-        windows: t('In the tooltip of the Yogurt icon in the notification area.'),
-        linux: t('In the tooltip of the Yogurt icon in the tray.'),
+        mac: t('Beside the Hark icon in the menu bar.'),
+        windows: t('In the tooltip of the Hark icon in the notification area.'),
+        linux: t('In the tooltip of the Hark icon in the tray.'),
       })}</SettingsInfo>
     </div>
     <SettingsToggle id="settings-next-meeting" role="switch" aria-checked={on} aria-describedby="next-meeting-description" onClick={() => onChange(!on)} className="settings-toggle">
@@ -60,7 +60,7 @@ export function NextMeetingSetting({ visible, on, onChange }: { visible: boolean
 const THEMES = () => [['system', osWords({ mac: t('Match my Mac'), windows: t('Match Windows'), linux: t('Match my system') })], ['light', t('Light')], ['dark', t('Dark')]] as const
 const loginLabel = () => t('Open at login')
 // Each platform keeps its own words for the app icon.
-const trayLabel = () => window.yogurt.os === 'win32' ? t('Show Yogurt in the notification area') : t('Show Yogurt in the tray')
+const trayLabel = () => window.yogurt.os === 'win32' ? t('Show Hark in the notification area') : t('Show Hark in the tray')
 
 const settingsRetried = new EventTarget()
 
@@ -167,7 +167,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
     setPrefs(await window.yogurt.settings.get())
   }
 
-  const permissions = (kinds: PermissionKind[], heading = t('What Yogurt can use')) => {
+  const permissions = (kinds: PermissionKind[], heading = t('What Hark can use')) => {
     const supported = supportedKinds(window.yogurt.capabilities).filter(k => kinds.includes(k))
     return supported.length > 0 && <>
       {heading && <h2 className="settings-section-heading">{heading}</h2>}
@@ -181,8 +181,8 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
   const detectionOff = prefs?.detectMeetingsAutomatically === false
   const transcriptionTiming = prefs?.transcriptionTiming ?? 'live'
   const summaryTiming = prefs?.summaryTiming ?? 'after-call'
-  const transcriptionDescription = transcriptionTiming === 'live' ? t('Yogurt transcribes while you record.') : transcriptionTiming === 'after-call' ? t('Yogurt transcribes after you stop recording.') : t('You can transcribe each call when you are ready.')
-  const summaryDescription = prefs?.notesModelRemoved ? t('Yogurt doesn’t write summaries.') : summaryTiming === 'after-call' ? t('Yogurt writes a summary when the transcript is ready.') : t('You can generate each summary when you are ready.')
+  const transcriptionDescription = transcriptionTiming === 'live' ? t('Hark transcribes while you record.') : transcriptionTiming === 'after-call' ? t('Hark transcribes after you stop recording.') : t('You can transcribe each call when you are ready.')
+  const summaryDescription = prefs?.notesModelRemoved ? t('Hark doesn’t write summaries.') : summaryTiming === 'after-call' ? t('Hark writes a summary when the transcript is ready.') : t('You can generate each summary when you are ready.')
   const detectionOffText = t('Automatic meeting detection is off.')
   const heading = useRef<HTMLHeadingElement>(null)
   const previousPage = useRef(focus)
@@ -233,7 +233,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
           <div className="settings-group">
             <div className="settings-row">
               <div className="settings-row-copy">
-                <SettingsLabel htmlFor="recording-credit" className="settings-label">{t('Add “{credit}”', { credit: t('Recorded with {app}', { app: 'Yogurt' }) })}</SettingsLabel>
+                <SettingsLabel htmlFor="recording-credit" className="settings-label">{t('Add “{credit}”', { credit: t('Recorded with {app}', { app: 'Hark' }) })}</SettingsLabel>
                 <p id="recording-credit-description" className="settings-description">{t('On copied summaries and downloaded copies.')}</p>
               </div>
               <SettingsToggle id="recording-credit" role="switch" aria-checked={prefs?.includeRecordingCredit ?? true} aria-describedby="recording-credit-description"
@@ -262,7 +262,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
               <div className="settings-row">
                 <div className="settings-row-copy">
                   <SettingsLabel htmlFor="settings-name" className="settings-label">{t('Your name')}</SettingsLabel>
-                  <SettingsInfo>{t('Helps Yogurt tell which speaker is you and spell your name right.')}</SettingsInfo>
+                  <SettingsInfo>{t('Helps Hark tell which speaker is you and spell your name right.')}</SettingsInfo>
                 </div>
                 <input aria-labelledby="settings-name-label" id="settings-name" data-testid="settings-name" disabled={general.busy('settings-name-retry')} value={name} maxLength={80} autoComplete="name" spellCheck={false}
                   onChange={(e) => setName(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
@@ -299,8 +299,8 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
           <div className="settings-group"><LoadingContent pending={!prefs}>
             {onMac() ? <div className="settings-row">
               <div className="settings-row-copy">
-                <SettingsLabel htmlFor="settings-visibility" className="settings-label">{t('Show Yogurt in')}</SettingsLabel>
-                {prefs?.appVisibility === 'none' && <SettingsInfo id="settings-visibility-description">{t('To bring Yogurt back, open it from Spotlight or Applications, or use the Open Yogurt shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.')}</SettingsInfo>}
+                <SettingsLabel htmlFor="settings-visibility" className="settings-label">{t('Show Hark in')}</SettingsLabel>
+                {prefs?.appVisibility === 'none' && <SettingsInfo id="settings-visibility-description">{t('To bring Hark back, open it from Spotlight or Applications, or use the Open Hark shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.')}</SettingsInfo>}
               </div>
               <SettingsSelect id="settings-visibility" data-testid="settings-visibility" value={prefs?.appVisibility ?? 'both'} disabled={!prefs}
                   aria-describedby={prefs?.appVisibility === 'none' ? 'settings-visibility-description' : undefined}
@@ -327,7 +327,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
               <div className="settings-row-copy">
                 <SettingsLabel htmlFor="recording-indicator" className="settings-label">{t('Recording indicator')}</SettingsLabel>
                 {hasNotch && notchOpen && <SettingsInfo id="recording-indicator-notch-info">{t('The Notch option uses your MacBook’s built-in screen.')}</SettingsInfo>}
-                <p id="recording-indicator-description" className="settings-description">{t('Appears only when you’re recording and Yogurt is in the background.')}</p>
+                <p id="recording-indicator-description" className="settings-description">{t('Appears only when you’re recording and Hark is in the background.')}</p>
                 {hasNotch && !notchOpen && <p id="recording-indicator-notch-info" className="settings-description">{t('Notch needs your MacBook’s built-in screen open.')}</p>}
               </div>
               <SettingsChoices preview="indicator" id="recording-indicator" data-testid="recording-indicator"
@@ -346,8 +346,8 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
               <div className="settings-row-copy">
                 <SettingsLabel htmlFor="hide-when-sharing" className="settings-label">{t('Hide from screen shares')}</SettingsLabel>
                 <SettingsInfo id="hide-when-sharing-description">{osWords({
-                  mac: t('Works while a call app is using your mic or Yogurt is recording. The menu bar icon hides then too. Screenshots and screen recordings outside calls still show Yogurt.'),
-                  other: t('Works while a call app is using your mic or Yogurt is recording. The notification area icon hides then too. Screenshots and screen recordings outside calls still show Yogurt.'),
+                  mac: t('Works while a call app is using your mic or Hark is recording. The menu bar icon hides then too. Screenshots and screen recordings outside calls still show Hark.'),
+                  other: t('Works while a call app is using your mic or Hark is recording. The notification area icon hides then too. Screenshots and screen recordings outside calls still show Hark.'),
                 })}</SettingsInfo>
               </div>
               <SettingsToggle id="hide-when-sharing" data-testid="hide-when-sharing-toggle" role="switch" aria-checked={!!prefs?.hideWhenSharing} aria-describedby="hide-when-sharing-description"
@@ -365,7 +365,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
             <SettingsDetailLink section="general" detail="keyboard-shortcuts" label={t('Keyboard shortcuts')} description={t('Change recording shortcuts and see all shortcuts.')} value={keys('⌘/')} />
             {(!detail || indexing) && <Updates summary />}
           </div>
-          <AboutYogurt />
+          <AboutHark />
           <p className="settings-description settings-legal">
             <a data-settings-item className="text-action" href="https://yogurt.so/terms" target="_blank" rel="noopener noreferrer">{t('Terms of Service')}</a>
             <a data-settings-item className="text-action" href="https://yogurt.so/privacy" target="_blank" rel="noopener noreferrer">{t('Privacy Policy')}</a>
@@ -416,7 +416,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
             <div className="settings-row" data-testid="settings-speakers-apart">
               <div className="settings-row-copy">
                 <SettingsLabel htmlFor="speakers-apart" className="settings-label">{t('Tell speakers apart')}</SettingsLabel>
-                <SettingsInfo id="speakers-apart-description">{t('For in-person meetings recorded on one microphone. After the meeting, Yogurt tells people apart by their voices and labels them.')}</SettingsInfo>
+                <SettingsInfo id="speakers-apart-description">{t('For in-person meetings recorded on one microphone. After the meeting, Hark tells people apart by their voices and labels them.')}</SettingsInfo>
                 {prefs?.tellSpeakersApart && <VoiceModelStatus />}
               </div>
               <SettingsToggle id="speakers-apart" data-testid="settings-speakers-apart-toggle" role="switch" aria-checked={!!prefs?.tellSpeakersApart} aria-describedby="speakers-apart-description"
@@ -459,7 +459,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
         {page('connections', () => <>
           {permissions(['mic', 'systemAudio', 'accessibility'], '')}
           <div className="settings-group">
-          {window.yogurt.capabilities.calendar && <SettingsDetailLink section="connections" detail="calendars" label={t('Calendars')} description={t('Yogurt reads these calendars and never changes them.')} value={calendar && (calendar === 'error' ? t('Unavailable') : calendar === 'granted' ? t('On') : t('Off'))} />}
+          {window.yogurt.capabilities.calendar && <SettingsDetailLink section="connections" detail="calendars" label={t('Calendars')} description={t('Hark reads these calendars and never changes them.')} value={calendar && (calendar === 'error' ? t('Unavailable') : calendar === 'granted' ? t('On') : t('Off'))} />}
           {(!detail || indexing) && <AiApps summary />}
           </div>
           {(!detail || indexing) && <PhoneSettings />}
@@ -477,7 +477,7 @@ export function Settings({ revision = 0, indexing = false, focus }: { revision?:
             {(!detail || indexing) && <AutoExport summary />}
           </div>
           <p className="settings-privacy">{t("Meetings you remove stay in the Trash for {count} days, then they're deleted for good.", { count: TRASH_DAYS })}</p>
-          <p className="settings-privacy">{t('Yogurt stores your meetings, notes and audio on this computer.')}</p>
+          <p className="settings-privacy">{t('Hark stores your meetings, notes and audio on this computer.')}</p>
         </>)}
         {page('beta', () => <>
           <p data-testid="settings-beta-intro" className="settings-description settings-beta-intro">{t('Try things we’re still working on. They may change or have rough edges.')}</p>
@@ -541,7 +541,7 @@ function NotesModel({ reveal = false }: { reveal?: boolean }) {
       {(setup.notesRestoreFraction !== undefined || downloading) && <p className="settings-description">{setup.notesRestoreFraction !== undefined
         ? t('Getting the smaller model · {progress}', { progress: notesDownloadText(setup).detail }) : notesDownloadText(setup).detail}</p>}
       {setup.notesUpgradeError && <p className="settings-description">{setup.notesUpgradeError}</p>}
-      {failed && <p role="alert" className="settings-description">{t("Yogurt couldn't change the notes model.")}</p>}
+      {failed && <p role="alert" className="settings-description">{t("Hark couldn't change the notes model.")}</p>}
     </div>
     <button data-testid="settings-notes-model-action" className="workspace-button settings-action" aria-busy={busy || setup.notesUpgradeChanging} disabled={busy || setup.notesUpgradeChanging} onClick={() => void act()}>
       {setup.notesUpgradeInstalled ? (busy || setup.notesUpgradeChanging ? t('Removing…') : t('Remove')) : downloading ? t('Skip') : t('Download ({size} GB)', { size: notesUpgradeSize(setup.notesUpgradeBytes) })}
@@ -609,8 +609,8 @@ function Backup({ onImported, heading = true }: { onImported(): void; heading?: 
     if (r.ok) { onImported(); setSaid({ kind: 'imported', added: r.added, skipped: r.skipped }); return }
     const text = {
       cancelled: '', recording: t('You can import once the recording stops.'),
-      newer: t('This backup is from a newer Yogurt. Update Yogurt.'),
-      invalid: t("That file isn't a Yogurt backup."),
+      newer: t('This backup is from a newer Hark. Update Hark.'),
+      invalid: t("That file isn't a Hark backup."),
       failed: t("Couldn't import that backup."),
     }[r.error]
     if (text) setSaid({ kind: 'error', text })
@@ -789,7 +789,7 @@ function AiApps({ heading = true, summary = false }: { heading?: boolean; summar
   )
 }
 
-/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Yogurt once a new version is ready */
+/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Hark once a new version is ready */
 function Updates({ heading = true, summary = false }: { heading?: boolean; summary?: boolean } = {}) {
   const status = useUpdateStatus()
   const blocked = status?.restartBlocked
@@ -797,7 +797,7 @@ function Updates({ heading = true, summary = false }: { heading?: boolean; summa
   const toggle = () => { if (status) return change.save(() => setAutomaticUpdates(!status.on)) }
   const said = status?.available ? {
     idle: '', latest: t('Up to date'), checking: t('Checking for updates…'), error: t("Couldn't check for updates."),
-    downloading: t('Downloading version {version}…', { version: status.next ?? '' }), ready: t('Yogurt {version} is ready', { version: status.next ?? '' }),
+    downloading: t('Downloading version {version}…', { version: status.next ?? '' }), ready: t('Hark {version} is ready', { version: status.next ?? '' }),
   }[status.state] : ''
   if (summary) return <SettingsDetailLink section="general" detail="updates" label={t('Updates')} description={t('View your version and update options.')}
     value={status === null ? t('Unavailable') : status && t('Version {version}', { version: status.version })} />
@@ -808,10 +808,10 @@ function Updates({ heading = true, summary = false }: { heading?: boolean; summa
         {status?.available &&
           <div className="settings-row">
             <div className="settings-row-copy">
-              <span className="settings-label">{t('Update Yogurt automatically')}</span>
+              <span className="settings-label">{t('Update Hark automatically')}</span>
               <SettingsInfo>{t('New versions download in the background and install when you quit.')}</SettingsInfo>
             </div>
-            <SettingsToggle data-testid="updates-toggle" role="switch" aria-checked={status.on} aria-label={t('Update Yogurt automatically')} onClick={toggle} className="settings-toggle">
+            <SettingsToggle data-testid="updates-toggle" role="switch" aria-checked={status.on} aria-label={t('Update Hark automatically')} onClick={toggle} className="settings-toggle">
               <span className="settings-toggle-knob" />
             </SettingsToggle>
           </div>}
@@ -823,7 +823,7 @@ function Updates({ heading = true, summary = false }: { heading?: boolean; summa
             {blocked && <p className="settings-description">{restartReminder(blocked)}</p>}
           </div>
           {status?.state === 'ready' &&
-            <button data-settings-item data-testid="updates-restart" disabled={!!blocked || status.restarting} onClick={restartUpdate} className="workspace-button settings-action primary">{t('Restart Yogurt')}</button>}
+            <button data-settings-item data-testid="updates-restart" disabled={!!blocked || status.restarting} onClick={restartUpdate} className="workspace-button settings-action primary">{t('Restart Hark')}</button>}
           {status?.available && status.on && (status.state === 'idle' || status.state === 'latest' || status.state === 'error') &&
             <button data-settings-item data-testid="updates-check" onClick={() => void window.yogurt.updates.check()} className="workspace-button settings-action">{status.state === 'error' ? t('Try again') : t('Check now')}</button>}
         </div>

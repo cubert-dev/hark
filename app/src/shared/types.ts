@@ -49,7 +49,7 @@ export type MeetingCardsRequest = { limit: number; folder?: string } & (
 )
 
 /** What the window sees of the app: window.yogurt (the preload bridge, contextIsolation on) */
-export type YogurtApi = {
+export type HarkApi = {
   reportRendererError(report: RendererError): void
   platform: NodeJS.Platform
   /** the computer the screens are for: the real one, or in fake mode the one YOGURT_FAKE_PLATFORM pretends to be (shortcut keys follow it) */
@@ -63,7 +63,7 @@ export type YogurtApi = {
   models: {
     list(): Promise<ModelInventory>
     remove(id: string): Promise<RemoveModelResult>
-    /** a model listed as not on this computer: downloaded on its own; false if it is not one Yogurt would use here */
+    /** a model listed as not on this computer: downloaded on its own; false if it is not one Hark would use here */
     download(id: string): Promise<boolean>
   }
   /** Settings → Models → AI model: this computer's model, or another AI the person picked */
@@ -229,7 +229,7 @@ export type YogurtApi = {
     retry(meetingId: string): Promise<import('./sharing').ShareView>
     onProgress(cb: (id: string, phase: 'encrypting' | 'uploading') => void): () => void
     onChange(cb: () => void): () => void
-    /** opens the Mac share menu for the public Yogurt website, anchored in renderer CSS pixels */
+    /** opens the Mac share menu for the public Hark website, anchored in renderer CSS pixels */
     appLink(x: number, y: number): Promise<boolean>
     /** puts the notes or the transcript on the clipboard as text and HTML; nothing: there was nothing to copy */
     copy(meetingId: string, what: 'notes' | 'transcript', side: 'mine' | 'enhanced'): Promise<'copied' | 'nothing' | 'failed'>
@@ -271,7 +271,7 @@ export type YogurtApi = {
     copy(id: string): Promise<boolean>
     remove(id: string): Promise<import('./dictation').Dictation[]>
     clear(): Promise<import('./dictation').Dictation[]>
-    /** Mac: asks for Accessibility so Yogurt can press paste; true once it may */
+    /** Mac: asks for Accessibility so Hark can press paste; true once it may */
     allowPaste(): Promise<boolean>
     pasteExplanation(show: boolean): Promise<import('./dictation').DictationSettings>
     onSettings(fn: () => void): () => void
@@ -430,14 +430,14 @@ export type YogurtApi = {
     addLink(url: string): Promise<{ ok: true; id: string; name: string } | { ok: false; error: 'bad-url' | 'unreachable' | 'not-calendar' | 'public-address' | 'too-big' }>
     removeLink(id: string): Promise<boolean>
   }
-  /** what Yogurt may use: read it, ask for it (the Mac's own prompt), or open its pane of System Settings */
+  /** what Hark may use: read it, ask for it (the Mac's own prompt), or open its pane of System Settings */
   permissions: {
     status(): Promise<PermissionStatus>
     request(kind: PermissionKind): Promise<Access>
     open(kind: PermissionKind): Promise<void>
     accessibilityPanel(show: boolean): void
     dragApplication(): void
-    /** quit and open Yogurt again, for a permission the Mac applies only then; false while recording */
+    /** quit and open Hark again, for a permission the Mac applies only then; false while recording */
     relaunch(): Promise<boolean>
   }
   /** first run: the intro and the questions still to ask (none once answered or put off); home's Finish setup after */
@@ -462,7 +462,7 @@ export type YogurtApi = {
     /** myName: what the person is called in meetings (their Mac's full name, macName, when they never changed it) */
     setMeetingReminders(value: MeetingReminders): Promise<void>
     setDetectMeetingsAutomatically(on: boolean): Promise<void>
-    get(): Promise<{ meetingReminders: MeetingReminders; detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; tellSpeakersApart: boolean; hideWhenSharing: boolean; recordingIndicator: RecordingIndicator; notchAvailable: boolean; /** this Mac has a notch, even while its screen is closed or off */ hasNotch: boolean; appVisibility: AppVisibility; appIcon: AppIcon; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Yogurt's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; /** the notes model was removed in Settings → Models: summaries stay manual */ notesModelRemoved: boolean; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; dictionary: import('./dictionary').DictionaryEntry[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
+    get(): Promise<{ meetingReminders: MeetingReminders; detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; tellSpeakersApart: boolean; hideWhenSharing: boolean; recordingIndicator: RecordingIndicator; notchAvailable: boolean; /** this Mac has a notch, even while its screen is closed or off */ hasNotch: boolean; appVisibility: AppVisibility; appIcon: AppIcon; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Hark's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; /** the notes model was removed in Settings → Models: summaries stay manual */ notesModelRemoved: boolean; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; dictionary: import('./dictionary').DictionaryEntry[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
     /** blank goes back to the Mac's full name */
     setName(name: string): Promise<void>
     setTheme(v: Theme): Promise<void>

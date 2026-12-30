@@ -145,7 +145,7 @@ it('says plainly when a calendar is too big to read, not that it could not be re
  h.get('calendar-link-input').props.onChange({target:{value:'https://example.com/cal.ics'}});h.run()
  h.get('calendar-link-form').props.onSubmit({preventDefault(){}});h.run()
  finish({ok:false,error:'too-big'});await Promise.resolve();await Promise.resolve();h.run()
- expect(h.get('calendar-link-error').props.children).toBe('This calendar is too big for Yogurt to read.')
+ expect(h.get('calendar-link-error').props.children).toBe('This calendar is too big for Hark to read.')
  expect(h.get('calendar-link-error').props.children).not.toContain("couldn't reach")
 })
 it('uses the same keyboard dismissal in setup while keeping its existing extra action',()=>{
@@ -197,7 +197,7 @@ it.each(['win32', 'linux'])('keeps focus on Meetings when an empty calendar form
  expect(settings.focus).toHaveBeenCalledWith({ preventScroll: true })
 })
 it('translates the shorter instruction, validation and privacy line in all locales',()=>{
- for(const {id} of LOCALES){setLanguage(id);for(const key of ['Copy the private iCal address from your calendar settings.','Enter an https:// or webcal:// calendar address.', 'Yogurt saves the address on this computer.','Add a calendar by link',"Calendars from the Mac's Calendar app appear above automatically."]){expect(t(key).trim()).not.toBe('');if(id!=='en')expect(t(key)).not.toBe(key)}}
+ for(const {id} of LOCALES){setLanguage(id);for(const key of ['Copy the private iCal address from your calendar settings.','Enter an https:// or webcal:// calendar address.', 'Hark saves the address on this computer.','Add a calendar by link',"Calendars from the Mac's Calendar app appear above automatically."]){expect(t(key).trim()).not.toBe('');if(id!=='en')expect(t(key)).not.toBe(key)}}
 })
 
 it.each([false,true])('keeps per-calendar controls without a bulk disconnect (link-only %s)',async link=>{

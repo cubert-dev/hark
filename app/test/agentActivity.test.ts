@@ -67,7 +67,7 @@ it('keeps working between tool calls and while writing, stopping only at a termi
     const html = render()
     expect(html).not.toContain('class="chat-step"')
     expect(html).toContain('4.2 sec')
-    expect(html).toContain(status === 'done' ? 'Searched for “paper guide” and found 1 meeting. · 4.2 sec' : status === 'stopped' ? 'Stopped' : 'Yogurt couldn&#x27;t answer that.')
+    expect(html).toContain(status === 'done' ? 'Searched for “paper guide” and found 1 meeting. · 4.2 sec' : status === 'stopped' ? 'Stopped' : 'Hark couldn&#x27;t answer that.')
     expect(html).toContain('role="status"')
   }
   turn.steps = [{ kind: 'summary', title: 'Old saved meeting' }]

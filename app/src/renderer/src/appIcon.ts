@@ -20,6 +20,6 @@ const current = () => chosen
 /** Re-renders when the icon changes */
 export const useAppIcon = () => useSyncExternalStore(subscribe, current, current)
 
-/** The tile on Yogurt's own cards. Dynamic keeps its light and dark tiles; a picked icon is one picture in both. */
+/** The tile on Hark's own cards. Dynamic keeps its light and dark tiles; a picked icon is one picture in both. */
 export const appTile = (icon: AppIcon, dark: boolean): string =>
   icon === 'dynamic' ? dark ? './prompt-icon-dark.png' : tile : appIconImage(icon)

@@ -243,7 +243,7 @@ it.each(['dictation', 'mic', 'recording', 'open'] as const)('keeps %s conflict f
 it('keeps the short mute description and puts the full guidance in Learn more', () => {
   const ui = shortcutHost('mic')
   expect(ui.find('shortcut-hint').props.children).toBe('Works while recording, from any app.')
-  expect(ui.nodes().find(e => e.type === SettingsInfo)?.props.children).toBe('Works while recording, from any app. Choose keys your call app doesn’t use for mute; Yogurt receives them instead.')
+  expect(ui.nodes().find(e => e.type === SettingsInfo)?.props.children).toBe('Works while recording, from any app. Choose keys your call app doesn’t use for mute; Hark receives them instead.')
 })
 
 it.each(['darwin', 'win32'])('keeps the recommended dictation choices on %s under the chevron', async platform => {
@@ -598,7 +598,7 @@ it.each(['dictation', 'mic', 'recording', 'open'] as const)('uses the same taken
   expect(nodes.find(e => e.props['data-testid'] === `${kind}-shortcut-error`)?.props).toMatchObject({ 'aria-hidden': false, children: 'This shortcut is already in use. Pick a different one.' })
 })
 
-it.each(['darwin', 'win32', 'linux'])('offers hiding Yogurt from screen sharing in General, off by default, except on Linux (%s)', async platform => {
+it.each(['darwin', 'win32', 'linux'])('offers hiding Hark from screen sharing in General, off by default, except on Linux (%s)', async platform => {
   const write = vi.fn(async () => {})
   vi.stubGlobal('window', { yogurt: { os: platform, platform, capabilities: {}, settings: { setHideWhenSharing: write } } })
   const settings = host(() => Settings({ focus: 'general/app-behavior' }), [{}, 'notDetermined', { showInMenuBar: true, recordingIndicator: 'pill', hideWhenSharing: false }])
@@ -607,9 +607,9 @@ it.each(['darwin', 'win32', 'linux'])('offers hiding Yogurt from screen sharing 
   const toggle = host(() => SettingsToggle(find()!.props as any))
   expect(toggle().props['aria-checked']).toBe(false)
   expect(elements(settings()).find(e => e.props.htmlFor === find()!.props.id)?.props.children).toBe('Hide from screen shares')
-  // it says what counts as a call, that screenshots outside calls show Yogurt, and that the icon steps aside, in this computer's words
+  // it says what counts as a call, that screenshots outside calls show Hark, and that the icon steps aside, in this computer's words
   expect(elements(settings()).find(e => e.props.id === toggle().props['aria-describedby'])?.props.children)
-    .toBe(`Works while a call app is using your mic or Yogurt is recording. The ${platform === 'darwin' ? 'menu bar' : 'notification area'} icon hides then too. Screenshots and screen recordings outside calls still show Yogurt.`)
+    .toBe(`Works while a call app is using your mic or Hark is recording. The ${platform === 'darwin' ? 'menu bar' : 'notification area'} icon hides then too. Screenshots and screen recordings outside calls still show Hark.`)
   await toggle().props.onClick()
   expect(write).toHaveBeenCalledExactlyOnceWith(true)
   expect(toggle().props['aria-checked']).toBe(true)
@@ -623,10 +623,10 @@ it('offers muting other apps on a Mac only, on only with call audio, which only 
   vi.stubGlobal('window', { yogurt: { platform: 'darwin', dictation: { set } } })
   const settings = dictationSettingsHost([initial, [], undefined, undefined, 'denied'], 'options')
   const find = (id: string) => elements(settings()).find(e => e.props['data-testid'] === id || e.props.id === id)
-  // without call audio it stays off and says why; Yogurt's words come first, the Mac's prompt only from the button
+  // without call audio it stays off and says why; Hark's words come first, the Mac's prompt only from the button
   expect(find('dictation-mute')!.props).toMatchObject({ disabled: true, 'aria-checked': false })
   expect(find('dictation-mute-label')!.props.children).toBe('Mute other audio while dictating')
-  expect(find('dictation-mute-description')!.props.children).toBe('Yogurt needs call audio access to mute other apps. Nothing is recorded.')
+  expect(find('dictation-mute-description')!.props.children).toBe('Hark needs call audio access to mute other apps. Nothing is recorded.')
   const allow = elements(settings()).find(e => e.type === TurnOn)!
   expect(allow.props).toMatchObject({ kind: 'systemAudio', status: 'denied', label: 'Turn on call audio' })
   allow.props.onOn()
@@ -640,7 +640,7 @@ it('offers muting other apps on a Mac only, on only with call audio, which only 
   expect(toggle().props['aria-checked']).toBe(false)
 })
 
-it('offers Neither on a Mac and says how to get back to Yogurt and quit only when it is chosen', async () => {
+it('offers Neither on a Mac and says how to get back to Hark and quit only when it is chosen', async () => {
   const write = vi.fn(async () => {}), get = vi.fn(async () => ({ showInMenuBar: false, recordingIndicator: 'pill', appVisibility: 'none' }))
   vi.stubGlobal('window', { yogurt: { os: 'darwin', platform: 'darwin', capabilities: {}, settings: { setAppVisibility: write, get } } })
   const cells: unknown[] = [{}, 'notDetermined', { showInMenuBar: true, recordingIndicator: 'pill', appVisibility: 'both' }]
@@ -657,7 +657,7 @@ it('offers Neither on a Mac and says how to get back to Yogurt and quit only whe
   expect(write).toHaveBeenCalledExactlyOnceWith('none')
   expect(select().props.value).toBe('none')
   expect(select().props['aria-describedby']).toBe(description()!.props.id)
-  expect(description()!.props.children).toBe('To bring Yogurt back, open it from Spotlight or Applications, or use the Open Yogurt shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.')
+  expect(description()!.props.children).toBe('To bring Hark back, open it from Spotlight or Applications, or use the Open Hark shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.')
 })
 
 it('shows a custom shortcut after the recommendations and normalizes equivalent defaults', async () => {

@@ -13,7 +13,7 @@ export function useOrderedFolders<T extends { id: string }>(members: T[]) {
   }, [all, members])
 }
 
-/** what a dragged meeting row carries: its id, under a type only Yogurt's own rows use */
+/** what a dragged meeting row carries: its id, under a type only Hark's own rows use */
 export const MEETING_DRAG = 'application/x-yogurt-meeting'
 
 /**

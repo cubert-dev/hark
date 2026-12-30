@@ -64,21 +64,21 @@ function PhoneSection({ heading }: { heading: boolean }) {
   const unpair = () => act(async () => { setConfirming(false); return window.yogurt.companion.unpair() })
 
   const pairing = status?.pairing
-  const firewall = osWords({ mac: '', windows: t("If your iPhone doesn't find this computer, make this Wi-Fi a private network in Windows settings, and allow Yogurt through Windows Firewall."), linux: '' })
+  const firewall = osWords({ mac: '', windows: t("If your iPhone doesn't find this computer, make this Wi-Fi a private network in Windows settings, and allow Hark through Windows Firewall."), linux: '' })
   const paired = status?.paired
   // the phone can't find this computer: say what to allow, in this computer's words
   const network = status?.error !== 'network' ? null
     : <div role="alert" data-testid="phone-network" className="settings-row">
       <div className="settings-row-copy">
         {onMac() ? <>
-          <p className="settings-label">{t('Yogurt needs Local Network access')}</p>
-          <p className="settings-description">{t('Allow Yogurt in Local Network settings. If it isn’t listed, restart Yogurt.')}</p>
-        </> : <p className="settings-description">{t("Your iPhone can't see this computer. Allow Yogurt through your firewall on private networks.")}</p>}
+          <p className="settings-label">{t('Hark needs Local Network access')}</p>
+          <p className="settings-description">{t('Allow Hark in Local Network settings. If it isn’t listed, restart Hark.')}</p>
+        </> : <p className="settings-description">{t("Your iPhone can't see this computer. Allow Hark through your firewall on private networks.")}</p>}
       </div>
       {onMac() && <button type="button" data-settings-item data-testid="phone-network-settings" className="workspace-button" onClick={() => void window.yogurt.companion.openNetworkSettings().catch(() => {})}>{t('Open Privacy & Security settings')}</button>}
     </div>
-  const notice = status?.error === 'keychain' ? t("Yogurt couldn't reach this computer's secure storage, so it can't pair right now.")
-    : failed || status?.error === 'listen' ? t("Yogurt couldn't start pairing.")
+  const notice = status?.error === 'keychain' ? t("Hark couldn't reach this computer's secure storage, so it can't pair right now.")
+    : failed || status?.error === 'listen' ? t("Hark couldn't start pairing.")
     : status?.pairingClosed === 'tooMany' ? t('Too many wrong codes. Start pairing again.')
     : status?.pairingClosed === 'expired' ? t('The code ran out. Start pairing again.')
     : ''
@@ -89,12 +89,12 @@ function PhoneSection({ heading }: { heading: boolean }) {
     <div className="settings-group">
       {pairing ? <div data-testid="phone-pairing" className="settings-row">
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Open Yogurt on your iPhone and type this code')}</p>
+          <p className="settings-label">{t('Open Hark on your iPhone and type this code')}</p>
           <p data-testid="phone-code" dir="ltr" aria-label={pairing.code.split('').join(' ')} className="my-2 flex gap-3 font-mono text-[28px] leading-[36px] font-semibold tracking-[0.12em] tabular-nums">
             <span>{pairing.code.slice(0, 3)}</span><span>{pairing.code.slice(3)}</span>
           </p>
           <p data-testid="phone-countdown" aria-live="off" className="settings-description">{t('Code works for {time}', { time: countdown(pairing.expiresAt - now) })}</p>
-          {/* Windows asks once whether Yogurt may take connections, and only on a private network; a no blocks the phone */}
+          {/* Windows asks once whether Hark may take connections, and only on a private network; a no blocks the phone */}
           {firewall && <p data-testid="phone-firewall" className="settings-description">{firewall}</p>}
         </div>
         <button type="button" data-testid="phone-cancel" disabled={busy} onClick={() => void cancel()} className="workspace-button settings-action">{t('Cancel')}</button>
@@ -106,7 +106,7 @@ function PhoneSection({ heading }: { heading: boolean }) {
           {confirming
             ? <p className="settings-description">{t('Unpair your iPhone? It keeps its copy until you pair again.')}</p>
             : !status.connected && <p className="settings-description">{paired.lastSeen == null ? t('Not connected yet') : lastSeen(paired.lastSeen, now)}</p>}
-          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your iPhone can't reach this computer right now. Try restarting Yogurt.")}</p>}
+          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your iPhone can't reach this computer right now. Try restarting Hark.")}</p>}
         </div>
         {confirming ? <SettingsActions className="settings-row-actions">
           <button type="button" data-testid="phone-unpair-cancel" disabled={busy} onClick={() => setConfirming(false)} className="workspace-button">{t('Cancel')}</button>
@@ -119,7 +119,7 @@ function PhoneSection({ heading }: { heading: boolean }) {
       </div>
       : <div data-testid="phone-unpaired" className="settings-row">
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Already have Yogurt on your iPhone?')}</p>
+          <p className="settings-label">{t('Already have Hark on your iPhone?')}</p>
           {notice && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{notice}</p>}
         </div>
         {status?.error !== 'keychain' && pairButton}

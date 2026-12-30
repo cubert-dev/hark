@@ -658,7 +658,7 @@ it.each([
   expect(options.at(-1).disabled).not.toBe(true)
   const [description, notchInfo] = select.props['aria-describedby'].split(' ')
   const explanation = find(tree, description)
-  expect(explanation.props.children).toBe('Appears only when you’re recording and Yogurt is in the background.')
+  expect(explanation.props.children).toBe('Appears only when you’re recording and Hark is in the background.')
   expect(explanation.props.hidden).not.toBe(true)
   expect(explanation.props.className).not.toContain('sr-only')
   expect(!!notchInfo).toBe(os === 'darwin' && hasNotch)
@@ -2537,10 +2537,10 @@ it('indexes transcription timing in Recording & notes in every language', async 
       const control = find(page, 'settings-transcription-timing')
       expect(control.props.value).toBe('live')
       expect(control.props['aria-describedby']).toBe('transcription-timing-description')
-      expect(find(page, 'transcription-timing-description').props.children).toBe(t('Yogurt transcribes while you record.'))
+      expect(find(page, 'transcription-timing-description').props.children).toBe(t('Hark transcribes while you record.'))
       const summary = find(page, 'settings-summary-timing')
       expect(summary.props.value).toBe('after-call')
-      expect(find(page, 'summary-timing-description').props.children).toBe(t('Yogurt writes a summary when the transcript is ready.'))
+      expect(find(page, 'summary-timing-description').props.children).toBe(t('Hark writes a summary when the transcript is ready.'))
     }
   } finally { setLanguage('en') }
 })

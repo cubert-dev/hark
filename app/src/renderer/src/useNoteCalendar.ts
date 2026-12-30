@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Meeting, YogurtApi } from '../../shared/types'
+import type { Meeting, HarkApi } from '../../shared/types'
 
-type CalendarList = Awaited<ReturnType<YogurtApi['calendar']['list']>>
-export type NoteCalendar = { key: string; result: Awaited<ReturnType<YogurtApi['calendar']['day']>>; colors: Record<string, string> }
+type CalendarList = Awaited<ReturnType<HarkApi['calendar']['list']>>
+export type NoteCalendar = { key: string; result: Awaited<ReturnType<HarkApi['calendar']['day']>>; colors: Record<string, string> }
 let calendars: Promise<CalendarList> | undefined
 let watching = false
 

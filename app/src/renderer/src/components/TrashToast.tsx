@@ -88,7 +88,7 @@ export function useLiveLinks(ids: string[]) {
 /** Moving a shared meeting to the Trash stops its link (main does that on every route), so the window asks first. */
 export async function moveMeetingsToTrash(ids: string[], from?: string, bulk = true): Promise<string[]> {
   const linked = await liveLinks(ids).catch(() => undefined)
-  if (!linked) { show?.({ ids: [], error: t("Yogurt couldn't move this note to the Trash. Try again.") }); return [] }
+  if (!linked) { show?.({ ids: [], error: t("Hark couldn't move this note to the Trash. Try again.") }); return [] }
   if (!linked.length) return trash(ids, linked, from, bulk)
   return new Promise(resolve => {
     if (!ask) { resolve([]); return }
@@ -100,7 +100,7 @@ async function trash(ids: string[], linked: string[], from: string | undefined, 
   const result = await changeMeetingRows('trash', ids, () => trashMeetings(ids, id => window.yogurt.meetings.trash(id)), result => result.done)
   const error = result.error === 'recording' ? t('Stop the recording first, then try again.')
     : result.error === 'save-pending' ? t('Open this note and finish saving before deleting it.')
-    : result.error ? t("Yogurt couldn't move this note to the Trash. Try again.") : undefined
+    : result.error ? t("Hark couldn't move this note to the Trash. Try again.") : undefined
   // main answered once the share server did: a link is off only when it is no longer live
   const stopped = linked.filter(id => result.trashed.includes(id))
   const live = stopped.length ? await liveLinks(stopped).catch(() => stopped) : []
@@ -199,10 +199,10 @@ export function TrashToast({ go, route }: { go: (route: string) => void; route: 
         restoring = true
         try {
           remaining = await changeMeetingRows('restore', remaining, () => restoreMeetings(remaining, id => window.yogurt.meetings.restore(id)), failed => remaining.filter(id => !failed.includes(id)))
-          if (remaining.length) { toasts.update(id, { type: 'error', title: t("Yogurt couldn't make that change."), description: undefined, timeout: 0 }); return }
+          if (remaining.length) { toasts.update(id, { type: 'error', title: t("Hark couldn't make that change."), description: undefined, timeout: 0 }); return }
           toasts.close(id)
           if (s.from) go(s.from)
-        } catch { toasts.update(id, { type: 'error', title: t("Yogurt couldn't make that change."), description: undefined, timeout: 0 }) }
+        } catch { toasts.update(id, { type: 'error', title: t("Hark couldn't make that change."), description: undefined, timeout: 0 }) }
         finally { restoring = false }
       }
       // A stop the share server didn't confirm (offline): the link is still live, and Try again stops it, as Stop sharing's Retry does

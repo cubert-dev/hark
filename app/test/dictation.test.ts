@@ -462,7 +462,7 @@ describe('a dictation', () => {
     expect(d.save).toHaveBeenCalledWith('Yeah.', 2000)
   })
 
-  // Yogurt's own start beep reached the mic and lifted the meter as if the person had spoken (Eric, 12-07)
+  // Hark's own start beep reached the mic and lifted the meter as if the person had spoken (Eric, 12-07)
   it('shows it is loading while the speech model starts, then listening; it records all along', async () => {
     const { d } = make()
     let ready!: () => void
@@ -492,7 +492,7 @@ describe('a dictation', () => {
   })
 
   // the pill shows its bars while the sound plays, also on Windows, where the read doesn't take the sound out (12-09)
-  it.each([true, false])('the meter stays flat for as long as Yogurt\'s own start sound plays, and moves again right after it (the read takes it out: %s)', async removable => {
+  it.each([true, false])('the meter stays flat for as long as Hark\'s own start sound plays, and moves again right after it (the read takes it out: %s)', async removable => {
     const length = vi.spyOn(startCue, 'startCueMs').mockReturnValue(250)
     const remove = vi.spyOn(startCue, 'removeStartCue')
     try {

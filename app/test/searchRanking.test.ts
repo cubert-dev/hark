@@ -110,11 +110,11 @@ describe('short queries and visible relevance', () => {
     ['hide', [0, 0, 4, 0, 0, 0, 0, 0, 0, 0], ['Hide sidebar']],
     ['theme', [0, 0, 0, 0, 0, 0, 3, 3, 2, 0], ['Light theme', 'Dark theme']],
     ['planning', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ['Vector planning']],
-    ['what did we decide?', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ['Ask Yogurt']],
+    ['what did we decide?', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ['Ask Hark']],
   ] as const)('scores, shows and selects obvious matches for %s', (query, scores, expected) => {
     expect(source.map(command => scoreCommand(command, query))).toEqual(scores)
     const palette = searchPalette(source, ['v', 'planning'].includes(query) ? [meeting] : [], query)
-    const labels = palette.rows.map(row => row.kind === 'command' ? row.command.label : row.kind === 'meeting' ? row.meeting.title : 'Ask Yogurt')
+    const labels = palette.rows.map(row => row.kind === 'command' ? row.command.label : row.kind === 'meeting' ? row.meeting.title : 'Ask Hark')
     expect(labels).toEqual(expected)
     expect(palette.active).toBe(0)
     expect(labels[palette.active]).toBe(expected[0])

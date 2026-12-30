@@ -3,7 +3,7 @@ import { DEFAULT_SHORTCUT, dictationAvailable, sameShortcut, systemShortcut, typ
 import { loadSettings, updateSettings } from './settings'
 import { registerShortcut } from './systemShortcut'
 
-/** Open Yogurt from any app: brings the main window forward, the way opening Yogurt again does. No keys until the person picks some. */
+/** Open Hark from any app: brings the main window forward, the way opening Hark again does. No keys until the person picks some. */
 export function hookOpenShortcut(d: { settingsFile: string; open(): void }) {
   const available = dictationAvailable(process.platform)
   let registered: string | undefined, picker: BrowserWindow | undefined, taken = false

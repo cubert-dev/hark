@@ -15,7 +15,7 @@ export type CalendarReply = 'accepted' | 'declined' | 'tentative' | 'pending' | 
 export type CalEvent = { id: string; title: string; start: number; end: number; attendees: (Person & { reply?: CalendarReply })[]; url: string | null; location?: string; notes?: string; calendarItemId?: string; calendar?: CalendarSource; aliases?: string[]; items?: string[]; externalId?: string; occurrence?: string; ownEmail?: string | null; declined?: boolean; solo?: boolean; allDay?: boolean }
 export type CalendarSource = { id: string; name: string; source: string; color?: string }
 export { eventIds, matchesEvent } from '../shared/calendarIdentity'
-/** error: the Mac helper failed, so Yogurt can't tell (not the same as access turned off). unsupported: no calendar on this computer (Windows, Linux) */
+/** error: the Mac helper failed, so Hark can't tell (not the same as access turned off). unsupported: no calendar on this computer (Windows, Linux) */
 export type CalendarStatus = 'granted' | 'denied' | 'notDetermined' | 'error' | 'unsupported'
 
 /** yogurt-mac: JSON out, or a readable error */
@@ -38,7 +38,7 @@ export function createHelperRunner(path: () => string) {
     const child = execFile(path(), args, { timeout: 150_000, maxBuffer: 16 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
       running.delete(child)
       if (err) return reject(new Error(stderr.trim() || err.message))
-      try { resolve(JSON.parse(stdout)) } catch { reject(new Error('The Mac helper gave an answer Yogurt could not read.')) }
+      try { resolve(JSON.parse(stdout)) } catch { reject(new Error('The Mac helper gave an answer Hark could not read.')) }
     })
     running.add(child)
   })
@@ -50,7 +50,7 @@ export function createHelperRunner(path: () => string) {
 }
 const real = createHelperRunner(helperPath)
 const realHelper: Helper = real.run
-/** quitting: no yogurt-mac outlives Yogurt */
+/** quitting: no yogurt-mac outlives Hark */
 export const killAllHelpers = () => real.killAll()
 
 let helper: Helper = realHelper
@@ -92,7 +92,7 @@ export const setCalendarSupported = (on: boolean) => { supported = on; if (!on) 
 
 /**
  * Windows and Linux: the calendar comes from calendar links (calendarLink/), which answer what the Mac helper answers
- * here (status, calendars, events in its shape), so the rest of Yogurt never knows the difference. null: the helper.
+ * here (status, calendars, events in its shape), so the rest of Hark never knows the difference. null: the helper.
  */
 export type CalendarLinkSource = { status(): 'granted' | 'notDetermined'; calendars(): Promise<CalendarSource[]>; events(fromMs: number, toMs: number, unavailable?: string[], hidden?: string[], includeAllDay?: boolean): Promise<unknown[]> }
 let links: CalendarLinkSource | null = null

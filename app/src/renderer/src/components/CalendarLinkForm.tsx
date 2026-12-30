@@ -28,10 +28,10 @@ const steps = (p: Provider): string[] => p === 'google'
 
 const ERRORS = {
   'bad-url': () => t('Enter an https:// or webcal:// calendar address.'),
-  'unreachable': () => t('Yogurt couldn\'t reach that address. Check your connection and the address.'),
+  'unreachable': () => t('Hark couldn\'t reach that address. Check your connection and the address.'),
   'not-calendar': () => t('That address isn\'t a calendar. Copy the iCal address, not the page\'s address.'),
   'public-address': () => t('That\'s the public address, which only works if your calendar is public. Copy "Secret address in iCal format" instead.'),
-  'too-big': () => t('This calendar is too big for Yogurt to read.'),
+  'too-big': () => t('This calendar is too big for Hark to read.'),
 }
 
 /** Shared validation and copy; setup keeps its primary Connect and Not now actions. */
@@ -62,7 +62,7 @@ export function CalendarLinkForm({ onConnected, onCancel, onBusyChange, autoFocu
   const connect = (className: string) => <button data-testid="calendar-link-connect" type="submit" disabled={busy || !valid} aria-busy={busy || undefined} className={className}>
     {busy && <LoaderCircle size={13} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />}{t('Connect')}
   </button>
-  const note = <p id={`${id}-note`} className="calendar-link-note">{t('Yogurt saves the address on this computer.')}</p>
+  const note = <p id={`${id}-note`} className="calendar-link-note">{t('Hark saves the address on this computer.')}</p>
   return (
     <form data-testid="calendar-link-form" className="calendar-link-form" noValidate onSubmit={(e) => void submit(e)} onKeyDown={e => {
       if (e.key === 'Escape' && onCancel) { e.preventDefault(); e.stopPropagation(); if (!busy) onCancel() }

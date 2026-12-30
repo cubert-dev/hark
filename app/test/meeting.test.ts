@@ -592,7 +592,7 @@ describe('a calendar event that moved', () => {
     refreshEventSnapshots([tue, nextWed, movedWed])
     expect(store.meeting(prepared.id)).toMatchObject({ eventId: wed.id, eventStartedAt: movedWed.start, eventEndedAt: movedWed.end })
     expect([tue, nextWed].some(e => matchesEvent(e, prepared.eventId))).toBe(false)
-    // a note linked by an earlier Yogurt after the move, by the moved occurrence's start
+    // a note linked by an earlier Hark after the move, by the moved occurrence's start
     expect(matchesEvent(movedWed, 'S1:2026-12-10T21:00:00Z')).toBe(true)
     const next = startMeeting({ title: nextWed.title, event: nextWed, app: null })
     expect(next.id).not.toBe(prepared.id)

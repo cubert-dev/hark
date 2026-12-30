@@ -95,7 +95,7 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   recordingShortcut?: string
   /** An optional global binding that brings the main window forward; absent means off. */
   openShortcut?: string
-  /** Calendars excluded from Yogurt's agenda and meeting detection. Others stay visible. */
+  /** Calendars excluded from Hark's agenda and meeting detection. Others stay visible. */
   hiddenCalendarIds?: string[]
   /** Hide events without a call link; off unless enabled. */
   hideEventsWithoutCallLink?: boolean
@@ -157,7 +157,7 @@ export const keepsRecording = (s: Settings, endedAt: number | null): boolean =>
 
 export const autoUpdateOn = (s: Settings): boolean => s.autoUpdate !== false
 
-/** The Dock icon and the menu bar icon, as the person sees them. A Mac may hide both: opening Yogurt again (Spotlight,
+/** The Dock icon and the menu bar icon, as the person sees them. A Mac may hide both: opening Hark again (Spotlight,
  * Applications) brings its window back. */
 export type Visibility = { showInMenuBar: boolean; showInDock: boolean; recordingIndicator: RecordingIndicator }
 export function visibilityOf(s: Settings, os: string = process.platform): Visibility {
@@ -191,5 +191,5 @@ export function updateSettings(path: string, patch: Partial<Settings>): Settings
   return next
 }
 
-/** The language picked in Settings; the computer's when none (or one Yogurt no longer has) */
+/** The language picked in Settings; the computer's when none (or one Hark no longer has) */
 export const localeOf = (s: Settings, system: string): string => (isLocale(s.language) ? s.language : system)

@@ -3,9 +3,9 @@ import { onLanguage, t } from '../shared/i18n'
 import { quitByUser } from './quitByUser'
 
 /**
- * The Mac's menu bar for Yogurt: Electron's own menu, with every label in the interface language
+ * The Mac's menu bar for Hark: Electron's own menu, with every label in the interface language
  * (Electron's are English only). The roles keep what each item does and its shortcut. Quit is the person's own,
- * so an AI app won't start Yogurt again until they open it (#147).
+ * so an AI app won't start Hark again until they open it (#147).
  */
 type PageUndo = (direction: 'undo' | 'redo', window: BaseWindow | undefined) => void
 const undoItems = (os: string, pageUndo?: PageUndo): MenuItemConstructorOptions[] => (['undo', 'redo'] as const).map(role => ({
@@ -31,7 +31,7 @@ export function appMenuTemplate(name = app.name, sidebar?: { open: boolean | nul
     ] },
     { label: t('File'), submenu: [
       // With no visible renderer, these app-local shortcuts only bring the retained window back.
-      ...(reopen ? ['N', 'J'].map(key => ({ id: `reopen-${key}`, label: t('Open Yogurt'), accelerator: `Command+${key}`, visible: false, acceleratorWorksWhenHidden: true, click: reopen })) : []),
+      ...(reopen ? ['N', 'J'].map(key => ({ id: `reopen-${key}`, label: t('Open Hark'), accelerator: `Command+${key}`, visible: false, acceleratorWorksWhenHidden: true, click: reopen })) : []),
       { role: 'close', label: t('Close Window') },
     ] },
     { label: t('Edit'), submenu: [
@@ -74,7 +74,7 @@ function pcMenuTemplate(sidebar: { open: boolean | null; toggle(): void } | unde
   return [
     { label: t('File'), submenu: [
       { role: 'close', label: t('Close Window'), accelerator: 'Ctrl+W' },
-      { id: 'quit', label: t('Quit {app}', { app: 'Yogurt' }), accelerator: 'Ctrl+Q', click: () => quitByUser() },
+      { id: 'quit', label: t('Quit {app}', { app: 'Hark' }), accelerator: 'Ctrl+Q', click: () => quitByUser() },
     ] },
     { label: t('Edit'), submenu: [
       ...undoItems(os, pageUndo),
@@ -108,10 +108,10 @@ function pcMenuTemplate(sidebar: { open: boolean | null; toggle(): void } | unde
 /** Sets the menu, and sets it again when the interface language changes */
 type Hideable = Pick<BrowserWindow, 'isDestroyed' | 'isVisible' | 'hide'>
 /**
- * Command+H. While the recording pill would float over other apps, only Yogurt's windows hide so the pill shows:
+ * Command+H. While the recording pill would float over other apps, only Hark's windows hide so the pill shows:
  * hiding the whole app hid the pill too, and showing it again un-hid the app, window and all (#315).
  */
-export function hideYogurt<W extends Hideable>(d: { pill(): boolean; windows(): W[]; isPill(w: W): boolean; appHide(): void }) {
+export function hideHark<W extends Hideable>(d: { pill(): boolean; windows(): W[]; isPill(w: W): boolean; appHide(): void }) {
   if (!d.pill()) return d.appHide()
   for (const w of d.windows()) if (!w.isDestroyed() && w.isVisible() && !d.isPill(w)) w.hide()
 }

@@ -16,7 +16,7 @@ export function AccessibilityPanel() {
         onDragStart={e => { e.preventDefault(); window.yogurt.permissions.dragApplication() }}>
         <AppIcon onboarding className="call-prompt-icon pointer-events-none" />
         <div className="min-w-0 flex-1">
-          <p className="call-prompt-label">{t('Turn on Yogurt')}</p>
+          <p className="call-prompt-label">{t('Turn on Hark')}</p>
           <p className="text-pretty text-xs leading-[18px] text-muted">{t('If it’s missing, drag the icon into the list.')}</p>
         </div>
       </div>

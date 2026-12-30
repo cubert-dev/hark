@@ -136,9 +136,9 @@ export function ShortcutSetting({ kind, s, onChange, onRefresh, onboarding = fal
   const preset = presets.find(value => sameShortcut(value, s.shortcut, mac()))
   const custom = !!s.shortcut && !preset
   const presetName = (value: string) => value === 'Fn' ? 'Fn' : value === 'RightOption' ? t('Right {key}', { key: 'Option' }) : value === 'RightCommand' ? t('Right {key}', { key: 'Command' }) : t('Default')
-  const label = dictation ? t('Shortcut') : kind === 'recording' ? t('Start or stop recording') : kind === 'open' ? t('Open Yogurt') : t('Mute microphone')
+  const label = dictation ? t('Shortcut') : kind === 'recording' ? t('Start or stop recording') : kind === 'open' ? t('Open Hark') : t('Mute microphone')
   const descriptions = {
-    normal: dictation ? t('Hold to talk, or tap to start and stop.') : kind === 'recording' ? t('A keyboard shortcut that works in any app.') : kind === 'open' ? t('Opens Yogurt’s window from any app.') : t('Works while recording, from any app.'),
+    normal: dictation ? t('Hold to talk, or tap to start and stop.') : kind === 'recording' ? t('A keyboard shortcut that works in any app.') : kind === 'open' ? t('Opens Hark’s window from any app.') : t('Works while recording, from any app.'),
     taken: t('This shortcut is already in use. Pick a different one.'),
     modifier: mac() ? t('Add one more modifier, like ⇧ or ⌥.') : t('Add one more modifier, like Shift or Alt.'),
     key: t('That key can’t be used. Try another shortcut.'),
@@ -154,7 +154,7 @@ export function ShortcutSetting({ kind, s, onChange, onRefresh, onboarding = fal
     <div className="settings-row">
       <div className="settings-row-copy">
         <span id={`${prefix}-shortcut-label`} className="settings-label" data-settings-keywords={t('Keyboard shortcuts')}>{label}</span>
-        {kind === 'mic' && <SettingsInfo>{t('Works while recording, from any app. Choose keys your call app doesn’t use for mute; Yogurt receives them instead.')}</SettingsInfo>}
+        {kind === 'mic' && <SettingsInfo>{t('Works while recording, from any app. Choose keys your call app doesn’t use for mute; Hark receives them instead.')}</SettingsInfo>}
         <div className="settings-shortcut-description">
           <p className="settings-description" id={`${prefix}-shortcut-hint`} data-testid={`${prefix}-shortcut-hint`} aria-hidden={taken}>{descriptions.normal}</p>
           <p className="settings-shortcut-error" id={`${prefix}-shortcut-error`} data-testid={`${prefix}-shortcut-error`} role="status" aria-live="polite" aria-atomic="true" aria-hidden={!taken}>{descriptions.taken}</p>
@@ -208,7 +208,7 @@ export function ShortcutSetting({ kind, s, onChange, onRefresh, onboarding = fal
         <div>
           {s.fnStatus === 'unavailable' && <p>{t('Fn is unavailable.')}</p>}
           {needsAccess && <p id="fn-accessibility-hint">
-            {tx('In {accessibility}, turn on Yogurt so it can detect Fn.', {
+            {tx('In {accessibility}, turn on Hark so it can detect Fn.', {
               accessibility: <button type="button" role="link" className="text-action no-drag" data-testid="dictation-accessibility-settings"
                 onClick={() => void window.yogurt.permissions.open('accessibility').then(onRefresh).catch(linkError)}>{t('Accessibility')}</button>,
             })}

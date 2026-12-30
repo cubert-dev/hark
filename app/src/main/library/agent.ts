@@ -243,7 +243,7 @@ export async function runAgent(o: { tools: AskTools; model: AgentModel; question
     }
     // The card or a folder clarification is the entire answer, including for model calls.
     const finishMove = () => {
-      const answer = moveAnswer ?? t("Yogurt couldn't make that change.")
+      const answer = moveAnswer ?? t("Hark couldn't make that change.")
       if (answer) o.onToken?.(answer)
       return { answer, sources, steps, rounds, seconds: (clock() - start) / 1000, read, written, timedOut: false }
     }

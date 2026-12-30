@@ -38,8 +38,8 @@ describe('a link to a meeting', () => {
     expect(linkRoute('yogurt://meeting/../x', () => { throw new Error('looked up') })).toBe('')
   })
 
-  it('is found among the arguments Windows and Linux start Yogurt with', () => {
-    expect(linkInArgs(['C:\\Yogurt\\Yogurt.exe', meetingLink(ID)])).toBe(meetingLink(ID))
+  it('is found among the arguments Windows and Linux start Hark with', () => {
+    expect(linkInArgs(['C:\\Hark\\Hark.exe', meetingLink(ID)])).toBe(meetingLink(ID))
     expect(linkInArgs(['/opt/yogurt', '--no-sandbox', 'yogurt://anything else'])).toBe('yogurt://anything else')
     expect(linkInArgs(['/opt/yogurt', 'YOGURT://meeting/x'])).toBe('YOGURT://meeting/x')
     expect(linkInArgs(['/opt/yogurt', '--hidden', '--started-by=ai-app'])).toBeUndefined()
@@ -55,7 +55,7 @@ describe('registering yogurt:// with the system', () => {
     expect(registersLinks({ ...installed, platform: 'linux' })).toBe(false)
     expect(registersLinks({ ...installed, platform: 'darwin' })).toBe(false)
   })
-  it('never while developing, testing or on a separate profile, so links keep opening the installed Yogurt', () => {
+  it('never while developing, testing or on a separate profile, so links keep opening the installed Hark', () => {
     for (const platform of ['win32', 'linux']) {
       expect(registersLinks({ ...installed, appImage: true, platform, packaged: false })).toBe(false)
       expect(registersLinks({ ...installed, appImage: true, platform, fake: true })).toBe(false)

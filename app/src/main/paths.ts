@@ -3,8 +3,8 @@ import electron from 'electron'
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 
-/** One profile folder however Yogurt is started (dev, packaged): ~/Library/Application Support/Yogurt. YOGURT_USER_DATA uses a separate one (tests) */
-export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? join(electron.app.getPath('appData'), 'Yogurt')
+/** One profile folder however Hark is started (dev, packaged): ~/Library/Application Support/Hark. YOGURT_USER_DATA uses a separate one (tests) */
+export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? join(electron.app.getPath('appData'), 'Hark')
 
 /**
  * Where the downloaded models live (5 to 12 GB): YOGURT_MODELS_DIR, else the folder the Windows installer asked for
@@ -27,7 +27,7 @@ export const modelsFolder = (): string => {
 export const isFake = (): boolean => process.env.YOGURT_FAKE === '1'
 
 /**
- * A preview (preview.ts): test mode beside the Yogurt that is really in use. What the two would share is left
+ * A preview (preview.ts): test mode beside the Hark that is really in use. What the two would share is left
  * alone: no shortcut is taken from it, the keychain is not asked, and nothing is uploaded.
  */
 export const isPreview = (): boolean => process.env.YOGURT_PREVIEW === '1'

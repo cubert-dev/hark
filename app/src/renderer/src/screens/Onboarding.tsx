@@ -142,7 +142,7 @@ function Steps({ n, total }: { n: number; total: number }) {
   )
 }
 
-/** What Yogurt is, in the website's words */
+/** What Hark is, in the website's words */
 function Welcome({ onNext }: { onNext(): void }) {
   const c = screenCopy('welcome')
   return <Page testId="intro-page" brand title={c.title} text={c.text} art={<WelcomeArt />}
@@ -216,7 +216,7 @@ function Permissions({ steps, answered, back, change, onNext }: { steps: Onboard
       art={shown
         ? <SettingsGuide kind={shown} canRelaunch waiting={t('Access is checked automatically.')} onOpenAgain={() => reopen(shown)} />
         : calendarOnly ? <ScreenArt kind="calendar" /> : <RecordArt active={heard} />}
-      artLabel={shown ? t('Turn on Yogurt in System Settings') : undefined}
+      artLabel={shown ? t('Turn on Hark in System Settings') : undefined}
       actions={gated || on.length === steps.length
         ? <>
           {need.length > 0 && <button data-testid="step-later" onClick={onNext} className="workspace-button no-drag">{t('Set up later')}</button>}
@@ -355,7 +355,7 @@ function Import({ back, onNext }: { back?: () => void; onNext(): void }) {
   const selectingKey = picking && method === 'key' && !status?.hasKey
   const background = t("You can continue setup and track progress in Settings.")
   let title = t('Bring your notes from Granola')
-  let text = t("Sign in to Granola and Yogurt brings in your meetings.")
+  let text = t("Sign in to Granola and Hark brings in your meetings.")
   if (method === 'csv') text = t("Works on any Granola plan. In Granola, open Settings → Profile → Generate CSV, then choose the file Granola emails you.")
   if (method === 'key') text = t("For Granola Business and Enterprise. In Granola, open Settings → Connectors → API keys and create a key.")
   if (found && !result) text = t('{count} meetings', { count: found })
@@ -366,7 +366,7 @@ function Import({ back, onNext }: { back?: () => void; onNext(): void }) {
   else if (phase === 'importing') { title = t('Importing…'); text = background }
   else if (problem) { title = t("Couldn't import notes"); text = problem }
   else if (matching && status.stopped) { title = t('Import cancelled.'); text = background }
-  else if (matching && status.cancelled) { title = t('Sign-in cancelled.'); text = t("Sign in to Granola and Yogurt brings in your meetings.") }
+  else if (matching && status.cancelled) { title = t('Sign-in cancelled.'); text = t("Sign in to Granola and Hark brings in your meetings.") }
   else if (done) {
     title = result?.total ? (result.failures.length ? t("Couldn't import notes") : t('All set')) : t('No meetings')
     text = result?.total ? t('Open Meetings to read your notes.') : t('No meetings found in Granola.')
@@ -443,14 +443,14 @@ function Ready({ state, back, finish }: { state: SetupState; back?: () => void; 
   if (!finish) return <Page testId="setup-ready" title={c.title} text={c.text} art={art} actions={progress} />
   return (
     <Page testId="setup-ready" back={back} art={art} title={ready ? t('All set') : c.title}
-      text={t('Join your next call and Yogurt will offer to take notes.')} textTestId="setup-next"
+      text={t('Join your next call and Hark will offer to take notes.')} textTestId="setup-next"
       actions={<button data-testid="setup-open" data-primary aria-describedby="setup-percent" disabled={!ready || leaving} className="ob-button primary no-drag"
         onClick={() => { setLeaving(true); finish(login) }}>{t('Get started')}</button>}
     >
       {progress}
       <div className="finish-setup-item ob-row ob-login settings-group">
         <div className="finish-setup-copy"><p id="setup-login-label">{t('Open at login')}</p>
-          <p id="setup-login-detail" className="finish-setup-detail">{t('Yogurt is ready when your calls start.')}</p>
+          <p id="setup-login-detail" className="finish-setup-detail">{t('Hark is ready when your calls start.')}</p>
         </div>
         <button type="button" data-testid="setup-login" role="switch" aria-checked={login} aria-labelledby="setup-login-label" aria-describedby="setup-login-detail" onClick={() => setLogin((v) => !v)} className="settings-toggle no-drag">
           <span className="settings-toggle-knob" />

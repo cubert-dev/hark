@@ -333,7 +333,7 @@ it.each(['darwin', 'win32'])('leaves Escape to the app in front, watches it only
   expect(ipc.send).toHaveBeenCalledWith('dictation:stop-listening', undefined)
   expect(escapeWatches()).toEqual([true, true])
 
-  // nothing watches Escape between dictations, or once Yogurt stops
+  // nothing watches Escape between dictations, or once Hark stops
   press(); await vi.advanceTimersByTimeAsync(0)
   service.stop()
   expect(escapeWatches()).toEqual([true, true, true])
@@ -725,7 +725,7 @@ it('mutes other apps from the start sound until capture stops, however it stops'
   await tap(); speak(); await tap() // a whole take with it off
   expect(ipc.mute).toHaveBeenCalledTimes(8)
   await call('set', {}, { muteOthers: true })
-  await tap(); service.stop() // Yogurt quits
+  await tap(); service.stop() // Hark quits
   expect(mutes()).toHaveLength(9)
   expect(mutes().every(Boolean)).toBe(true)
 })

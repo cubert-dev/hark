@@ -377,7 +377,7 @@ describe('finished meeting notifications', () => {
     expect(widget.snapshot().notice).toMatchObject({ title: 'Meeting captured', body: 'Review' })
     expect(state.notifications).toHaveLength(0)
   })
-  it('skips the success banner when Yogurt was in front, but still warns', async () => {
+  it('skips the success banner when Hark was in front, but still warns', async () => {
     vi.resetModules()
     const { createWidget } = await import('../src/main/widget')
     widget = createWidget({ open, stop: vi.fn(), foreground: () => true, platform: 'darwin' })
@@ -393,8 +393,8 @@ describe('finished meeting notifications', () => {
   it('uses the existing save warning and does not notify again when Retry succeeds', async () => {
     state.stopPending = true
     finish(); await Promise.resolve()
-    expect(widget.snapshot().notice?.title).toBe('Recording stopped. Open Yogurt to finish saving.')
-    expect(widget.snapshot().view?.note?.text).toBe('Recording stopped. Open Yogurt to finish saving.')
+    expect(widget.snapshot().notice?.title).toBe('Recording stopped. Open Hark to finish saving.')
+    expect(widget.snapshot().view?.note?.text).toBe('Recording stopped. Open Hark to finish saving.')
     state.stopPending = false; state.change!(stopped)
     await Promise.resolve()
     expect(state.notifications).toHaveLength(1)
@@ -438,7 +438,7 @@ describe('finished meeting notifications', () => {
 })
 
 describe('hidden, the recorder does no work (the audit: its 4/s clock and meter kept running behind the main window)', () => {
-  it('is throttled like any hidden window while Yogurt is in front, and runs freely while it floats', async () => {
+  it('is throttled like any hidden window while Hark is in front, and runs freely while it floats', async () => {
     let front = true
     const { createWidget } = await import('../src/main/widget')
     const w = createWidget({ open, stop: vi.fn(), foreground: () => front, platform: 'darwin' })
@@ -462,7 +462,7 @@ it('hides an expanded pill immediately and keeps the note recording and warning 
   indicator = 'off'; widget.visibilityChanged()
   expect(hide).toHaveBeenCalled()
   state.recording!({ t: 'warn', code: 'falling-behind' })
-  expect(widget.snapshot()).toMatchObject({ visible: false, view: { kind: 'recording', note: { text: 'Yogurt is falling behind. Some lines may be missing.' } } })
+  expect(widget.snapshot()).toMatchObject({ visible: false, view: { kind: 'recording', note: { text: 'Hark is falling behind. Some lines may be missing.' } } })
   expect(win.webContents.send).toHaveBeenCalledWith('widget:reset')
   expect(show).not.toHaveBeenCalled()
   expect(state.notifications).toHaveLength(0)
@@ -472,7 +472,7 @@ it('hides an expanded pill immediately and keeps the note recording and warning 
 })
 
 describe('on screen, for the menu bar’s timer (Y593: one live timer)', () => {
-  it('a pill counts once painted, and not while paused, behind Yogurt, set to Off, or stopped; each change is reported once', () => {
+  it('a pill counts once painted, and not while paused, behind Hark, set to Off, or stopped; each change is reported once', () => {
     expect(widget.onScreen()).toBe(false) // shown, but its window waits for the first paint
     send('widget:surface', { x: 0, y: 0, width: 79, height: 42, radius: 10 })
     expect(widget.onScreen()).toBe(true)
@@ -592,7 +592,7 @@ describe('the MacBook notch during a background recording', () => {
     expect(widget.snapshot().view?.meetingId).toBe('sample')
   })
 
-  it('shows the same panel when switching from Yogurt’s Space to another app’s Space', () => {
+  it('shows the same panel when switching from Hark’s Space to another app’s Space', () => {
     expect(win.setVisibleOnAllWorkspaces).toHaveBeenCalledWith(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     const frame = win.getBounds()
     foreground = true; widget.visibilityChanged()

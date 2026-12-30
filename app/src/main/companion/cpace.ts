@@ -1,5 +1,5 @@
 // CPace on ristretto255 + SHA-512, initiator/responder setting, exactly as draft-irtf-cfrg-cpace-21.
-// The desktop is A (initiator), the phone is B (responder). YogurtKit's Cpace.swift mirrors this file.
+// The desktop is A (initiator), the phone is B (responder). HarkKit's Cpace.swift mirrors this file.
 import { hkdfSync } from 'node:crypto'
 import { sodium } from './sodium'
 

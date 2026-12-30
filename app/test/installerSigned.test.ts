@@ -62,15 +62,15 @@ describe('which files inside an unpacked installer are signed', () => {
     const dir = folder({
       '$PLUGINSDIR/System.dll': pe(),
       '$PLUGINSDIR/modern-wizard.bmp': Buffer.alloc(64),
-      '$R0/Uninstall Yogurt.exe': pe({ signed: true }),
-      '$R0/Uninstall Yogurt.exe.unpacked-2/$PLUGINSDIR/nsExec.dll': pe(),
-      '$PLUGINSDIR/app-64.7z.unpacked-1/Yogurt.exe': pe({ wide: true, signed: true }),
+      '$R0/Uninstall Hark.exe': pe({ signed: true }),
+      '$R0/Uninstall Hark.exe.unpacked-2/$PLUGINSDIR/nsExec.dll': pe(),
+      '$PLUGINSDIR/app-64.7z.unpacked-1/Hark.exe': pe({ wide: true, signed: true }),
       '$PLUGINSDIR/app-64.7z.unpacked-1/resources/bin/helper.bin': pe({ wide: true }),
     })
     expect(programs(dir).filter((p: { signed: boolean }) => !p.signed).map((p: { file: string }) => p.file).sort()).toEqual([
       '$PLUGINSDIR/System.dll',
       '$PLUGINSDIR/app-64.7z.unpacked-1/resources/bin/helper.bin',
-      '$R0/Uninstall Yogurt.exe.unpacked-2/$PLUGINSDIR/nsExec.dll',
+      '$R0/Uninstall Hark.exe.unpacked-2/$PLUGINSDIR/nsExec.dll',
     ])
     expect(programs(dir)).toHaveLength(5)
   })
@@ -120,7 +120,7 @@ describe("signing the installer's own libraries", () => {
     const preview = readFileSync(join(root, '.github/workflows/preview.yml'), 'utf8').replace(/\r\n/g, '\n')
     const step = preview.match(/- name: Check inside the installer\n([\s\S]*?)\n      [-#]/)?.[1] ?? ''
     expect(step).toContain("if: runner.os == 'Windows' && env.SIGNED == 'true'")
-    expect(step).toContain('node app/scripts/installer-signed-check.mjs app/dist/Yogurt-windows-x64.exe')
+    expect(step).toContain('node app/scripts/installer-signed-check.mjs app/dist/Hark-windows-x64.exe')
     expect(preview.indexOf('Check inside the installer')).toBeLessThan(preview.indexOf('actions/upload-artifact@'))
   })
 })

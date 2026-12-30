@@ -4,7 +4,7 @@ import { copyFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, join } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import { toMarkdownFile } from '../shared/exportNotes'
-import { keepFrontMatter, meetingProperties, noteWithProperties, yogurtIdOf } from '../shared/frontMatter'
+import { keepFrontMatter, meetingProperties, noteWithProperties, harkIdOf } from '../shared/frontMatter'
 import { t } from '../shared/i18n'
 import type { Meeting, Notes, Segment, Store } from './store'
 export { keepFrontMatter } from '../shared/frontMatter'
@@ -48,7 +48,7 @@ export function pickName(stem: string, id: string, taken: Set<string>, onDisk: (
 
 /** the meeting id a file of ours carries in its front matter, wherever in it the person put it */
 export function idInFile(head: string): string | null {
-  return yogurtIdOf(head) ?? null
+  return harkIdOf(head) ?? null
 }
 
 const TRACKS = ['me', 'them'] as const
@@ -199,7 +199,7 @@ export function createAutoExporter(d: {
 
   /**
    * Each side's recording beside the note, copied again only when its size changed (a resumed meeting). A copy stays,
-   * with its link, after its recording is deleted in Yogurt. A file of that name that isn't ours is left alone,
+   * with its link, after its recording is deleted in Hark. A file of that name that isn't ours is left alone,
    * unless it is the same size: then it is ours from before the index was lost.
    */
   async function copyAudio(dir: string, id: string, noteName: string, was: AudioCopies = {}): Promise<AudioCopies> {

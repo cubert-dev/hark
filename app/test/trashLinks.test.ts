@@ -172,7 +172,7 @@ it('does not move anything when the link state cannot be read', async () => {
   vi.mocked(window.yogurt.share.list).mockRejectedValueOnce(new Error('unavailable'))
   expect(await moveToTrash('note')).toBe(false)
   expect(trash).not.toHaveBeenCalled()
-  expect(shownToast().title).toBe("Yogurt couldn't move this note to the Trash. Try again.")
+  expect(shownToast().title).toBe("Hark couldn't move this note to the Trash. Try again.")
 })
 
 it.each([[true, 'Anyone with the link will lose access.'], [false, '']])('Delete forever adds the link line only for a live link (%s)', async (live, line) => {
@@ -202,7 +202,7 @@ it('clears the sharing detail when Undo replaces the toast with an error', async
   expect(shownToast()).toMatchObject({ type: 'success', description: 'Sharing stopped.' })
   restore.mockRejectedValueOnce(new Error('offline'))
   press(shownToast()); await settle()
-  expect(toasts.update).toHaveBeenLastCalledWith('trash-toast', expect.objectContaining({ type: 'error', title: "Yogurt couldn't make that change.", description: undefined, timeout: 0 }))
+  expect(toasts.update).toHaveBeenLastCalledWith('trash-toast', expect.objectContaining({ type: 'error', title: "Hark couldn't make that change.", description: undefined, timeout: 0 }))
   expect(toasts.close).not.toHaveBeenCalled()
 })
 

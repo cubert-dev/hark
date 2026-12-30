@@ -38,7 +38,7 @@ class Socket extends EventEmitter {
 let socket: Socket
 let sockets: Socket[]
 let adv: Advertiser
-const advert = { name: 'Yogurt test', port: 50500, txt: { pairing: '1' } }
+const advert = { name: 'Hark test', port: 50500, txt: { pairing: '1' } }
 beforeEach(() => {
   vi.useFakeTimers()
   socket = new Socket()
@@ -221,6 +221,6 @@ it('names a .local host the phone can resolve, whatever the computer calls itsel
   await vi.advanceTimersByTimeAsync(2000)
   const answers = socket.packets.flatMap(p => p.answers ?? []).filter(r => r.ttl > 0)
   const target = (answers.find(r => r.type === 'SRV')?.data as { target: string }).target
-  expect(target).toBe('Yogurt-test.local')
+  expect(target).toBe('Hark-test.local')
   expect(answers.filter(r => r.type === 'A').map(r => (r as unknown as { name: string }).name)).toEqual([target])
 })

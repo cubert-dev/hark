@@ -54,7 +54,7 @@ export function FoldersNav({ folders, route, go }: { folders?: Folder[]; route: 
       if (!await window.yogurt.folders.reorder(next)) throw new Error('Folder list changed')
     } catch {
       setOrder(undefined)
-      toasts.add({ type: 'error', title: t("Yogurt couldn't make that change. Try again.") })
+      toasts.add({ type: 'error', title: t("Hark couldn't make that change. Try again.") })
     } finally { setBusy(false) }
   }
   const move = (id: string, step: number) => {
@@ -171,7 +171,7 @@ function FolderItem({ folder, current, go, onRename, onDelete, onAppearance, con
         const ids = draggedMeetings(e.dataTransfer.getData(MEETING_DRAG))
         if (ids.length) {
           e.preventDefault()
-          void addMeetingsToFolder(folder.id, ids).catch(() => toasts.add({ type: 'error', title: t("Yogurt couldn't add this note to the folder. Try again.") }))
+          void addMeetingsToFolder(folder.id, ids).catch(() => toasts.add({ type: 'error', title: t("Hark couldn't add this note to the folder. Try again.") }))
         }
       }}>
       <FolderGlyph appearance={folder} />

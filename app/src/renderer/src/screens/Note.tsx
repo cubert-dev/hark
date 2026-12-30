@@ -434,9 +434,9 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
     try {
       const started=await window.yogurt.transcript.run(id,again,spoken)
       if(started)setPrimary('transcript')
-      else if(spoken!==undefined)toasts.add({ type: 'error',title:t("Yogurt couldn't transcribe this file.")})
+      else if(spoken!==undefined)toasts.add({ type: 'error',title:t("Hark couldn't transcribe this file.")})
       return started
-    } catch {toasts.add({ type: 'error',title:t("Yogurt couldn't transcribe this file.")});return false}
+    } catch {toasts.add({ type: 'error',title:t("Hark couldn't transcribe this file.")});return false}
   }
   const transcriptReason = recording || m.stopSavePending ? t('Available after recording')
     : summaryLabel ?? (finishing ? t('Transcribing…') : !hasAudio ? t('Audio is unavailable.') : undefined)
@@ -468,7 +468,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
           state={displayedProcessing === 'summarizing' ? undefined : displayedProcessing}
           summary={displayedSummary?.label} waiting={displayedSummary?.hold ?? hold}
           arriving={statusArrived.current && !reducedMotion} leaving={!processing}
-          onStop={() => void (transcribing ? window.yogurt.transcript.stop(id) : window.yogurt.notes.stop(id)).catch(() => toasts.add({ type: 'error', title: t("Yogurt couldn't make that change. Try again.") }))} />}
+          onStop={() => void (transcribing ? window.yogurt.transcript.stop(id) : window.yogurt.notes.stop(id)).catch(() => toasts.add({ type: 'error', title: t("Hark couldn't make that change. Try again.") }))} />}
         <ShareMenu id={id} shown={shown} status={notes.status} summaryLabel={summaryLabel} hasEnhanced={hasSummary} hasNotes={!!notes.mine.trim()} hasTranscript={hasTranscript} trashed={trashed} beforeUse={saveAll} />
           <NoteMenu key={id} recordingActions={recording && !stoppedHere && !session?.recording ? { paused: !!m.paused, busy: pausing, pause: () => { void togglePause() }, stop: stopRecording } : undefined}
             transcription={{reason:transcriptReason,run:()=>void runTranscript(true)}} generation={generation} hasSummary={hasSummary} edited={notes.edited || editedHere} rewriteOpen={rewriteOpen} setRewriteOpen={setRewriteOpen}
@@ -478,7 +478,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
       {headerResume ? <StartRecording testId="note-resume" primaryBusy={resumeBusy} primaryLabel={t('Resume recording')}
         primaryTitle={t('Resume recording in this note')} onPrimary={() => { void resumeRecording() }} />
         : m.state === 'prepared' && !trashed ? <PreparedRecording state={preCall} starting={starting} onStart={() => { void startPrepared() }}
-        onCancel={() => { void window.yogurt.preCall.cancel(id).then(() => toasts.add({ type: 'info', title: t('Recording won’t start automatically.'), data: { testId: 'pre-call-cancelled' } })).catch(() => toasts.add({ type: 'error', title: t("Yogurt couldn't make that change. Try again.") })) }} />
+        onCancel={() => { void window.yogurt.preCall.cancel(id).then(() => toasts.add({ type: 'info', title: t('Recording won’t start automatically.'), data: { testId: 'pre-call-cancelled' } })).catch(() => toasts.add({ type: 'error', title: t("Hark couldn't make that change. Try again.") })) }} />
         : <StartRecording newNote primaryBusy={starting} onResume={resumable && !m.stopSavePending ? () => void resumeRecording() : undefined} />}
       <div data-testid="note-state" data-state={m.state} data-paused={!!m.paused} className="note-layout relative flex min-w-0 flex-1 flex-col" data-tab-pointer={tabPointer}>
         <div ref={readingArea} className="note-reading-area">
@@ -552,7 +552,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
         <footer ref={setFloating} className="note-footer">
             {m.stopSavePending && (
               <InlineError testId="note-stop-unsaved" className="mt-5">
-                <span>{t("Recording stopped. Yogurt couldn't save when it ended. Keep Yogurt open.")}</span>
+                <span>{t("Recording stopped. Hark couldn't save when it ended. Keep Hark open.")}</span>
                 <button data-testid="note-stop-retry" disabled={retryingStop} className="workspace-button" onClick={() => {
                   setRetryingStop(true)
                   void window.yogurt.meetings.retryStopSave(id).then((saved) => {
@@ -569,7 +569,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
               </div>
               <ActionTooltip><button type="button" className="ghost-btn workspace-icon shrink-0" aria-label={t('Close')} onClick={() => {
                 void window.yogurt.notes.dismissPeopleChange(id, attendeeMembership(m.attendees)).catch(() => {
-                  toasts.add({ type: 'error', title: t("Yogurt couldn't make that change. Try again.") })
+                  toasts.add({ type: 'error', title: t("Hark couldn't make that change. Try again.") })
                 })
               }}><X size={14} aria-hidden="true" /></button></ActionTooltip>
             </div>
@@ -583,7 +583,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
           {saveStatus !== 'failed' && <p data-testid="note-save-status" data-state={saveStatus} role="status" className="sr-only">
             {saveStatus === 'saving' ? t('Saving…') : osWords({ mac: t('Saved on this Mac'), other: t('Saved on this computer') })}
           </p>}
-          {startFailed && <p role="alert" className="pointer-events-auto mx-auto mt-3 w-fit text-[13px] text-danger">{t("Yogurt couldn't start the notes.")}</p>}
+          {startFailed && <p role="alert" className="pointer-events-auto mx-auto mt-3 w-fit text-[13px] text-danger">{t("Hark couldn't start the notes.")}</p>}
           {resumeFailed && <p data-testid="note-resume-failed" role="alert" className="pointer-events-auto mx-auto mt-3 w-fit max-w-[calc(100%-32px)] text-[13px] text-danger">{t("Couldn't resume recording. Your existing note and audio are kept.")}</p>}
           {pauseFailed && recording && <p role="alert" className="pointer-events-auto mx-auto mt-3 w-fit text-[13px] text-danger">{pauseFailed === 'pause' ? t("Couldn't pause the recording.") : t("Couldn't resume the recording.")}</p>}
           {recording && recorder?.meetingId === id && <MicFeedback state={recorder.micState} paused={!!m.paused} />}
@@ -622,7 +622,7 @@ export function Title({ meeting, editing, onEdit, pageUndo }: { meeting: Pick<Me
     void window.yogurt.meetings.rename(id, value).catch(() => {
       if (request.current !== revision) return
       writes.current.clear(); saved.current = acknowledged.current
-      toasts.add({ type: 'error', title: t("Yogurt couldn't make that change. Try again.") })
+      toasts.add({ type: 'error', title: t("Hark couldn't make that change. Try again.") })
     })
   }
   useEffect(() => pageUndo.register('title', {
@@ -696,7 +696,7 @@ export function Enhanced({ notes, presentation, setup, activity = summaryActivit
   if (presentation === 'failed') {
     return (
       <InlineError testId="note-enhanced-failed">
-        <span>{t("Yogurt couldn't generate this summary.")}{notes.error && <> {notes.error}</>}</span>
+        <span>{t("Hark couldn't generate this summary.")}{notes.error && <> {notes.error}</>}</span>
         <button onClick={onRetry} className="workspace-button">{t('Try again')}</button>
       </InlineError>
     )
@@ -712,7 +712,7 @@ export function Enhanced({ notes, presentation, setup, activity = summaryActivit
     {step && !started.current ? <SummaryWaiting step={step} /> :
       <div ref={surface} data-testid="note-enhanced" data-status={status} className={writing ? 'streaming' : ''}>
         {status === 'failed' && <InlineError testId="note-enhanced-rewrite-failed" className="mb-6">
-          <span>{t("Yogurt couldn't regenerate the summary, so your previous version is still shown.")}{notes.error && <> {notes.error}</>}</span>
+          <span>{t("Hark couldn't regenerate the summary, so your previous version is still shown.")}{notes.error && <> {notes.error}</>}</span>
           <button onClick={onRetry} className="workspace-button">{t('Try again')}</button>
         </InlineError>}
         <Editor pageUndo={pageUndo} focus={focus} testId="note-enhanced-editor" label={t('Summary')} className="enhanced" markdown={writing ? draft : notes.enhanced ?? ''} streaming={writing} editable={!writing && !disabled} onChange={onChange} onBlur={onBlur} />

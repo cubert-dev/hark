@@ -72,7 +72,7 @@ export function CornerMenu({ visible, section, release, go, shortcuts }: { visib
         </Tooltip.Root>
         <Menu.Portal>
           <Menu.Positioner side="top" align="start" sideOffset={8} collisionPadding={8} positionMethod="fixed" className="corner-position">
-            <Menu.Popup aria-label={t('Yogurt menu')} data-testid="corner-menu" className="menu-entry workspace-menu corner-menu"
+            <Menu.Popup aria-label={t('Hark menu')} data-testid="corner-menu" className="menu-entry workspace-menu corner-menu"
               data-suppress-hover={entering || undefined} onPointerMove={event => {
                 if (entering && (event.movementX || event.movementY)) setEntering(false)
               }}

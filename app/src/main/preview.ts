@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { fakeAccess, setFakeCalendar } from './fake'
 
 /**
- * --preview (pnpm preview): Yogurt with a made-up library. A pretend update becomes ready two seconds
+ * --preview (pnpm preview): Hark with a made-up library. A pretend update becomes ready two seconds
  * after the window first appears. Restarting takes another two seconds, then hides and reopens the
  * window on the pretend new version without quitting this process or offering the update again.
  * Cmd/Ctrl+Shift+D toggles the dictation reminder in this window.

@@ -17,7 +17,7 @@ import { MAX_WIDGET_SURFACE, notchLayout, type DisplayNotch, widgetLayout, widge
 const BACKGROUND = process.env.YOGURT_BACKGROUND === '1'
 const FIRST_W = 79, FIRST_H = 42
 
-/** Remembered while Yogurt runs, including the next meeting and temporary warning cards. */
+/** Remembered while Hark runs, including the next meeting and temporary warning cards. */
 let lastWidth = FIRST_W
 let lastPosition: { x: number; y: number } | null = null
 
@@ -80,7 +80,7 @@ export function createWidget(d: { open(meetingId: string): void; stop(meetingId:
   onScreenChanged?(): void
   /** the computer the windows are made for (a Mac's panel, a tool window elsewhere) */
   windowOs?: string
-  /** the computer Yogurt really runs on (tests pass one) */
+  /** the computer Hark really runs on (tests pass one) */
   platform?: NodeJS.Platform }) {
   const model = new WidgetModel(d.os)
   let speech = silentSpeech
@@ -161,7 +161,7 @@ export function createWidget(d: { open(meetingId: string): void; stop(meetingId:
     place(next ?? undefined)
   }
 
-  /** what's on: the pill (or notch) would show while Yogurt is in the background */
+  /** what's on: the pill (or notch) would show while Hark is in the background */
   const inBackground = () => {
     const view = model.view(Date.now())
     return !!view && (d.recordingIndicator?.() ?? 'pill') !== 'off' && (!!layout?.notch || (view.kind === 'recording' && !view.paused))

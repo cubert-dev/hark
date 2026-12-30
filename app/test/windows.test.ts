@@ -25,7 +25,7 @@ const files = (dir: string): string[] => readdirSync(dir).flatMap(name => {
   return statSync(path).isDirectory() ? files(path) : /\.tsx?$/.test(name) ? [path] : []
 })
 
-it('makes every Yogurt window through newWindow, so a window added later is hidden from sharing too', () => {
+it('makes every Hark window through newWindow, so a window added later is hidden from sharing too', () => {
   const makers = files(src).filter(f => /new\s+(?:\w+\.)?(?:BrowserWindow|BaseWindow)\b/.test(readFileSync(f, 'utf8')))
   expect(makers.map(f => relative(src, f).replaceAll('\\', '/'))).toEqual(['main/windows.ts'])
 })
@@ -66,7 +66,7 @@ describe('hide when sharing during calls and recordings only', () => {
   it('confirms a call before protecting windows and lets go only after absent readings span the grace', () => {
     const { guard, win, icon, at } = setup()
     guard.setting(true)
-    // the setting alone: screenshots outside calls show Yogurt
+    // the setting alone: screenshots outside calls show Hark
     expect(win.hidden).toBe(false)
     expect(icon).toEqual([])
     guard.call(true)

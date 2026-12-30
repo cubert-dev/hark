@@ -7,7 +7,7 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf, REGION_ARG } from '../shared/platform'
 import type { CompanionStatus } from '../shared/companion'
-import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, PromptView, SetupState, UpdateStatus, WidgetView, YogurtApi } from '../shared/types'
+import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, PromptView, SetupState, UpdateStatus, WidgetView, HarkApi } from '../shared/types'
 
 function onLevel(channel: 'widget:level' | 'dictation:level', cb: (packet: MeterPacket) => void) {
   const on = (_event: unknown, packet: MeterPacket) => cb(packet)
@@ -15,7 +15,7 @@ function onLevel(channel: 'widget:level' | 'dictation:level', cb: (packet: Meter
   return () => { ipcRenderer.off(channel, on) }
 }
 
-const api: YogurtApi = {
+const api: HarkApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
   platform: process.platform,
   os: platformOf(process.platform, process.env),

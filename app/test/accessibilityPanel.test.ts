@@ -16,8 +16,8 @@ const contents = () => Object.assign(new EventEmitter(), { ipc: new EventEmitter
 function setup(fake = false) {
   vi.stubEnv('YOGURT_FAKE', fake ? '1' : '0')
   vi.stubEnv('YOGURT_BACKGROUND', '0')
-  const file = join(process.cwd(), 'Yogurt.app')
-  mac.exe.mockReturnValue(join(file, 'Contents', 'MacOS', 'Yogurt'))
+  const file = join(process.cwd(), 'Hark.app')
+  mac.exe.mockReturnValue(join(file, 'Contents', 'MacOS', 'Hark'))
   mac.display.mockReturnValue({ workArea: { x: 0, y: 0, width: 1280, height: 960 } })
   mac.packaged = true
   const owner = Object.assign(new EventEmitter(), {

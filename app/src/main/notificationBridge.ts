@@ -21,13 +21,13 @@ function load() {
 }
 
 /**
- * A Mac: a click on this floating panel never makes Yogurt the active app, so the person's app keeps the keyboard and
+ * A Mac: a click on this floating panel never makes Hark the active app, so the person's app keeps the keyboard and
  * macOS never jumps to the desktop holding the main window. Call it before the window first shows.
  */
 export function preventPanelActivation(w: { getNativeWindowHandle(): Buffer }) {
   if (process.platform !== 'darwin') return
-  try { if (!load().preventActivation(w.getNativeWindowHandle())) console.warn('WINDOW', 'this macOS cannot keep a pill from activating Yogurt') }
-  catch (err) { console.warn('WINDOW', `could not keep a pill from activating Yogurt: ${err}`) }
+  try { if (!load().preventActivation(w.getNativeWindowHandle())) console.warn('WINDOW', 'this macOS cannot keep a pill from activating Hark') }
+  catch (err) { console.warn('WINDOW', `could not keep a pill from activating Hark: ${err}`) }
 }
 
 /** Pinned windows (the notch) stay put through Mission Control and desktop swipes; others behave as floating utilities. */

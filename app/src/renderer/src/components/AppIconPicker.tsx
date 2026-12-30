@@ -14,7 +14,7 @@ export function AppIconPicker({ value, busy, onValueChange }: { value: AppIcon; 
   return <div className="settings-row settings-icon-row">
     <div className="settings-row-copy">
       <SettingsLabel htmlFor="settings-app-icon" data-settings-keywords={[t('Dynamic'), ...Object.values(APP_ICON_ALTERNATES)].join(' ')}>{t('App icon')}</SettingsLabel>
-      <SettingsInfo id="settings-app-icon-description">{osWords({ mac: t('Other icons change only the Dock. Finder and Launchpad show Dynamic.'), other: t('Changes window and taskbar icons while Yogurt is open.') })}</SettingsInfo>
+      <SettingsInfo id="settings-app-icon-description">{osWords({ mac: t('Other icons change only the Dock. Finder and Launchpad show Dynamic.'), other: t('Changes window and taskbar icons while Hark is open.') })}</SettingsInfo>
     </div>
     <fieldset role="radiogroup" id="settings-app-icon" className="settings-icon-picker" aria-labelledby="settings-app-icon-label" aria-describedby="settings-app-icon-description" aria-busy={busy || undefined}
       onFocus={event => { if (event.target === event.currentTarget) event.currentTarget.querySelector<HTMLInputElement>('input:checked')?.focus() }}

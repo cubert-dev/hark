@@ -466,17 +466,17 @@ function Turn({ turn, chat, panel, onSource, onRetry, retryDisabled }: TurnProps
         </Tooltip.Trigger>
         <ActionTooltipPopup label={t('Regenerate')} />
       </Tooltip.Root>
-      {turn.scope && <AnswerScope chips={turn.scope} />}<span role="status" className={failed ? 'text-danger' : 'sr-only'}>{failed ? t("Yogurt couldn't copy.") : copied ? t('Copied') : ''}</span>
+      {turn.scope && <AnswerScope chips={turn.scope} />}<span role="status" className={failed ? 'text-danger' : 'sr-only'}>{failed ? t("Hark couldn't copy.") : copied ? t('Copied') : ''}</span>
     </div>}
     {turn.status === 'stopped' && <p className="text-xs text-muted">{answer ? t('Stopped') : t('Stopped before answering')}</p>}
     {turn.fallback && turn.status === 'done' && <p data-testid="chat-answer-fallback" className="mt-2 text-[12px] text-muted">{turn.fallback}</p>}
-    {turn.status === 'failed' && <InlineError testId="chat-answer-error"><span>{t("Yogurt couldn't answer that.")}{turn.error && <> {turn.error}</>}</span><button type="button" className="workspace-button" disabled={retryDisabled} onClick={onRetry}>{t('Try again')}</button></InlineError>}
+    {turn.status === 'failed' && <InlineError testId="chat-answer-error"><span>{t("Hark couldn't answer that.")}{turn.error && <> {turn.error}</>}</span><button type="button" className="workspace-button" disabled={retryDisabled} onClick={onRetry}>{t('Try again')}</button></InlineError>}
   </>
 }
 
 function WaitingTurn({ chat, classic = false }: { chat: ConversationView; classic?: boolean }) {
-  if (chat.waitsForModel) return <NotesModelWait downloading={percent => <p role="status" className="text-sm text-muted">{t("Your question is waiting for Yogurt's AI to download.")} <span className="whitespace-nowrap">{percent}</span></p>}><p role="status" className="text-sm text-muted">{t('Getting ready to answer. Yogurt is still setting up.')}</p></NotesModelWait>
-  return <p className="chat-progress" role="status">{chat.waitsForMeeting ? t('Yogurt will answer once the meeting ends.') : <><ThinkingDots />{classic ? <ClassicStepText /> : <StepText />}</>}</p>
+  if (chat.waitsForModel) return <NotesModelWait downloading={percent => <p role="status" className="text-sm text-muted">{t("Your question is waiting for Hark's AI to download.")} <span className="whitespace-nowrap">{percent}</span></p>}><p role="status" className="text-sm text-muted">{t('Getting ready to answer. Hark is still setting up.')}</p></NotesModelWait>
+  return <p className="chat-progress" role="status">{chat.waitsForMeeting ? t('Hark will answer once the meeting ends.') : <><ThinkingDots />{classic ? <ClassicStepText /> : <StepText />}</>}</p>
 }
 
 function StepText() {
@@ -495,10 +495,10 @@ function ClassicTurn({ turn, chat, panel, onSource, onRetry, retryDisabled }: Tu
     {answer && <div data-testid={`${prefix}-answer`} dir="auto" data-streaming={live || undefined} className={`note-prose chat-answer${live ? ' stream-caret' : ''}`}><AnswerText md={answer} live={live} sources={turn.sources} onSource={onSource} /></div>}
     {answer && !live && <div className="chat-answer-actions"><button className="text-action chat-copy-action" data-testid="chat-copy-answer" aria-label={copied ? t('Copied') : t('Copy answer')} onClick={() => {
       void navigator.clipboard.writeText(turn.answer).then(() => { setCopied(true); setFailed(false) }).catch(() => setFailed(true))
-    }}><Swap show={copied ? 'done' : 'copy'} options={{ copy: <Copy className="flex-none" size={13} />, done: <Check size={13} /> }} /><SwapText text={copied ? t('Copied') : t('Copy')} /></button>{turn.scope && <AnswerScope chips={turn.scope} />}<span role="status" className={failed ? 'text-danger' : 'sr-only'}>{failed ? t("Yogurt couldn't copy.") : copied ? t('Copied') : ''}</span></div>}
+    }}><Swap show={copied ? 'done' : 'copy'} options={{ copy: <Copy className="flex-none" size={13} />, done: <Check size={13} /> }} /><SwapText text={copied ? t('Copied') : t('Copy')} /></button>{turn.scope && <AnswerScope chips={turn.scope} />}<span role="status" className={failed ? 'text-danger' : 'sr-only'}>{failed ? t("Hark couldn't copy.") : copied ? t('Copied') : ''}</span></div>}
     {turn.status === 'stopped' && <p className="text-xs text-muted">{answer ? t('Stopped') : t('Stopped before answering')}</p>}
     {turn.fallback && turn.status === 'done' && <p data-testid="chat-answer-fallback" className="mt-2 text-[12px] text-muted">{turn.fallback}</p>}
-    {turn.status === 'failed' && <InlineError testId="chat-answer-error"><span>{t("Yogurt couldn't answer that.")}{turn.error && <> {turn.error}</>}</span><button type="button" className="workspace-button" disabled={retryDisabled} onClick={onRetry}>{t('Try again')}</button></InlineError>}
+    {turn.status === 'failed' && <InlineError testId="chat-answer-error"><span>{t("Hark couldn't answer that.")}{turn.error && <> {turn.error}</>}</span><button type="button" className="workspace-button" disabled={retryDisabled} onClick={onRetry}>{t('Try again')}</button></InlineError>}
   </>
 }
 

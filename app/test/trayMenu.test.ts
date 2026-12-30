@@ -216,7 +216,7 @@ it('keeps elapsed time out of the recording title and names the paused state', (
   expect(trayTitle(null)).toBe('')
   expect(trayTitle({ paused: false })).toBe('')
   expect(trayTitle({ paused: true })).toBe('Paused')
-  expect(trayLook('darwin', { paused: false }, 3661000).tooltip).toBe('Yogurt is recording · 1:01:01')
+  expect(trayLook('darwin', { paused: false }, 3661000).tooltip).toBe('Hark is recording · 1:01:01')
 })
 
 describe('Windows and Linux tray', () => {
@@ -225,8 +225,8 @@ describe('Windows and Linux tray', () => {
     expect([settings(), settings('darwin'), settings('win32'), settings('linux')]).toEqual(['Command+,', 'Command+,', 'Ctrl+,', 'Ctrl+,'])
   })
   it('a Mac keeps its template icon and moves recording elapsed time into the tooltip', () => {
-    expect(trayLook('darwin', null, 0)).toEqual({ icon: 'tray', template: true, title: '', tooltip: 'Yogurt' })
-    expect(trayLook('darwin', { paused: false }, 723000)).toEqual({ icon: 'tray', template: true, title: '', tooltip: 'Yogurt is recording · 12:03' })
+    expect(trayLook('darwin', null, 0)).toEqual({ icon: 'tray', template: true, title: '', tooltip: 'Hark' })
+    expect(trayLook('darwin', { paused: false }, 723000)).toEqual({ icon: 'tray', template: true, title: '', tooltip: 'Hark is recording · 12:03' })
     expect(trayLook('darwin', { paused: true }, 723000)).toEqual({ icon: 'tray-titled', template: true, title: 'Paused', tooltip: 'Recording paused · 12:03' })
   })
   // Each tooltip change makes Electron's Linux tray send its whole menu again, and GNOME redraws an open menu: a clock in
@@ -239,7 +239,7 @@ describe('Windows and Linux tray', () => {
   it('shows the selected live calendar event during recording, keeping Paused ahead of it', () => {
     const live = { ...event, start: now - 60_000, end: now + 8 * 60_000 }
     const active = { paused: false, eventId: live.id }
-    expect(trayLook('darwin', active, 723000, live, now)).toMatchObject({ title: 'Launch planning · 8m left', tooltip: 'Yogurt is recording · 12:03' })
+    expect(trayLook('darwin', active, 723000, live, now)).toMatchObject({ title: 'Launch planning · 8m left', tooltip: 'Hark is recording · 12:03' })
     expect(trayLook('darwin', active, 723000, live, now, formatTrayTime, false).title).toBe('8m left')
     for (const next of [undefined, event, { ...live, end: now }]) {
       expect(trayLook('darwin', active, 723000, next, now).title).toBe('')
@@ -249,9 +249,9 @@ describe('Windows and Linux tray', () => {
   })
   it('elsewhere a colour icon, a recording one while it records, and the time in the tooltip (no title there)', () => {
     for (const os of ['win32', 'linux']) {
-      expect(trayLook(os, null, 0)).toEqual({ icon: 'tray-color', template: false, title: null, tooltip: 'Yogurt' })
+      expect(trayLook(os, null, 0)).toEqual({ icon: 'tray-color', template: false, title: null, tooltip: 'Hark' })
       // Linux: no running clock (#265), see the next test
-      expect(trayLook(os, { paused: false }, 723000)).toEqual({ icon: 'tray-recording', template: false, title: null, tooltip: os === 'linux' ? 'Yogurt is recording' : '● 12:03' })
+      expect(trayLook(os, { paused: false }, 723000)).toEqual({ icon: 'tray-recording', template: false, title: null, tooltip: os === 'linux' ? 'Hark is recording' : '● 12:03' })
       expect(trayLook(os, { paused: true }, 723000)).toEqual({ icon: 'tray-color', template: false, title: null, tooltip: 'Paused' })
     }
   })
@@ -280,16 +280,16 @@ describe('idle meeting title', () => {
     }
   })
 
-  // Settings → General "Hide Yogurt from screen shares during calls": the icon steps aside during calls only, so it shows no meeting name
+  // Settings → General "Hide Hark from screen shares during calls": the icon steps aside during calls only, so it shows no meeting name
   it.each([
     [360, 'in 6 h'], [30, 'in 30 m'], [0, '30m left'], [24 * 60, 'in 24 h'],
     [24 * 60 + 1 / 60, 'Nov 10 1:00 PM'], [-30, ''],
-  ] as const)('names no meeting %s minutes before it while Yogurt hides from screen sharing', (offset, when) => {
+  ] as const)('names no meeting %s minutes before it while Hark hides from screen sharing', (offset, when) => {
     const start = now + offset * min
     const next = nextTrayEvent([{ ...event, start, end: start + 30 * min }], now)
     expect(trayTitle(null, next, now, formatTrayTime, false)).toBe(when)
     expect(trayLook('darwin', null, 0, next, now, formatTrayTime, false)).toMatchObject({ title: when, icon: when ? 'tray-titled' : 'tray' })
-    for (const os of ['linux', 'win32']) expect(trayLook(os, null, 0, next, now, formatTrayTime, false).tooltip).toBe(when || 'Yogurt')
+    for (const os of ['linux', 'win32']) expect(trayLook(os, null, 0, next, now, formatTrayTime, false).tooltip).toBe(when || 'Hark')
     // Elapsed time stays in the tooltip when names are hidden.
     expect(trayLook('darwin', { paused: false }, 723000, undefined, now, formatTrayTime, false).title).toBe('')
     expect(trayLook('win32', { paused: false }, 723000, undefined, now, formatTrayTime, false).tooltip).toBe('● 12:03')
@@ -360,7 +360,7 @@ describe('idle meeting title', () => {
     for (const paused of [false, true]) {
       expect(trayLook('darwin', { paused, eventId: live.id }, 754000, live, now).title).toBe(paused ? 'En pause' : trayTitle(null, live, now))
       expect(trayLook('win32', { paused }, 754000, live, now).tooltip).toBe(paused ? 'En pause' : '● 12:34')
-      expect(trayLook('linux', { paused }, 754000, live, now).tooltip).toBe(paused ? 'En pause' : t('Yogurt is recording'))
+      expect(trayLook('linux', { paused }, 754000, live, now).tooltip).toBe(paused ? 'En pause' : t('Hark is recording'))
     }
   })
 
@@ -532,7 +532,7 @@ it('keeps today’s solo blocks in the menu and tomorrow’s real meeting in the
   const active = { eventId: block.id, paused: false }
   expect(nextTrayEvent([block, tomorrow], now, active)).toBe(block)
   expect(trayTitle(active, block, now)).toBe('Launch planning · 2h left')
-  expect(trayLook('darwin', active, 723000, block, now)).toMatchObject({ icon: 'tray-titled', template: true, tooltip: 'Yogurt is recording · 12:03' })
+  expect(trayLook('darwin', active, 723000, block, now)).toMatchObject({ icon: 'tray-titled', template: true, tooltip: 'Hark is recording · 12:03' })
 })
 
 it.each([

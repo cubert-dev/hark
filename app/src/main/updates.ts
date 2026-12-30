@@ -29,7 +29,7 @@ export function feedFile(platform: string): string {
 }
 
 /** The newest release's feed, as GitHub serves it: the same file, and the same download count, as the updater's own check. */
-export const feedUrl = (platform: string): string => `https://github.com/FrigadeHQ/yogurt/releases/latest/download/${feedFile(platform)}`
+export const feedUrl = (platform: string): string => `https://github.com/cubert-dev/hark/releases/latest/download/${feedFile(platform)}`
 
 /**
  * Installed copies update themselves from GitHub Releases (latest-mac.yml, latest.yml for the Windows installer,
@@ -64,7 +64,7 @@ export function finishQuit(): boolean {
 }
 
 /**
- * Settings → Updates: the version, what the updater is doing, the on/off switch, and Restart Yogurt once a version is ready.
+ * Settings → Updates: the version, what the updater is doing, the on/off switch, and Restart Hark once a version is ready.
  * available: false in a build that never updates (see updatesOn); Settings then shows only the version.
  * Both restart controls use the same live-session check as the restart handler.
  */
@@ -113,7 +113,7 @@ export async function hookUpdates(d: {
   ipcMain.handle('updates:set', (_e, on: unknown) => {
     if (typeof on !== 'boolean') return status()
     updateSettings(d.file, { autoUpdate: on ? undefined : false })
-    // off means off: a version that already downloaded doesn't install on quit either (Restart Yogurt still can)
+    // off means off: a version that already downloaded doesn't install on quit either (Restart Hark still can)
     if (updater) updater.autoInstallOnAppQuit = on
     if (on) check()
     return status()
@@ -127,7 +127,7 @@ export async function hookUpdates(d: {
   ipcMain.handle('updates:restart', () => {
     if (state !== 'ready') return false
     if (restartBlocked() || restartRequested() || cancelPreview || d.quitting?.()) return 'blocked'
-    // fake mode: as if Yogurt came back on the new version
+    // fake mode: as if Hark came back on the new version
     if (d.fake) {
       const fake = d.fake, preview = fake.preview
       const complete = () => {
@@ -170,7 +170,7 @@ export async function hookUpdates(d: {
   const checked = () => updateSettings(d.file, { lastUpdateCheck: now() })
   // A copy with a version downloaded and waiting for a restart doesn't ask the updater again, so it would drop out of the
   // daily count until it quits. It fetches the same feed file instead, once a day, and nothing changes in the app:
-  // no download, no notification, Settings still says Restart Yogurt. Nothing else is sent.
+  // no download, no notification, Settings still says Restart Hark. Nothing else is sent.
   const ping = d.ping ?? ((url: string) => net.fetch(url, { cache: 'no-store' }))
   let pinging = false
   const pingFeed = () => {
@@ -203,7 +203,7 @@ export async function hookUpdates(d: {
   updater.on('update-downloaded', (info) => {
     set('ready', info.version)
     if (!Notification.isSupported() || d.quiet?.()) return
-    new Notification({ title: t('Yogurt {version} is ready', { version: info.version }), body: t('It installs the next time you quit Yogurt.') }).show()
+    new Notification({ title: t('Hark {version} is ready', { version: info.version }), body: t('It installs the next time you quit Hark.') }).show()
   })
   updater.on('error', (err) => {
     // The installer can signal refusal by event instead of throwing. Keep the download ready for retry.

@@ -11,9 +11,9 @@ import { SettingsStatus, titleOnOverflow } from './SettingsKit'
 
 const modelName = (model: LocalModel) => model.id === 'unfinished' ? t('Unfinished downloads') : model.name
 const blockedCopy = (reason: ModelBlock) => ({
-  'in-use': t('Yogurt is using this model, so it can’t be removed.'),
+  'in-use': t('Hark is using this model, so it can’t be removed.'),
   downloading: t('This download needs to finish before you can remove it.'),
-  busy: t('Yogurt is preparing models, so they can’t be removed yet.'),
+  busy: t('Hark is preparing models, so they can’t be removed yet.'),
 })[reason]
 
 export function ModelsSettings() {
@@ -39,7 +39,7 @@ export function ModelsSettings() {
       <h2 id="models-heading" className="settings-section-heading">{osWords({ mac: t('On this Mac'), other: t('On this PC') })}</h2>
       {inventory && <span className="settings-description settings-model-size">{t('{size} on disk', { size: modelSize(inventory.bytes) })}</span>}
     </div>
-    {failed && <SettingsStatus role="alert">{t('Yogurt couldn’t read the model files.')}</SettingsStatus>}
+    {failed && <SettingsStatus role="alert">{t('Hark couldn’t read the model files.')}</SettingsStatus>}
     <LoadingContent pending={!inventory && !failed} skeleton={<div className="settings-group"><div className="settings-row"><div className="settings-row-copy"><p className="settings-label">{t('Models')}</p><p className="settings-description">{t('Writes summaries and answers questions.')}</p></div></div></div>}>
       {inventory && <div className="settings-group">
         {inventory.models.length ? inventory.models.map(model => {
@@ -83,7 +83,7 @@ function NotHere({ models }: { models: MissingModel[] }) {
     <div className="settings-models-heading">
       <h2 id="models-missing-heading" className="settings-section-heading">{osWords({ mac: t('Not on this Mac'), other: t('Not on this PC') })}</h2>
     </div>
-    {failed && <SettingsStatus role="alert">{t('Yogurt couldn’t start the download. Try again.')}</SettingsStatus>}
+    {failed && <SettingsStatus role="alert">{t('Hark couldn’t start the download. Try again.')}</SettingsStatus>}
     <div className="settings-group">
       {models.map(model => <div key={model.id} className="settings-row settings-model-row">
         <div className="settings-row-copy">
@@ -106,8 +106,8 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
     try {
       const result = await window.yogurt.models.remove(model.id)
       if (result === 'removed' || result === 'missing') { onRemoved(); return }
-      setError(result === 'failed' ? t('Yogurt couldn’t remove these files.') : blockedCopy(result))
-    } catch { setError(t('Yogurt couldn’t remove these files.')) }
+      setError(result === 'failed' ? t('Hark couldn’t remove these files.') : blockedCopy(result))
+    } catch { setError(t('Hark couldn’t remove these files.')) }
     finally { setBusy(false) }
   }
   return <Modal testId="model-remove-confirm" role="alertdialog" title={t('Remove “{name}”?', { name: modelName(model) })}
@@ -115,7 +115,7 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
       ? t('You won’t be able to use Ask or write summaries until you download it again here. Summaries turn off.')
       : model.id === 'unfinished'
       ? t('Your models keep working, and unfinished downloads restart if needed.')
-      : t('Your current models keep working, and Yogurt downloads this one again if needed.')}
+      : t('Your current models keep working, and Hark downloads this one again if needed.')}
     onCancel={onCancel} busy={busy}>
     {error && <InlineError testId="model-remove-error" className="inline-error-in-dialog"><span>{error}</span></InlineError>}
     <div className="modal-actions">

@@ -23,7 +23,7 @@ function cardBounds(width: number) {
 function createCard(kind: PromptView['kind'], os = 'darwin'): BrowserWindow {
   const background = () => nativeTheme.shouldUseDarkColors ? '#29292B' : '#FFFFFF'
   // A Mac: the Take notes card is a non-activating panel like the widget, so clicking it (its X included) never makes
-  // Yogurt the active app and brings its window forward. The stop card takes keyboard focus, so it stays a plain window.
+  // Hark the active app and brings its window forward. The stop card takes keyboard focus, so it stays a plain window.
   const type = floatingType(os, kind !== 'stop' ? 'panel' : undefined, kind === 'stop')
   const w = newWindow({
     ...(type ? { type } : {}),
@@ -47,7 +47,7 @@ function createCard(kind: PromptView['kind'], os = 'darwin'): BrowserWindow {
  * Main decides what the buttons mean; this only shows the card and passes the click on.
  */
 export function createPrompts(d: {
-  /** the call-ended notice notifies only while Yogurt is away; every other prompt is the card alone */
+  /** the call-ended notice notifies only while Hark is away; every other prompt is the card alone */
   windowVisible(): boolean
   takeNotes(p: Prompt): void
   stop(meetingId: string): void
@@ -67,7 +67,7 @@ export function createPrompts(d: {
   let view: PromptView | null = null
   let prompt: Prompt | null = null
   let joinRecord: (() => void) | null = null
-  /** the call-ended system notification, while nothing of Yogurt is on screen; kept so its click still arrives */
+  /** the call-ended system notification, while nothing of Hark is on screen; kept so its click still arrives */
   let notice: { title: string; body: string; click: () => void; n?: Notification } | null = null
 
   const close = () => {
@@ -187,7 +187,7 @@ export function createPrompts(d: {
     offer,
     askStop(m: Meeting) { prompt = null; show({ kind: 'stop', meetingId: m.id, title: m.title }) },
     hide: close,
-    /** the recording stopped by itself because the call ended: no card, a notification while Yogurt is away; clicking it opens the note to resume */
+    /** the recording stopped by itself because the call ended: no card, a notification while Hark is away; clicking it opens the note to resume */
     stopped(m: Meeting) {
       close()
       if (d.windowVisible()) return

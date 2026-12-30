@@ -81,7 +81,7 @@ it('a preview opens on a library: finished meetings, and one that just ended wit
     previewMeetings(store)
     const all = store.meetings({ limit: 100 })
     expect(all.length).toBeGreaterThan(20)
-    // newest first: the one that just ended. Yogurt writes its summary as it opens (Summarizing), and Resume shows for ten minutes after its end
+    // newest first: the one that just ended. Hark writes its summary as it opens (Summarizing), and Resume shows for ten minutes after its end
     const [recent, ...rest] = all
     expect(store.unenhancedMeetings().map((m) => m.id)).toEqual([recent.id])
     expect(recent.endedAt! + 10 * 60_000).toBeGreaterThan(before + 5 * 60_000)
@@ -97,7 +97,7 @@ it('a preview opens on a library: finished meetings, and one that just ended wit
   } finally { store.close() }
 })
 
-it('System Settings in test mode: what Yogurt opened there turns on by itself only when the run says so', async () => {
+it('System Settings in test mode: what Hark opened there turns on by itself only when the run says so', async () => {
   vi.useFakeTimers()
   vi.stubEnv('YOGURT_FAKE_PERMISSIONS', 'unknown')
   const { fakeAccess, fakeSettingsOpened } = await import('../src/main/fake')

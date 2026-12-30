@@ -58,45 +58,45 @@ describe('pickName', () => {
 
 describe('idInFile', () => {
   it('reads the meeting id from the front matter', () => {
-    expect(idInFile('---\nyogurt-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
-    expect(idInFile('---\r\nyogurt-id: abc\r\n---')).toBe('abc')
+    expect(idInFile('---\nhark-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
+    expect(idInFile('---\r\nhark-id: abc\r\n---')).toBe('abc')
   })
   it('is null for any other file', () => {
-    expect(idInFile('# Notes\nyogurt-id: abc')).toBeNull()
+    expect(idInFile('# Notes\nhark-id: abc')).toBeNull()
     expect(idInFile('')).toBeNull()
   })
   it('finds it wherever the person put it, such as after a property they added', () => {
-    expect(idInFile('---\nproject: Atlas\nyogurt-id: abc-123\ntags: [work]\n---\n\n# Hi')).toBe('abc-123')
-    expect(idInFile('---\nproject: Atlas\n---\n\nyogurt-id: abc')).toBeNull()
+    expect(idInFile('---\nproject: Atlas\nhark-id: abc-123\ntags: [work]\n---\n\n# Hi')).toBe('abc-123')
+    expect(idInFile('---\nproject: Atlas\n---\n\nhark-id: abc')).toBeNull()
   })
 })
 
 describe('keepFrontMatter', () => {
-  const generated = '---\nyogurt-id: m1\n---\n\n# Roadmap\n'
-  it('keeps the properties the person added, and only one yogurt-id', () => {
-    const kept = keepFrontMatter('---\nproject: Atlas\nyogurt-id: m1\nstatus: draft\n---\n\n# Old\n', generated)
-    expect(kept).toBe('---\nproject: Atlas\nyogurt-id: m1\nstatus: draft\n---\n\n# Roadmap\n')
+  const generated = '---\nhark-id: m1\n---\n\n# Roadmap\n'
+  it('keeps the properties the person added, and only one hark-id', () => {
+    const kept = keepFrontMatter('---\nproject: Atlas\nhark-id: m1\nstatus: draft\n---\n\n# Old\n', generated)
+    expect(kept).toBe('---\nproject: Atlas\nhark-id: m1\nstatus: draft\n---\n\n# Roadmap\n')
   })
-  it('the folders in the file are Yogurt’s too: the generated ones take their place', () => {
-    const kept = keepFrontMatter('---\nyogurt-id: m1\nfolders:\n  - "Old"\n  - "Older"\nstatus: draft\n---\n\n# Old\n', '---\nyogurt-id: m1\nfolders:\n  - "New"\n---\n\n# Roadmap\n')
-    expect(kept).toBe('---\nyogurt-id: m1\nfolders:\n  - "New"\nstatus: draft\n---\n\n# Roadmap\n')
-    expect(keepFrontMatter('---\nfolders: [Old]\nyogurt-id: m1\ntags:\n  - work\n---\n\n# Old\n', generated)).toBe('---\nyogurt-id: m1\ntags:\n  - work\n---\n\n# Roadmap\n')
+  it('the folders in the file are Hark’s too: the generated ones take their place', () => {
+    const kept = keepFrontMatter('---\nhark-id: m1\nfolders:\n  - "Old"\n  - "Older"\nstatus: draft\n---\n\n# Old\n', '---\nhark-id: m1\nfolders:\n  - "New"\n---\n\n# Roadmap\n')
+    expect(kept).toBe('---\nhark-id: m1\nfolders:\n  - "New"\nstatus: draft\n---\n\n# Roadmap\n')
+    expect(keepFrontMatter('---\nfolders: [Old]\nhark-id: m1\ntags:\n  - work\n---\n\n# Old\n', generated)).toBe('---\nhark-id: m1\ntags:\n  - work\n---\n\n# Roadmap\n')
   })
   it('replaces legacy times and people, removes absent optional keys, and keeps custom properties in place', () => {
-    const old = '---\nyogurt-id: m1\nstart: 2026-03-07T09:05\n"date": old\nend: old\nproject: Atlas\nevent-title: Old\nattendees:\n  - name: Ada\n    email: null\n# my comment\nattendee-emails: [old@example.com]\nstatus: draft\nconstructor: personal\n---\n\n# Old\n'
-    const fresh = '---\nyogurt-id: m1\ndate: 2026-03-07T09:05\nattendees: []\nattendee-emails: []\nfolders: []\n---\n\n# Roadmap\n'
-    expect(keepFrontMatter(old, fresh)).toBe('---\nyogurt-id: m1\ndate: 2026-03-07T09:05\nproject: Atlas\nattendees: []\n# my comment\nattendee-emails: []\nstatus: draft\nconstructor: personal\nfolders: []\n---\n\n# Roadmap\n')
+    const old = '---\nhark-id: m1\nstart: 2026-03-07T09:05\n"date": old\nend: old\nproject: Atlas\nevent-title: Old\nattendees:\n  - name: Ada\n    email: null\n# my comment\nattendee-emails: [old@example.com]\nstatus: draft\nconstructor: personal\n---\n\n# Old\n'
+    const fresh = '---\nhark-id: m1\ndate: 2026-03-07T09:05\nattendees: []\nattendee-emails: []\nfolders: []\n---\n\n# Roadmap\n'
+    expect(keepFrontMatter(old, fresh)).toBe('---\nhark-id: m1\ndate: 2026-03-07T09:05\nproject: Atlas\nattendees: []\n# my comment\nattendee-emails: []\nstatus: draft\nconstructor: personal\nfolders: []\n---\n\n# Roadmap\n')
   })
   it('takes the generated body and id while preserving an existing custom front matter block', () => {
     expect(keepFrontMatter('# Notes\n', generated)).toBe(generated)
-    expect(keepFrontMatter('---\nproject: Atlas\n---\n\n# Old\n', generated)).toBe('---\nproject: Atlas\nyogurt-id: m1\n---\n\n# Roadmap\n')
+    expect(keepFrontMatter('---\nproject: Atlas\n---\n\n# Old\n', generated)).toBe('---\nproject: Atlas\nhark-id: m1\n---\n\n# Roadmap\n')
   })
 })
 
 const meeting = (over: Partial<Meeting> = {}): Meeting => ({ id: 'm1', title: 'Roadmap', startedAt: at, endedAt: at + 60_000, eventId: null, app: 'Zoom',
   attendees: [{ name: 'Ada', email: null }, { name: 'Lin', email: null }], state: 'done', language: null, titleSource: 'manual', ...over } as Meeting)
 /** the fixture meeting's front matter up to its folders: started 9:05, ended a minute later, two people with no email */
-const front = '---\nyogurt-id: m1\ndate: 2026-03-07T09:05\nend: 2026-03-07T09:06\nattendees:\n  - Ada\n  - Lin\nattendee-emails: []\n'
+const front = '---\nhark-id: m1\ndate: 2026-03-07T09:05\nend: 2026-03-07T09:06\nattendees:\n  - Ada\n  - Lin\nattendee-emails: []\n'
 const seg = (startMs: number, track: 'me' | 'them', text: string, speaker: string | null = null): Segment => ({ id: startMs, meetingId: 'm1', track, startMs, endMs: startMs + 1000, text, speaker })
 
 describe('exportMarkdown', () => {
@@ -147,7 +147,7 @@ describe('exportMarkdown', () => {
   })
   it('has the linked event’s title, and no end while it has none', () => {
     const out = exportMarkdown(meeting({ eventId: 'event-1', eventTitle: 'Q3 "planning"', endedAt: null, attendees: [] }), { mine: 'x', enhanced: null, edited: false }, [], false)
-    expect(out.startsWith('---\nyogurt-id: m1\ndate: 2026-03-07T09:05\nevent-title: Q3 "planning"\nattendees: []\nattendee-emails: []\nfolders: []\n---\n')).toBe(true)
+    expect(out.startsWith('---\nhark-id: m1\ndate: 2026-03-07T09:05\nevent-title: Q3 "planning"\nattendees: []\nattendee-emails: []\nfolders: []\n---\n')).toBe(true)
     expect(exportMarkdown(meeting({ eventTitle: 'Stale title' }), { mine: 'x', enhanced: null, edited: false }, [], false)).not.toContain('event-title')
   })
   it('adds the credit when the setting is on, like Export Markdown', () => {
@@ -259,7 +259,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, readFileSync(file, 'utf8').replace(`yogurt-id: ${m.id}`, `project: Atlas\nyogurt-id: ${m.id}\nstatus: draft`))
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`hark-id: ${m.id}`, `project: Atlas\nhark-id: ${m.id}\nstatus: draft`))
     await settle(x)
     expect(readFileSync(file, 'utf8')).toContain('project: Atlas')
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
@@ -267,7 +267,7 @@ describe('createAutoExporter', () => {
     expect(after).toContain('project: Atlas')
     expect(after).toContain('status: draft')
     expect(after).toContain('later')
-    expect(after.match(/^yogurt-id:/gm)).toHaveLength(1)
+    expect(after.match(/^hark-id:/gm)).toHaveLength(1)
   })
 
   it('keeps the people in the file up as they change, each key once, beside the person’s own properties', async () => {
@@ -275,12 +275,12 @@ describe('createAutoExporter', () => {
     const m = add('Standup', { attendees: [{ name: 'Ada', email: null }] })
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, readFileSync(file, 'utf8').replace(`yogurt-id: ${m.id}`, `project: Atlas\nyogurt-id: ${m.id}`))
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`hark-id: ${m.id}`, `project: Atlas\nhark-id: ${m.id}`))
     store.updateMeeting(m.id, { attendees: [{ name: 'Ada', email: 'ada@acme.com' }, { name: 'Lin', email: null }] }); await settle(x)
     const head = readFileSync(file, 'utf8').split('\n---\n')[0]
     expect(head).toContain('attendees:\n  - Ada\n  - Lin\nattendee-emails:\n  - ada@acme.com')
     expect(head).toContain('project: Atlas')
-    for (const key of ['yogurt-id', 'date', 'end', 'attendees', 'attendee-emails']) expect(head.match(new RegExp(`^${key}:`, 'gm'))).toHaveLength(1)
+    for (const key of ['hark-id', 'date', 'end', 'attendees', 'attendee-emails']) expect(head.match(new RegExp(`^${key}:`, 'gm'))).toHaveLength(1)
     expect(head.match(/^  - Ada$/gm)).toHaveLength(1)
   })
 
@@ -289,7 +289,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0]), custom = `description: "${'Café 😀 '.repeat(800)}"`
-    writeFileSync(file, readFileSync(file, 'utf8').replace(`yogurt-id: ${m.id}`, `${custom}\n"yogurt-id": "${m.id}"`))
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`hark-id: ${m.id}`, `${custom}\n"hark-id": "${m.id}"`))
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
     expect(files()).toEqual(['2026-03-07 0905 Standup.md'])
     const after = readFileSync(file, 'utf8')
@@ -303,7 +303,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, `---\nproject: Atlas\nyogurt-id: ${m.id}\n\n# Half written\n`)
+    writeFileSync(file, `---\nproject: Atlas\nhark-id: ${m.id}\n\n# Half written\n`)
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
     expect(readFileSync(file, 'utf8')).toContain('Half written')
     expect(files().some((name) => name.includes('(2)'))).toBe(true)
@@ -557,7 +557,7 @@ describe('createAutoExporter', () => {
       expect(note('2026-03-07 0905 Daily.md')).toContain('(2026-03-07%200905%20Daily%20-%20me.m4a)')
     })
 
-    it('keeps the copy and its link after the recording is deleted in Yogurt, or the option is turned off', async () => {
+    it('keeps the copy and its link after the recording is deleted in Hark, or the option is turned off', async () => {
       const x = make(); x.start()
       const m = add('Sync'); record(m.id, 'me', 'my voice'); await settle(x)
       rmSync(join(recordings!, m.id), { recursive: true })

@@ -10,12 +10,12 @@ import { LOCALES, setLanguage, t } from '../src/shared/i18n'
 
 afterEach(() => { vi.unstubAllGlobals(); setLanguage('en') })
 
-it('asks to turn on Yogurt first, offers dragging only if missing and keeps Close outside the drag target', () => {
+it('asks to turn on Hark first, offers dragging only if missing and keeps Close outside the drag target', () => {
   vi.stubGlobal('window', { yogurt: { os: 'darwin' } })
   const html = renderToStaticMarkup(createElement(AccessibilityPanel))
   const drag = html.match(/<div[^>]*draggable="true"[^>]*>(.*?)<\/div><button[^>]*aria-label="Close".*<\/button><\/div>$/)?.[1]
   expect(drag).toContain('<img ')
-  expect(drag?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('Turn on Yogurt If it’s missing, drag the icon into the list.')
+  expect(drag?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('Turn on Hark If it’s missing, drag the icon into the list.')
 })
 
 it('holds a single meter frame in Settings and uses the live meter on the recorder', () => {

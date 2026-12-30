@@ -5,7 +5,7 @@ import { basename, join, posix } from 'node:path'
 
 /**
  * "Open Claude Code to sign in": a terminal window running Claude Code (it asks to sign in when it starts) or
- * `codex login`. Yogurt never sees the sign-in. Linux without a terminal it knows gets the command to run instead.
+ * `codex login`. Hark never sees the sign-in. Linux without a terminal it knows gets the command to run instead.
  */
 type Command = { file: string; args: string[]; script?: string; windowsVerbatimArguments?: boolean } | { manual: string }
 

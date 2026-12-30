@@ -465,7 +465,7 @@
 .ob-swap-to { color:var(--accent);animation:ob-to var(--dur-base) var(--ease-out) calc(1s + var(--dur-micro) + var(--i,0) * 260ms) both; }
 @keyframes ob-to { from { opacity:0; } }
 
-/* System Settings, drawn small: the pane, Yogurt's switch turning on, and + under the list */
+/* System Settings, drawn small: the pane, Hark's switch turning on, and + under the list */
 .ob-settings { display:grid;grid-template-columns:92px minmax(0,1fr);width:100%;max-width:380px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--float);box-shadow:var(--ob-card-shadow);text-align:start; }
 .ob-settings-side { display:flex;flex-direction:column;gap:8px;padding:11px 10px;border-inline-end:1px solid var(--line);background:var(--chrome); }
 .ob-settings-dots { display:flex;gap:5px;margin-bottom:8px; }

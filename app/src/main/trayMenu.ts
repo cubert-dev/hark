@@ -128,10 +128,10 @@ function eventDetails(event: CalEvent, recording: boolean, now: number, os: stri
 /** Keep native and hidden-test menus identical; only the native icon is optional. */
 export function trayItems(active: { id?: string; eventId?: string | null; title: string; elapsedMs: number; paused?: boolean; fallingBehind?: boolean } | null, events: CalEvent[] | undefined = undefined, now = Date.now(), os = 'darwin', clock = formatTrayTime): TrayItem[] {
   const sep: TrayItem = { id: 'sep', label: '', enabled: true }
-  const open: TrayItem = { id: 'open', label: t('Open Yogurt'), enabled: true }
-  const ask: TrayItem = { id: 'ask', label: t('Ask Yogurt'), enabled: true }
+  const open: TrayItem = { id: 'open', label: t('Open Hark'), enabled: true }
+  const ask: TrayItem = { id: 'ask', label: t('Ask Hark'), enabled: true }
   const settings: TrayItem = { id: 'settings', label: t('Settings…'), accelerator: os === 'darwin' ? 'Command+,' : 'Ctrl+,', enabled: true }
-  const quit: TrayItem = { id: 'quit', label: t('Quit Yogurt'), enabled: true }
+  const quit: TrayItem = { id: 'quit', label: t('Quit Hark'), enabled: true }
   const meeting: TrayItem[] = []
   const end = trayWindowEnd(now)
   const available = (events ?? []).filter(event => !event.allDay && !event.declined && event.end > now && event.start < end)
@@ -171,7 +171,7 @@ export function trayItems(active: { id?: string; eventId?: string | null; title:
   }
   const recording: TrayItem[] = active ? [
     { id: 'status', label: t('{title} · {time}', { title: active.paused ? t('Paused · {title}', { title: active.title }) : t('Recording · {title}', { title: active.title }), time: formatElapsed(active.elapsedMs) }), enabled: false },
-    ...(active.fallingBehind ? [{ id: 'warning' as const, label: t('Yogurt is falling behind. Some lines may be missing.'), enabled: false }] : []),
+    ...(active.fallingBehind ? [{ id: 'warning' as const, label: t('Hark is falling behind. Some lines may be missing.'), enabled: false }] : []),
     { id: 'pause', label: active.paused ? t('Resume recording') : t('Pause recording'), enabled: true },
     { id: 'stop', label: t('Stop recording'), enabled: true },
     sep,
@@ -182,7 +182,7 @@ export function trayItems(active: { id?: string; eventId?: string | null; title:
 
 /** macOS keeps elapsed recording time in the tooltip; the title shows the current calendar event's time left or Paused. */
 export function trayLook(os: string, active: { paused: boolean; eventId?: string | null } | null, elapsedMs: number, next?: CalEvent, now = Date.now(), clock = formatTrayTime, named = true): { icon: 'tray' | 'tray-titled' | 'tray-color' | 'tray-recording'; template: boolean; title: string | null; tooltip: string } {
-  const tooltip = active?.paused ? t('Recording paused') : active ? t('Yogurt is recording') : 'Yogurt'
+  const tooltip = active?.paused ? t('Recording paused') : active ? t('Hark is recording') : 'Hark'
   const title = trayTitle(active, next, now, clock, named)
   if (os === 'darwin') {
     // The titled template adds 1 pt between the mark and the native title.

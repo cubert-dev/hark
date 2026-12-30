@@ -23,7 +23,7 @@ describe('Tell speakers apart, in Settings → Recording & notes', () => {
     beginReminderOnboarding(file)
     expect(tellsSpeakersApart(loadSettings(file))).toBe(true)
   })
-  it('stays as it was for people who already use Yogurt: off unless they turned it on', () => {
+  it('stays as it was for people who already use Hark: off unless they turned it on', () => {
     const dir = profile(), file = join(dir, 'settings.json')
     writeFileSync(file, JSON.stringify({ theme: 'dark' }))
     beginReminderOnboarding(file)

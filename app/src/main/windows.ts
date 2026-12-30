@@ -20,8 +20,8 @@ export function hideWhenSharing(on: boolean): void {
 export const hiddenWhenSharing = (): boolean => hidden
 
 /**
- * Hide when sharing, only during a call or a Yogurt recording: the Mac keeps a protected window out of screenshots and
- * screen recordings as well as shares, so outside calls they show Yogurt. A call is a call app on the mic, whatever call
+ * Hide when sharing, only during a call or a Hark recording: the Mac keeps a protected window out of screenshots and
+ * screen recordings as well as shares, so outside calls they show Hark. A call is a call app on the mic, whatever call
  * detection or the calendar say. Two consecutive readings confirm a call; absent readings must span graceMs to end it
  * (a mute or a new headset lets go for a moment). A recording starting or stopping flips it at once.
  * changed: the menu bar icon steps aside meanwhile, since no app can keep it out of a share (macOS 26 draws it).

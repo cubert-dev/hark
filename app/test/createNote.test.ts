@@ -26,7 +26,7 @@ it('reports a failed save without navigating and allows another attempt', async 
   vi.stubGlobal('window', { yogurt: { meetings: { createFolderNote }, nav: { go } } })
   await createNote()
   expect(go).not.toHaveBeenCalled()
-  expect(toasts.add).toHaveBeenCalledExactlyOnceWith({ type: 'error', title: "Yogurt couldn't start the notes. Try again in a moment." })
+  expect(toasts.add).toHaveBeenCalledExactlyOnceWith({ type: 'error', title: "Hark couldn't start the notes. Try again in a moment." })
   await createNote()
   expect(go).toHaveBeenCalledExactlyOnceWith('/note/retry-note')
 })

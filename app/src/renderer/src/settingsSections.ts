@@ -20,7 +20,7 @@ export const sections = {
 }
 
 export const settingsGroups: { label(): string; sections: SettingsSection[] }[] = [
-  { label: () => 'Yogurt', sections: ['general', 'notifications', 'beta'] },
+  { label: () => 'Hark', sections: ['general', 'notifications', 'beta'] },
   { label: () => t('Recording'), sections: ['recording', 'dictionary', 'dictation', 'models'] },
   { label: () => t('Workspace'), sections: ['connections', 'import', 'storage'] },
 ]

@@ -85,7 +85,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged, hea
     try { if (!await window.yogurt.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
   }
   const summary = !view ? t('Loading calendars…')
-    : view.status === 'error' ? t("Yogurt couldn't read your calendars.")
+    : view.status === 'error' ? t("Hark couldn't read your calendars.")
     : view.status !== 'granted' ? (link ? t('Connect a calendar to see your meetings.') : t('Allow calendar access to choose your calendars.'))
     : !view.calendars.length ? (link ? t('Connect a calendar to see your meetings.') : t('No calendars found on this Mac.'))
     : !selected.length ? t('No calendars selected.')
@@ -101,12 +101,12 @@ export function CalendarSettings({ connect = false, access, onAccessChanged, hea
       <SettingsDisclosure data-testid="calendar-settings-toggle" aria-expanded={open} aria-controls="settings-calendar-list" onClick={() => { expanded = !open; setOpen(expanded) }}>
         <span className="settings-row-copy">
           <LoadingContent pending={!view} skeleton={<span className="settings-label settings-calendar-summary"><span className="loading-bar" style={{ width: 150 }} /></span>}><span data-testid="calendar-settings-summary" className="settings-label settings-calendar-summary" onMouseEnter={titleOnOverflow}>{summary}</span></LoadingContent>
-          <span className="settings-description block">{t('Yogurt reads these calendars and never changes them.')}</span>
+          <span className="settings-description block">{t('Hark reads these calendars and never changes them.')}</span>
         </span>
       </SettingsDisclosure>
       <CalendarDisclosure id="settings-calendar-list" open={open}><div className="settings-calendar-list">
         <LoadingContent pending={!view} skeleton={<Loading layout="calendars" />}>{view && <>{readFailed && <div className="settings-row">
-            <p className="settings-description settings-row-copy">{t("Yogurt couldn't read your calendars.")}</p>
+            <p className="settings-description settings-row-copy">{t("Hark couldn't read your calendars.")}</p>
             <button className="workspace-button" onClick={reload}>{t('Try again')}</button>
           </div>}
           {!link && sys === 'granted' && !view.calendars.some((c) => !c.link) && <p className="settings-row settings-description">{t('No calendars found on this Mac.')}</p>}

@@ -142,6 +142,6 @@ describe('choosing another AI for notes', () => {
     // still offered, so the current choice shows
     expect(gone.offered).toContain('claude')
     updateSettings(a.file, { notesAi: { kind: 'ollama', model: 'qwen3:8b' } })
-    expect((await a.settings.state()).problem).toBe('Yogurt couldn’t reach Ollama. Check that it’s running.')
+    expect((await a.settings.state()).problem).toBe('Hark couldn’t reach Ollama. Check that it’s running.')
   })
 })

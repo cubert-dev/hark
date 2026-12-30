@@ -1,6 +1,6 @@
 /** The folder export and Obsidian import share these properties and preserve every other property in a note. */
 export type MeetingProperties = {
-  'yogurt-id': string
+  'hark-id': string
   date: string
   end?: string
   'event-title'?: string
@@ -23,7 +23,7 @@ export function meetingProperties(m: {
   attendees: Array<{ name: string; email?: string | null }>
 }, folders: string[]): MeetingProperties {
   return {
-    'yogurt-id': m.id,
+    'hark-id': m.id,
     date: localTime(m.startedAt),
     ...(m.endedAt != null ? { end: localTime(m.endedAt) } : {}),
     ...(m.eventTitle?.trim() ? { 'event-title': m.eventTitle.trim() } : {}),
@@ -47,16 +47,19 @@ const keyOf = (line: string) => {
 }
 
 /** A note's id, including keys quoted or moved by Obsidian's Properties editor. */
-export function yogurtIdOf(text: string): string | undefined {
+export function harkIdOf(text: string): string | undefined {
   const front = frontMatter(text)
   for (const line of front ? linesOf(front) : []) {
-    const m = /^(["']?)yogurt-id\1\s*:\s*(.*?)(?:\s+#.*)?$/.exec(line)
+    const m = /^(["']?)hark-id\1\s*:\s*(.*?)(?:\s+#.*)?$/.exec(line)
     if (m) return m[2].replace(/^(["'])(.*)\1$/, '$2') || undefined
   }
 }
 
+// las integraciones heredadas (Obsidian) llaman a este mismo lector con el nombre viejo
+export const yogurtIdOf = harkIdOf
+
 // start was written by an earlier folder export; date replaces it on the next rewrite.
-const ownKeys = new Set(['yogurt-id', 'date', 'start', 'end', 'event-title', 'attendees', 'attendee-emails', 'folders'])
+const ownKeys = new Set(['hark-id', 'date', 'start', 'end', 'event-title', 'attendees', 'attendee-emails', 'folders'])
 
 /** Replace our properties in place, remove stale optional keys, and keep the person's other lines and comments. */
 export function keepFrontMatter(previous: string, generated: string): string {

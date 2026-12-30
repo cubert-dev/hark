@@ -51,7 +51,7 @@ export function useGranolaImport() {
 
 export function quotaMessage(until: number) {
   const time = new Intl.DateTimeFormat(language(), { timeStyle: 'short' }).format(until)
-  return t("Granola paused the import. Yogurt will try again at {time}.", { time })
+  return t("Granola paused the import. Hark will try again at {time}.", { time })
 }
 
 export function GranolaMethodPicker({ method, onChange, disabled = false }: { method: GranolaMethod; onChange(method: GranolaMethod): void; disabled?: boolean }) {
@@ -118,7 +118,7 @@ function GranolaMethods() {
         onDrop={method === 'csv' ? event => { event.preventDefault(); setDrag(false); setOwner('csv'); pick(event.dataTransfer.files) } : undefined}>
         <div className="settings-row-copy">
           <span className="settings-label">{method === 'connect' ? t('Account') : method === 'csv' ? t('CSV file') : t('API key')}</span>
-          <SettingsInfo>{method === 'connect' ? t('Sign in to Granola and Yogurt brings in your meetings.')
+          <SettingsInfo>{method === 'connect' ? t('Sign in to Granola and Hark brings in your meetings.')
             : method === 'csv' ? t('Works on any Granola plan. In Granola, open Settings → Profile → Generate CSV, then choose the file Granola emails you.')
             : t('For Granola Business and Enterprise. In Granola, open Settings → Connectors → API keys and create a key.')}</SettingsInfo>
           {method === 'connect' && <p className="settings-description">{status ? status.connected ? t('Connected') : t('Not connected') : t('Loading…')}</p>}

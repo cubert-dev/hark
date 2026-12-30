@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, expect, it, vi } from 'vitest'
-import { AboutYogurt } from '../src/renderer/src/components/AboutYogurt'
+import { AboutHark } from '../src/renderer/src/components/AboutHark'
 import { setLanguage } from '../src/shared/i18n'
 
 afterEach(() => { vi.unstubAllGlobals(); setLanguage('en') })
@@ -9,7 +9,7 @@ afterEach(() => { vi.unstubAllGlobals(); setLanguage('en') })
 it.each(['darwin', 'win32', 'linux'])('offers the native picker only on Mac (%s)', os => {
   setLanguage('en')
   vi.stubGlobal('window', { yogurt: { os } })
-  const html = renderToStaticMarkup(createElement(AboutYogurt))
+  const html = renderToStaticMarkup(createElement(AboutHark))
   expect(html.includes('aria-haspopup="menu"')).toBe(os === 'darwin')
   expect(html).toContain('aria-label="Copy link"')
   expect(html).toContain('data-widest="Copied"')

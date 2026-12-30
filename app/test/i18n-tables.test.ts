@@ -7,7 +7,7 @@ import { i18nKeys } from '../scripts/i18n-keys.mjs'
 
 const keys: string[] = i18nKeys()
 // Keep the previous search, recording-indicator and microphone tooltip translations alongside their replacements.
-const retainedLabels = ['Meetings with {name}', 'Mute', 'Mute my mic in Yogurt', 'Show Yogurt in the menu bar to hide the pill.', 'Show floating recording pill', 'Unmute', 'Unmute my mic in Yogurt']
+const retainedLabels = ['Meetings with {name}', 'Mute', 'Mute my mic in Hark', 'Show Hark in the menu bar to hide the pill.', 'Show floating recording pill', 'Unmute', 'Unmute my mic in Hark']
 const dir = join(__dirname, '../src/shared/locales')
 const load = (id: string): Record<string, Entry> => JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8'))
 const blanks = (s: string) => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort()
@@ -57,13 +57,13 @@ it('translates summary cancellation and its restart state in every locale', () =
 it('translates the app location choice and removes the old Mac toggle labels', () => {
   for (const { id } of LOCALES) {
     const table = load(id)
-    for (const key of ['Show Yogurt in', 'Menu bar and Dock', 'Menu bar only', 'Dock only', 'Neither', 'To bring Yogurt back, open it from Spotlight or Applications, or use the Open Yogurt shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.']) {
+    for (const key of ['Show Hark in', 'Menu bar and Dock', 'Menu bar only', 'Dock only', 'Neither', 'To bring Hark back, open it from Spotlight or Applications, or use the Open Hark shortcut in Keyboard shortcuts. To quit, press ⌘Q in its window.']) {
       expect(keys).toContain(key)
       expect(table[key]).toBeTypeOf('string')
       expect(table[key]).not.toBe('')
       if (id !== 'en') expect(table[key]).not.toBe(key)
     }
-    for (const key of ['Show Yogurt in the menu bar', 'Show Yogurt in the Dock']) {
+    for (const key of ['Show Hark in the menu bar', 'Show Hark in the Dock']) {
       expect(keys).not.toContain(key)
       expect(table).not.toHaveProperty(key)
     }
@@ -71,14 +71,14 @@ it('translates the app location choice and removes the old Mac toggle labels', (
 })
 
 it('translates the background indicator and retires the Off hints in every locale', () => {
-  const retired = ['Show Yogurt in the menu bar to turn this off.', 'When off, the Dock icon shows you’re recording.', 'When off, the taskbar icon shows you’re recording.', 'Appears while you record with Yogurt in the background.']
+  const retired = ['Show Hark in the menu bar to turn this off.', 'When off, the Dock icon shows you’re recording.', 'When off, the taskbar icon shows you’re recording.', 'Appears while you record with Hark in the background.']
   for (const key of retired) expect(keys).not.toContain(key)
   for (const { id } of LOCALES) {
     const table = load(id)
     for (const key of retired) expect(table).not.toHaveProperty(key)
-    for (const key of ['Appears only when you’re recording and Yogurt is in the background.', 'The Notch option uses your MacBook’s built-in screen.', 'Notch needs your MacBook’s built-in screen open.', 'This meeting has no audio to transcribe again in another language.', 'Yogurt is recording']) {
+    for (const key of ['Appears only when you’re recording and Hark is in the background.', 'The Notch option uses your MacBook’s built-in screen.', 'Notch needs your MacBook’s built-in screen open.', 'This meeting has no audio to transcribe again in another language.', 'Hark is recording']) {
       expect(keys).toContain(key)
-      if (id === 'en' && key === 'Yogurt is recording') continue // The existing English label uses the key fallback.
+      if (id === 'en' && key === 'Hark is recording') continue // The existing English label uses the key fallback.
       expect(table[key]).toBeTypeOf('string')
       expect(table[key]).not.toBe('')
       if (id !== 'en') expect(table[key]).not.toBe(key)
@@ -267,8 +267,8 @@ describe.each(LOCALES.filter((l) => l.id !== 'en'))('$english', ({ id }) => {
 })
 
 it('translates recording deletion and retention in every locale', () => {
-  for (const { id } of LOCALES) for (const old of ['Delete recording', 'Delete recording?', "Yogurt couldn't delete the recording.", 'Keep recordings after meetings', 'Turn off to delete audio after the transcript and summary are saved.', 'Only applies to meetings that finish from now on.']) expect(load(id)[old]).toBeUndefined()
-  for (const { id } of LOCALES) for (const key of ["Recording deleted", "Settings", "Delete audio", "Delete audio?", "The audio is deleted for good. Your transcript and notes stay.", "Keep the audio until the transcript is saved.", "Yogurt couldn't delete the audio.", "Keep audio recordings after meetings", "When off, new meetings' audio is deleted once the summary is saved."]) {
+  for (const { id } of LOCALES) for (const old of ['Delete recording', 'Delete recording?', "Hark couldn't delete the recording.", 'Keep recordings after meetings', 'Turn off to delete audio after the transcript and summary are saved.', 'Only applies to meetings that finish from now on.']) expect(load(id)[old]).toBeUndefined()
+  for (const { id } of LOCALES) for (const key of ["Recording deleted", "Settings", "Delete audio", "Delete audio?", "The audio is deleted for good. Your transcript and notes stay.", "Keep the audio until the transcript is saved.", "Hark couldn't delete the audio.", "Keep audio recordings after meetings", "When off, new meetings' audio is deleted once the summary is saved."]) {
     expect(keys).toContain(key)
     expect(load(id)[key]).toBeTypeOf('string')
     if (id !== 'en' && !(id === 'fil' && key === 'Settings')) expect(load(id)[key]).not.toBe(key)
@@ -392,8 +392,8 @@ it('removes the retired Ask waiting words from every locale', () => {
 
 it('translates both spoken-language confirmation states in every locale', () => {
   for (const key of ['Transcribe again in {language}?', 'Transcribe again with Auto?',
-    'Yogurt can listen to this recording again using the new language setting.',
-    'Yogurt will transcribe this recording again after you stop. New words use the new language now.']) {
+    'Hark can listen to this recording again using the new language setting.',
+    'Hark will transcribe this recording again after you stop. New words use the new language now.']) {
     expect(keys).toContain(key)
     for (const { id } of LOCALES) {
       expect(load(id)[key]).toBeTypeOf('string')

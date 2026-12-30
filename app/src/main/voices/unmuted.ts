@@ -19,7 +19,7 @@ const MAX_USUAL = 0.6
 /** and was unmuted this many times more often while the voice spoke than usual */
 const LIFT = 1.5
 
-/** The moments who is unmuted changes, from the call readings, without the person using Yogurt */
+/** The moments who is unmuted changes, from the call readings, without the person using Hark */
 export function unmutedPoints(samples: ReadonlyArray<{ ms: number; ok?: boolean; unmuted?: string[]; me: string | null }>, myNames: string[] = []): UnmutedPoint[] {
   const mine = new Set([...myNames].filter(Boolean).map(n => n.toLocaleLowerCase()))
   const out: UnmutedPoint[] = []

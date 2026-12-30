@@ -51,7 +51,7 @@ it('needs enough of a voice to go on, and ignores time the app could not be read
   expect(unread.size).toBe(0)
 })
 
-it('keeps only the moments who is unmuted changes, without the person using Yogurt', () => {
+it('keeps only the moments who is unmuted changes, without the person using Hark', () => {
   const samples = [
     { ms: 0, unmuted: ['Me', 'Ana'], me: 'Me' }, { ms: 400, unmuted: ['Ana', 'Me'], me: 'Me' },
     { ms: 800, unmuted: [], me: 'Me' }, { ms: 1200, ok: false, unmuted: [], me: null },

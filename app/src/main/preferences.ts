@@ -156,7 +156,7 @@ export function hookPreferences(d: { file: string; permissions: Permissions; ask
     if (!isAppIcon(value)) return
     updateSettings(d.file, { appIcon: value === 'dynamic' ? undefined : value })
     d.appIconChanged?.(value)
-    // Yogurt's own cards draw the tile too, and one may be open now.
+    // Hark's own cards draw the tile too, and one may be open now.
     for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('settings:app-icon', value)
   })
   ipcMain.handle('settings:theme', (_e, v: unknown) => {

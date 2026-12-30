@@ -6,9 +6,9 @@ import { osWords } from '../keys'
 
 /** The notes model was removed in Settings → Models: what can't happen without it, and the way back there. */
 export function NotesModelMissing({ what }: { what: 'summary' | 'answer' }) {
-  // In Ask it reads as Yogurt's reply to the question, not a notice printed into the chat.
+  // In Ask it reads as Hark's reply to the question, not a notice printed into the chat.
   if (what === 'answer') return <div data-testid="notes-model-missing" role="status" dir="auto" className="note-prose chat-answer">
-    <p>{osWords({ mac: t('Yogurt can’t answer this on this Mac yet. It needs the notes model, which was removed. Once you download it again, Yogurt will answer this question.'), other: t('Yogurt can’t answer this on this PC yet. It needs the notes model, which was removed. Once you download it again, Yogurt will answer this question.') })}</p>
+    <p>{osWords({ mac: t('Hark can’t answer this on this Mac yet. It needs the notes model, which was removed. Once you download it again, Hark will answer this question.'), other: t('Hark can’t answer this on this PC yet. It needs the notes model, which was removed. Once you download it again, Hark will answer this question.') })}</p>
     <p><button type="button" data-testid="notes-model-missing-settings" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }} onClick={() => window.yogurt.nav.go('/settings/models')}>{t('Download it in Settings')}</button></p>
   </div>
   return <div data-testid="notes-model-missing" role="status" className="flex flex-col items-start gap-2 text-[14px] text-muted">

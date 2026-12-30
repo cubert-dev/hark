@@ -119,8 +119,8 @@ export function DictationSettings({ page = 'main' }: { page?: 'main' | 'options'
           <span className="settings-label" id="dictation-mute-label">{t('Mute other audio while dictating')}</span>
           <SettingsInfo id="dictation-mute-description">{!callAudio || callAudio === 'granted'
             ? t("Other apps stay silent until you stop, so a call can't distract you or get into your words.")
-            : t('Yogurt needs call audio access to mute other apps. Nothing is recorded.')}</SettingsInfo>
-          {/* Yogurt's words first; the Mac's prompt (or System Settings) only from this button, never from a dictation */}
+            : t('Hark needs call audio access to mute other apps. Nothing is recorded.')}</SettingsInfo>
+          {/* Hark's words first; the Mac's prompt (or System Settings) only from this button, never from a dictation */}
           {s.on && callAudio && callAudio !== 'granted' && <TurnOn kind="systemAudio" status={callAudio} label={t('Turn on call audio')}
             className="text-action" testId="dictation-allow-mute" descriptionId="dictation-mute-description"
             onOn={() => { setCallAudio('granted'); void window.yogurt.dictation.set({ muteOthers: true }).then(setS) }} />}

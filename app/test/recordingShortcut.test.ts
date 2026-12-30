@@ -68,7 +68,7 @@ it('starts a recording when idle and stops it while recording or paused, one tog
   expect(ipc.keys.size).toBe(0)
 })
 
-it.each(['darwin', 'win32'])('refuses dictation, mic and Open Yogurt keys, including aliases, on %s', os => {
+it.each(['darwin', 'win32'])('refuses dictation, mic and Open Hark keys, including aliases, on %s', os => {
   platform = os
   const { call, d, saved } = fixture()
   call('set', 'F9')

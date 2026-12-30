@@ -975,9 +975,9 @@ describe('live silence for call detection', () => {
 })
 
 describe('the Transcript tab from Stop to the summary', () => {
-  // Opening Transcript after Stop, before the summary, used to offer "Continue transcription" for words Yogurt was
+  // Opening Transcript after Stop, before the summary, used to offer "Continue transcription" for words Hark was
   // still finishing on its own
-  it.each([true, false])('never offers to transcribe while Yogurt finishes the live transcript (lines before Stop: %s)', async heard => {
+  it.each([true, false])('never offers to transcribe while Hark finishes the live transcript (lines before Stop: %s)', async heard => {
     initMeetings(store, () => ({ transcriptionTiming: 'live' }))
     const proc = fakeProc()
     let release!: () => void

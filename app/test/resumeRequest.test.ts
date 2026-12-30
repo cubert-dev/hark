@@ -124,7 +124,7 @@ it('reports a rejected cancellation as a failed action without claiming recordin
   await render(); await render()
   ;(find(tree, 'PreparedRecording')!.props.onCancel as () => void)()
   await render(); await render()
-  expect(toast).toHaveBeenCalledExactlyOnceWith({ type: 'error', title: "Yogurt couldn't make that change. Try again." })
+  expect(toast).toHaveBeenCalledExactlyOnceWith({ type: 'error', title: "Hark couldn't make that change. Try again." })
 })
 
 it('waits for the recording note to be visible before mounting the Ask dialog into it', async () => {
@@ -595,11 +595,11 @@ it('waits for the first notes model but allows generation during an optional upg
   notes = { ...notes, status: 'done', enhanced: '## Plan' }; requested = undefined
   await render(); await render()
   setupChanged({ phase: 'ready', fraction: 1, notesDownloading: true }); await render()
-  expect(find(tree, NoteMenu)?.props.generation).toMatchObject({ reason: 'Waiting for Yogurt AI to download' })
+  expect(find(tree, NoteMenu)?.props.generation).toMatchObject({ reason: 'Waiting for Hark AI to download' })
   setupChanged({ phase: 'ready', fraction: 1, notesUpgradeDownloading: true }); await render()
   expect(find(tree, NoteMenu)?.props.generation).toMatchObject({ reason: undefined })
   setupChanged({ phase: 'ready', fraction: 1, notesError: 'Download failed' }); await render()
-  expect(find(tree, NoteMenu)?.props.generation).toMatchObject({ reason: 'Waiting for Yogurt AI to download' })
+  expect(find(tree, NoteMenu)?.props.generation).toMatchObject({ reason: 'Waiting for Hark AI to download' })
 })
 
 
@@ -858,7 +858,7 @@ it('a stopped note keeps active-session controls out of its overflow', async () 
 })
 
 it.each([
-  [{ notesDownloading: true, notesFraction: .4 }, 'model-download', 'Waiting for Yogurt AI to download'],
+  [{ notesDownloading: true, notesFraction: .4 }, 'model-download', 'Waiting for Hark AI to download'],
   [{ notesError: 'Offline' }, 'model-error', 'AI download stopped'],
 ] as const)('keeps summary status consistent while the model is unavailable (%j)', async (setup, activity, label) => {
   notes = { ...notes, status: 'waiting', step: 'loading', enhanced: 'Previous version' }

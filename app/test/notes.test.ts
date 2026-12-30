@@ -712,10 +712,10 @@ describe('hookNotes', () => {
   })
   it('another AI that fails says why on the note, until the next try', async () => {
     let failing = true
-    const s = setup({ reply: () => { if (failing) throw new NotesAiError('Yogurt couldn’t reach Ollama. Check that it’s running.'); return '## Plan\n- Ship.' } })
+    const s = setup({ reply: () => { if (failing) throw new NotesAiError('Hark couldn’t reach Ollama. Check that it’s running.'); return '## Plan\n- Ship.' } })
     s.transcribed()
     await s.notes.writeAgain(s.m.id)
-    expect(s.notes.view(s.m.id)).toMatchObject({ status: 'failed', error: 'Yogurt couldn’t reach Ollama. Check that it’s running.' })
+    expect(s.notes.view(s.m.id)).toMatchObject({ status: 'failed', error: 'Hark couldn’t reach Ollama. Check that it’s running.' })
     failing = false
     await s.notes.writeAgain(s.m.id)
     expect(s.notes.view(s.m.id).error).toBeUndefined()
@@ -838,7 +838,7 @@ describe('hookNotes', () => {
     reopened.updateMeeting(id, { attendees: [ann] })
     expect(notes.view(id).peopleChanged).toBe(true)
   })
-  it('notes written before Yogurt kept who was there are not marked out of date for their attendees', async () => {
+  it('notes written before Hark kept who was there are not marked out of date for their attendees', async () => {
     const s = setup()
     s.store.updateMeeting(s.m.id, { attendees: [{ name: 'Ann Lee', email: null }] })
     s.store.setNotes(s.m.id, { enhanced: '## Old' })

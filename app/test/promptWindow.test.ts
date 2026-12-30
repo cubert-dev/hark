@@ -45,7 +45,7 @@ it('gives both prompts the same compact frame and top-right placement', () => {
   prompts.askStop({id:'meeting',title:'Design review'} as any)
   expect(state.windows[1].options).toMatchObject({width:381,height:60,x:803,y:12,focusable:true})
 })
-it("a Mac's Take notes card is a non-activating panel, so its X never brings Yogurt forward; Windows and Linux make it a tool window that never takes focus", async () => {
+it("a Mac's Take notes card is a non-activating panel, so its X never brings Hark forward; Windows and Linux make it a tool window that never takes focus", async () => {
   prompts.offer({key:'call',app:'Zoom',title:''} as any)
   expect(state.windows[0].options.type).toBe('panel')
   prompts.askStop({id:'meeting',title:'Design review'} as any)
@@ -77,7 +77,7 @@ it('uses the current app appearance and updates the native background without le
 })
 
 
-/** Real meeting lifecycle, with only the native windows and notifications replaced; Yogurt's window is away. */
+/** Real meeting lifecycle, with only the native windows and notifications replaced; Hark's window is away. */
 async function recording() {
   const meeting = await import('../src/main/meeting')
   const { openStore } = await import('../src/main/store')
@@ -92,7 +92,7 @@ async function recording() {
   return { ...meeting, store, m, stop, keepGoing, dismissStop, open, card: state.windows.at(-1) }
 }
 
-it('with Yogurt away, the Take notes and Stop recording cards come without a native notification', async () => {
+it('with Hark away, the Take notes and Stop recording cards come without a native notification', async () => {
   const r = await recording()
   try {
     prompts.offer({ key: 'call', app: 'Slack', title: '' } as any)

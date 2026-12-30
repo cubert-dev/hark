@@ -197,7 +197,7 @@ it.each(['false', 'throw'])('shows one error toast on %s and clears it when retr
   expect(render().icon).toBe(LoaderCircle)
   await failed
   expect(toasts.add).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
-    id: 'update-restart-error', type: 'error', title: "Yogurt couldn't restart.",
+    id: 'update-restart-error', type: 'error', title: "Hark couldn't restart.",
   }))
   const retry = render()
   expect(retry).toMatchObject({ label: 'Restart to update', icon: ArrowLeft, button: { disabled: false } })

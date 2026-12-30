@@ -96,7 +96,7 @@ it.each(['darwin', 'win32'])('refuses dictation keys even while idle or dictatio
   begin(); expect([...rig.keys.keys()]).toEqual(['F9'])
 })
 
-it.each(['darwin', 'win32'])('refuses recording and Open Yogurt keys while idle on %s', os => {
+it.each(['darwin', 'win32'])('refuses recording and Open Hark keys while idle on %s', os => {
   platform(os); updateSettings(file, { micShortcut: 'F9', recordingShortcut: 'CommandOrControl+Shift+R', openShortcut: 'CommandOrControl+Alt+Y' })
   service = hookMicShortcut(file)
   const shortcut = os === 'darwin' ? 'Shift+Command+R' : 'Shift+Control+R'

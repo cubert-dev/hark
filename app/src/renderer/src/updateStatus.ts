@@ -76,5 +76,5 @@ export async function restartUpdate() {
     if (result === true) return
   } catch { /* Report a failed request below. */ }
   if (status?.restarting && status.next === version) show({ ...status, restarting: false })
-  if (result !== 'blocked') toasts.add({ type: 'error', id: restartError, data: { testId: restartError }, title: t("Yogurt couldn't restart.") })
+  if (result !== 'blocked') toasts.add({ type: 'error', id: restartError, data: { testId: restartError }, title: t("Hark couldn't restart.") })
 }

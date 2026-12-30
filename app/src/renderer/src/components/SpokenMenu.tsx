@@ -49,7 +49,7 @@ export const SpokenMenu = (meeting: MeetingLanguage) => <SpokenPicker key={meeti
 
 /**
  * The spoken language as a menu: English only (faster, nothing guessed) or Other language, which turns the menu into
- * the list to pick from, in the style of the one Ask picks meetings from: Auto (Yogurt hears which
+ * the list to pick from, in the style of the one Ask picks meetings from: Auto (Hark hears which
  * language it is) and every language to pin instead, so none is guessed. Choosing counts for the recording going on
  * from its next words, and is remembered for the next ones. settings: the control in Settings, which opens downward.
  */
@@ -145,7 +145,7 @@ export function SpokenPicker({ state: [spoken, pick], settings = false, disabled
     ]} />
   const row = 'workspace-menu-row'
   const tick = (on: boolean) => <Check size={15} aria-hidden="true" className={`ms-auto shrink-0 ${on ? '' : 'invisible'}`} />
-  const about = t('Yogurt listens for the language being spoken. Pick it for meetings that are not in English.')
+  const about = t('Hark listens for the language being spoken. Pick it for meetings that are not in English.')
   const toggle = (e: React.MouseEvent) => { setListing(false); setOpen((o) => o ? false : e.detail > 0 ? 'pointer' : 'keyboard') }
   const anchor = 'end'
   return (
@@ -153,8 +153,8 @@ export function SpokenPicker({ state: [spoken, pick], settings = false, disabled
       {confirm && <Modal testId="spoken-confirm" role="alertdialog"
         title={confirm === 'multi' ? t('Transcribe again with Auto?') : t('Transcribe again in {language}?', { language: spokenLanguageName(confirm, ui) })}
         description={meeting?.recording
-          ? t('Yogurt will transcribe this recording again after you stop. New words use the new language now.')
-          : t('Yogurt can listen to this recording again using the new language setting.')}
+          ? t('Hark will transcribe this recording again after you stop. New words use the new language now.')
+          : t('Hark can listen to this recording again using the new language setting.')}
         onCancel={() => setConfirm(undefined)} busy={busy} closing={closing}>
         <div className="modal-actions">
           <button data-testid="spoken-confirm-yes" data-dialog-focus className="modal-button primary" disabled={busy || closing} onClick={() => void transcribe()}>{t('Transcribe again')}</button>

@@ -61,7 +61,7 @@ it('Later hides only this version for this app session without changing installa
   } finally { vi.clearAllTimers(); vi.useRealTimers() }
 })
 
-it('a cancelled update quit unlocks restart and a later ordinary quit does not reopen Yogurt', async () => {
+it('a cancelled update quit unlocks restart and a later ordinary quit does not reopen Hark', async () => {
   vi.useFakeTimers()
   try {
     updater.removeAllListeners()

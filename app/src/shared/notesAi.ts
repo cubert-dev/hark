@@ -20,13 +20,17 @@ export type NotesAiState = {
 /** localBytes: what deleting the local models would free; signIn: it isn't signed in, and can be opened to sign in */
 export type NotesAiResult = { ok: true; localBytes: number } | { ok: false; error: string; signIn?: 'claude' | 'codex' }
 
+/** La cuenta corporativa: la única dirección que Hark ofrece como preset, para que nadie la escriba a mano. */
+export const OPENROUTER_URL = 'https://openrouter.ai/api/v1'
+export const isOpenRouter = (url?: string): boolean => !!url && serverAddress(url) === OPENROUTER_URL
+
 /** where Ollama and LM Studio answer on this computer, the OpenAI way */
 export const LOCAL_SERVERS = { ollama: 'http://127.0.0.1:11434/v1', lmstudio: 'http://127.0.0.1:1234/v1' } as const
 
 // what people know them as: Claude Code signs in as their Claude, Codex as their ChatGPT
 const NAMES = { claude: 'Claude', codex: 'ChatGPT', ollama: 'Ollama', lmstudio: 'LM Studio' } as const
 /** product names are never translated; a server goes by its address */
-export const notesAiName = (ai: NotesAi): string => ai.kind === 'server' ? hostOf(ai.url) : ai.kind === 'local' ? '' : NAMES[ai.kind]
+export const notesAiName = (ai: NotesAi): string => ai.kind === 'server' ? (isOpenRouter(ai.url) ? 'OpenRouter' : hostOf(ai.url)) : ai.kind === 'local' ? '' : NAMES[ai.kind]
 /** the tool itself, for what to do when it fails ("Claude Code isn’t signed in. Sign in to Claude Code…") */
 export const notesAiTool = (ai: NotesAi): string => ai.kind === 'claude' ? 'Claude Code' : ai.kind === 'codex' ? 'Codex' : notesAiName(ai)
 

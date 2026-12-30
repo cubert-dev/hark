@@ -40,6 +40,6 @@ export function VoiceModelStatus() {
     {state.phase === 'failed' && <button type="button" data-testid="voice-model-retry" className="text-action" disabled={retrying} onClick={() => retry()}>
       {retrying ? t('Retrying…') : t('Retry download')}
     </button>}
-    {retryFailed && <p className="basis-full text-danger">{t("Yogurt couldn't restart the download.")}</p>}
+    {retryFailed && <p className="basis-full text-danger">{t("Hark couldn't restart the download.")}</p>}
   </SettingsStatus>
 }

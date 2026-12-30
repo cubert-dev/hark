@@ -327,7 +327,7 @@ export function hookNotes(p: {
     const meeting = p.store.meeting(id)
     if (meeting?.transcriptionPending && (meeting.transcriptionDeferred || meeting.transcriptionState || meeting.source==='audio-file') && !allowPartial) {
       // the saved recording finishes this transcript and asks for the notes then (#436): Stop's Transcribing placeholder
-      // goes now, or "Write again" takes it for a summary under way and the note waits until Yogurt is next started
+      // goes now, or "Write again" takes it for a summary under way and the note waits until Hark is next started
       const last = live.get(id)
       if (last?.status === 'waiting' && last.step === 'transcribing') { live.delete(id); p.send(view(id)); p.changed(id) }
       return Promise.resolve()
