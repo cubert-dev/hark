@@ -16,5 +16,5 @@
 
 - [x] 3.1 `npx tsc -p app` en verde con el cambio aplicado
 - [x] 3.2 `grep` de `share-api.yogurt.so`: solo la constante en `main/sharing.ts` y dos comentarios; `create`/`update` responden antes de la red — verificado
-- [ ] 3.3 `npx vitest run` en verde
+- [x] 3.3 `npx vitest run` en verde con compartir apagado (pruebas de enlaces dormidas con `skipIf(SHARING_ENABLED)`)
 - [ ] 3.4 Manual en una máquina real: el menú de una nota no muestra "Compartir"

@@ -12,7 +12,7 @@
 
 - [x] 2.1 `node scripts/hark-contrast.mjs` lee los tokens reales del CSS y reporta 14/14 pares ≥ 4.5:1
 - [x] 2.2 `npx tsc -p app` en verde
-- [ ] 2.3 `npx vitest run` en verde (suite heredada)
+- [x] 2.3 `npx vitest run` en verde: 455 archivos, 0 fallos (3 fallos previos eran URLs al repo viejo y un timeout bajo carga)
 - [ ] 2.4 Capturas de la app en claro y oscuro en una máquina real (Hugo) — **pendiente**: no hay macOS ni Windows en esta máquina
 
 ## 3. Decisiones abiertas

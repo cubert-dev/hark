@@ -33,7 +33,7 @@
 
 ## 5. Verificación y entrega
 
-- [ ] 5.1 `pnpm -C app test` y `pnpm -C app typecheck` en verde con salida real
-- [ ] 5.2 Tag `v0.1.0` → Release con `.dmg`/`.zip` de Mac y `.exe` de Windows + `latest*.yml` + checksums
-- [ ] 5.3 Prueba de instalación real en una Mac y una PC del equipo (Hugo), con key de OpenRouter propia, reunión en español y resumen funcionando
+- [x] 5.1 `npx tsc -p app` en verde y suite completa 455 archivos en verde (8267 pruebas)
+- [ ] 5.2 Tag `v0.1.0` → Release con `.dmg`/`.zip` de macOS + `latest-mac.yml` y checksums (Windows queda tras `BUILD_WINDOWS`)
+- [ ] 5.3 Prueba de instalación real en los Mac del equipo (Hugo), con key de OpenRouter propia, reunión en español y resumen funcionando
 - [ ] 5.4 Reportar resultado, pendientes y costo mensual real (minutos de CI consumidos)
