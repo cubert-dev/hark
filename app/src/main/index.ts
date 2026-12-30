@@ -207,7 +207,7 @@ app.on('second-instance', (_e, argv) => {
   else if (why === 'ai-app' || why === 'login') quietStart?.startedAgain(why)
   else showMain()
 })
-/** A yogurt:// link was opened (meetingLink.ts); one that arrives before Hark has started waits here until it has */
+/** A hark:// link was opened (meetingLink.ts); one that arrives before Hark has started waits here until it has */
 let firstLink: string | undefined
 let openLink = (link: string) => { firstLink = link }
 // a Mac sends the link as an event, to a running Hark or one it has just started; Windows and Linux pass an argument
@@ -835,7 +835,7 @@ app.whenReady().then(() => {
       console.info('APP', `desktop file: ${ensureDesktopEntry({ dataHome, dataDirs, icon: linuxWindowIcon(), appImage: process.env.APPIMAGE, execPath: process.execPath })}`)
     } catch (e) { console.warn('APP', 'desktop file not written', e) }
   }
-  // Windows and the Linux AppImage (whose desktop file is written just above) say each start that yogurt:// links are theirs
+  // Windows and the Linux AppImage (whose desktop file is written just above) say each start that hark:// links are theirs
   if (registersLinks({ platform: process.platform, packaged: app.isPackaged, fake: isFake(), profile: !!process.env.YOGURT_USER_DATA, appImage: !!process.env.APPIMAGE })) app.setAsDefaultProtocolClient('yogurt')
   const askOnboarding = !isFake() || !!process.env.YOGURT_FAKE_PERMISSIONS
   if (askOnboarding) beginReminderOnboarding(join(userDataDir(), 'settings.json'))
@@ -873,6 +873,14 @@ app.whenReady().then(() => {
   // a Mac: the same links, next to its own calendars (Settings → Calendars → Add a calendar link)
   // no keychain (Linux without a secret service, or a preview, which never asks for it): scrambled, not encrypted, so a secret isn't readable at a glance
   const sealSecret = (plain: string) => (!isPreview() && safeStorage.isEncryptionAvailable() ? `k:${safeStorage.encryptString(plain).toString('base64')}` : `b:${Buffer.from(plain).toString('base64')}`)
+  // La API key de OpenRouter es un secreto de empresa: en Mac y Windows, sin llavero no se guarda nada.
+  // (El respaldo `b:` de sealSecret queda solo para Linux, donde puede no haber servicio de secretos.)
+  const sealKey = (plain: string) => {
+    if ((process.platform === 'darwin' || process.platform === 'win32') && !isPreview() && !safeStorage.isEncryptionAvailable()) {
+      throw new Error('The system keychain is unavailable, so the key was not saved.')
+    }
+    return sealSecret(plain)
+  }
   const openSecret = (sealed: string) => (sealed.startsWith('k:') ? safeStorage.decryptString(Buffer.from(sealed.slice(2), 'base64'))
     : sealed.startsWith('b:') ? Buffer.from(sealed.slice(2), 'base64').toString() : sealed.replace(/^p:/, ''))
   const calendarLinks = caps.calendar ? createCalendarLinks({
@@ -1404,7 +1412,7 @@ app.whenReady().then(() => {
   })
   // Settings → Models → AI model
   const notesAi = createNotesAiSettings({
-    file: settingsFile, seal: sealSecret, open: openSecret, router: model, provider: notesProvider, setup,
+    file: settingsFile, seal: sealKey, open: openSecret, router: model, provider: notesProvider, setup,
     detect: () => detectNotesAi({ cli: findNotesCli, servers: notesServers }),
     afterCurrentJob: job => queue.enqueue(async () => { await localModel.unload(); await job() }, 'enhance'),
     changed: () => { queue.modelArrived(); conversations.refresh() },
@@ -1964,7 +1972,7 @@ app.whenReady().then(() => {
   ipcMain.handle('nav:take-ask', () => { const pending = pendingAsk; pendingAsk = false; return pending })
   // opened at login: just the menu bar, until a call or a click
   // opened by an AI app's yogurt-mcp: the same, so no window jumps in front of it, and no call watching either (#147)
-  // a yogurt:// link only ever moves the window: to its meeting, or to the meeting list when there is no such meeting
+  // a hark:// link only ever moves the window: to its meeting, or to the meeting list when there is no such meeting
   openLink = (link) => {
     const to = linkRoute(link, (id) => { const m = store.meeting(id); return !!m && m.trashedAt == null })
     console.info('APP', `link opened: ${to ? 'a meeting' : 'the meeting list'}`)

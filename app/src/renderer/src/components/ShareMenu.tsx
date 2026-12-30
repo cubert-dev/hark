@@ -137,8 +137,6 @@ export function ShareMenu({ id, shown, status, summaryLabel, hasEnhanced, hasNot
     return () => window.removeEventListener('keydown', key)
   }, [copy])
 
-  if (!SHARING_ENABLED) return null
-
   const copied = said?.kind === 'copied'
   return (
     <DirectionProvider direction={dirOf(language())}><div data-testid="share-group" className="share-group relative flex items-center gap-0.5">
@@ -167,14 +165,15 @@ export function ShareMenu({ id, shown, status, summaryLabel, hasEnhanced, hasNot
           data-suppress-hover={entering || undefined} onPointerMove={event => {
             if (entering && (event.movementX || event.movementY)) setEntering(false)
           }} finalFocus={destination.current ? false : undefined}>
-          {linked ? <>
+          {/* Hark no comparte enlaces (SHARING_ENABLED): copiar y exportar se quedan, el enlace no. */}
+          {SHARING_ENABLED && (linked ? <>
             <Menu.Item data-testid="share-copy-link" label={t('Copy link')} disabled={!!copyLinkReason} aria-description={copyLinkReason} title={copyLinkReason}
               onClick={() => void copyLink()}><Copy size={15} aria-hidden="true" /><span>{t('Copy link')}</span></Menu.Item>
             <Menu.Item data-testid="share-link-settings" label={t('Link settings…')} onClick={openDialog}>
               <Link size={15} aria-hidden="true" /><span>{t('Link settings…')}</span>
             </Menu.Item>
           </> : <Menu.Item data-testid="share-create-link" label={currentLink?.failed ? t('Link settings…') : t('Create link…')} disabled={!!createReason} aria-description={createReason} title={createReason}
-            onClick={openDialog}><Link size={15} aria-hidden="true" /><span>{currentLink?.failed ? t('Link settings…') : t('Create link…')}</span></Menu.Item>}
+            onClick={openDialog}><Link size={15} aria-hidden="true" /><span>{currentLink?.failed ? t('Link settings…') : t('Create link…')}</span></Menu.Item>)}
           <Menu.Separator className="workspace-menu-divider" />
           <Menu.Item data-testid="share-copy-summary" label={t('Copy summary')} disabled={summaryWriting || !hasEnhanced} aria-description={summaryReason} title={summaryReason}
             onClick={() => void copy('notes', 'enhanced')}>
@@ -194,7 +193,7 @@ export function ShareMenu({ id, shown, status, summaryLabel, hasEnhanced, hasNot
         </Menu.Positioner>
       </Menu.Portal>
       </Menu.Root>
-      {sharing && <ShareDialog id={id} onClose={() => { linkDialogFor = undefined; setSharing(false); button.current?.focus() }} />}
+      {SHARING_ENABLED && sharing && <ShareDialog id={id} onClose={() => { linkDialogFor = undefined; setSharing(false); button.current?.focus() }} />}
     </div></DirectionProvider>
   )
 }

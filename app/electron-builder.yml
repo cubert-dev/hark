@@ -7,7 +7,7 @@ copyright: Copyright © 2026 Hark (basado en Yogurt, MIT © Frigade)
 # The website links the .dmg and, on Windows and Linux, the -setup copies release.yml adds; latest*.yml keep these names.
 publish:
   provider: github
-  owner: cubert-dev
+  owner: hpascual
   repo: hark
   releaseType: release
 extraMetadata:

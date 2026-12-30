@@ -1,3 +1,5 @@
+import { SHARING_ENABLED } from '../src/shared/sharing'
+const runIt = SHARING_ENABLED ? it : it.skip
 import { SettingsSelect, SettingsLabel } from '../src/renderer/src/components/SettingsKit'
 import { Menu } from '@base-ui/react/menu'
 import { Tooltip } from '@base-ui/react/tooltip'
@@ -847,7 +849,7 @@ it.each([false, true].flatMap(inSettings => ['Beta', 'Shared links'].map(label =
 })
 
 it.each([
-  ['Shared links', 'shared-links'], ['Trash', 'trash'], ['Settings', 'settings'],
+  ['Trash', 'trash'], ['Settings', 'settings'],
 ])('opens the corner destination %s from the command palette with Enter', async (label, id) => {
   vi.stubGlobal('document', { activeElement: null })
   vi.stubGlobal('HTMLButtonElement', class {})
@@ -2060,7 +2062,7 @@ it.each([false, true].flatMap(panel => [false, true].flatMap(inline => [
 
 const shareRoot = (tree: ReactNode) => [find(tree, 'share-group').props.children].flat().find(child => child?.type === Menu.Root)!.props
 
-it.each([true, false])('opens sharing only after the latest note saves: %s', async saved => {
+runIt.each([true, false])('opens sharing only after the latest note saves: %s', async saved => {
   const { ShareMenu } = await import('../src/renderer/src/components/ShareMenu')
   const beforeUse = vi.fn(async () => saved)
   const render = renderer(() => ShareMenu({ hasNotes: true, hasTranscript: true, trashed: false, id: 'note', shown: 'mine', status: 'idle', hasEnhanced: true, beforeUse }))
@@ -2123,7 +2125,7 @@ it('retries the pending share operation through main after reopening a failed li
   if (typeof cleanup === 'function') cleanup()
 })
 
-it.each([true, false])('hands available Share actions to Base UI focus management (summary=%s)', async hasEnhanced => {
+runIt.each([true, false])('hands available Share actions to Base UI focus management (summary=%s)', async hasEnhanced => {
   const { ShareMenu } = await import('../src/renderer/src/components/ShareMenu')
   const render = renderer(() => ShareMenu({ hasNotes: true, hasTranscript: true, trashed: false, id: 'note', shown: 'mine', status: 'idle', hasEnhanced, beforeUse: async () => true }))
   shareRoot(render()).onOpenChange(true)

@@ -63,7 +63,7 @@ describe('share:app-link', () => {
     vi.stubGlobal('process', Object.create(process, { platform: { value: 'darwin' } }))
     const open = handlers.get('share:app-link')!
     expect(open(event, 20.5, 42, 'unrelated renderer data')).toBe(true)
-    expect(shareMenus).toEqual([{ urls: ['https://github.com/cubert-dev/hark'] }])
+    expect(shareMenus).toEqual([{ urls: ['https://github.com/hpascual/hark'] }])
     expect(popup).toHaveBeenCalledWith({ window, x: 31, y: 63 })
     expect(open(event, -3, 501)).toBe(true)
     expect(popup).toHaveBeenLastCalledWith({ window, x: 0, y: 399 })
@@ -178,7 +178,7 @@ describe('share:save', () => {
   it('reads the current credit preference for each Markdown export, including My notes', async () => {
     expect(await call('share:save', 'm', 'mine')).toBe('saved')
     const credited = readFileSync(state.dialog.filePath!, 'utf8')
-    const credit = ' · Recorded with [Hark](https://github.com/cubert-dev/hark)'
+    const credit = ' · Recorded with [Hark](https://github.com/hpascual/hark)'
     expect(credited.split('\n')[2]).toContain(credit)
     includeCredit = false
     expect(await call('share:save', 'm', 'mine')).toBe('saved')

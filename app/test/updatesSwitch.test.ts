@@ -239,7 +239,7 @@ it('a copy waiting to restart onto a new version still fetches the feed once a d
 
 it('the feed for each platform is the file the updater reads, from the newest release', async () => {
   const { feedUrl } = await import('../src/main/updates')
-  expect(feedUrl('darwin')).toBe('https://github.com/cubert-dev/hark/releases/latest/download/latest-mac.yml')
-  expect(feedUrl('win32')).toBe('https://github.com/cubert-dev/hark/releases/latest/download/latest.yml')
-  expect(feedUrl('linux')).toBe('https://github.com/cubert-dev/hark/releases/latest/download/latest-linux.yml')
+  expect(feedUrl('darwin')).toBe('https://github.com/hpascual/hark/releases/latest/download/latest-mac.yml')
+  expect(feedUrl('win32')).toBe('https://github.com/hpascual/hark/releases/latest/download/latest.yml')
+  expect(feedUrl('linux')).toBe('https://github.com/hpascual/hark/releases/latest/download/latest-linux.yml')
 })

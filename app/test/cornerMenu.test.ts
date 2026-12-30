@@ -60,8 +60,8 @@ it('ends with Settings and keeps restart and its dot out of the menu even when r
   }
   expect(nodes(tree).filter(n => n.type === 'kbd').map(n => n.props.children)).toEqual(['⌘/', '⌘3', '⌘,'])
   expect(links.map(n => n.props.href)).toEqual([
-    'https://github.com/cubert-dev/hark/releases', 'https://github.com/cubert-dev/hark', 'https://github.com/cubert-dev/hark/discord',
-    'https://testflight.apple.com/join/hRhjUzfx', 'https://github.com/cubert-dev/hark/issues/new',
+    'https://github.com/hpascual/hark/releases', 'https://github.com/hpascual/hark', 'https://github.com/hpascual/hark/discord',
+    'https://testflight.apple.com/join/hRhjUzfx', 'https://github.com/hpascual/hark/issues/new',
   ])
   expect(props('settings-open')!['aria-current']).toBe('page')
   const focus = vi.fn()

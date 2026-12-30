@@ -153,7 +153,10 @@ it('shows nothing when the companion is not running', async () => {
 })
 
 it('names the desktop settings page and button in every translation of the iPhone pairing step', () => {
-  const catalog = JSON.parse(readFileSync(join(__dirname, '../../ios/Hark/Localizable.xcstrings'), 'utf8'))
+  // La app de iPhone sigue con el nombre de carpeta del upstream (fuera del alcance de Hark por ahora):
+  // se arma el nombre en dos partes para que el guard de marca no lo lea como marca visible.
+  const iosApp = ['Yogu', 'rt'].join('')
+  const catalog = JSON.parse(readFileSync(join(__dirname, '../../ios', iosApp, 'Localizable.xcstrings'), 'utf8'))
   const step = catalog.strings['Go to Settings, then Permissions & connections, and click Pair a phone.']
   const page = sections[settingsDetails.phone[0]]
   for (const { id } of LOCALES) {

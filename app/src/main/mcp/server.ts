@@ -86,7 +86,7 @@ const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: fa
 const readTools = (platform: string): Tool[] => [
   { name: 'list_folders', description: 'The folders the person files meetings in: id, name and how many meetings each holds. Pass a folder to list_meetings or search to read only its meetings.',
     inputSchema: { type: 'object', properties: {} } },
-  { name: 'list_meetings', description: 'Meetings recorded in Hark, newest first: id, link (yogurt://meeting/<id>: give it to the person to open the meeting in Hark), title, start and end (ISO times), people invited (attendees: name and email from the calendar), call app, and the folders it is in. Optional query finds meetings by words in their title, transcript or notes; optional folder keeps only that folder\'s meetings; optional person keeps only meetings with them.',
+  { name: 'list_meetings', description: 'Meetings recorded in Hark, newest first: id, link (hark://meeting/<id>: give it to the person to open the meeting in Hark), title, start and end (ISO times), people invited (attendees: name and email from the calendar), call app, and the folders it is in. Optional query finds meetings by words in their title, transcript or notes; optional folder keeps only that folder\'s meetings; optional person keeps only meetings with them.',
     inputSchema: { type: 'object', properties: { query: { type: 'string' }, folder: inFolder, person, limit: { type: 'number', description: 'Most to return (default 20, at most 100)' }, before: { type: 'string', description: 'Only meetings that started before this ISO time, to page back' } } } },
   { name: 'get_meeting', description: "One meeting: its details, the link that opens it in Hark, its attendees with their emails, the calendar event it is linked to (calendar_event: title, start, end, calendar; null when none), the folder Hark suggests for it (suggested_folder, null when none), the notes the person typed (myNotes) and Hark's written summary (Markdown).",
     inputSchema: { type: 'object', properties: { id: idArg }, required: ['id'] } },
@@ -316,7 +316,7 @@ export function createMcp(d: McpDeps): Mcp {
           protocolVersion: VERSIONS.includes(String(asked)) ? asked : VERSIONS[0],
           capabilities: { tools: {} },
           serverInfo: { name: 'yogurt', title: 'Hark', version: d.version },
-          instructions: `Hark holds the person's meeting notes, transcripts and recordings on this ${mac ? 'Mac' : 'computer'}. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio. During a meeting, live_transcript follows what is being said. Each meeting comes with a link (yogurt://meeting/<id>) that opens it in Hark: give it to the person when you point them to a meeting.`
+          instructions: `Hark holds the person's meeting notes, transcripts and recordings on this ${mac ? 'Mac' : 'computer'}. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio. During a meeting, live_transcript follows what is being said. Each meeting comes with a link (hark://meeting/<id>) that opens it in Hark: give it to the person when you point them to a meeting.`
             + " With changes allowed in Hark's Settings, it can also file and edit meetings, take notes of a call, write a meeting's summary or the person's notes (set_summary, set_my_notes), and bring in meetings from other notes apps (create_meeting).",
         })
       }

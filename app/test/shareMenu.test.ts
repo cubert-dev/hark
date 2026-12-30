@@ -6,6 +6,10 @@ import { Check, CircleAlert } from '../src/renderer/src/components/Icons'
 import { retryToast, toasts } from '../src/renderer/src/components/TrashToast'
 import { flushOpenNotes } from '../src/renderer/src/noteAutosave'
 import { LOCALES, setLanguage } from '../src/shared/i18n'
+import { SHARING_ENABLED } from '../src/shared/sharing'
+
+/** Con compartir apagado (Hark), las pruebas del menú de enlaces quedan dormidas con su código. */
+const runIt = SHARING_ENABLED ? it : it.skip
 import type { SharedLink } from '../src/shared/sharing'
 
 const hooks = vi.hoisted(() => ({ values: [] as unknown[], refs: [] as { current: unknown }[], state: 0, ref: 0, effect: 0,
@@ -58,7 +62,7 @@ beforeEach(() => {
 })
 afterEach(() => { hooks.effects.forEach(effect => effect.cleanup?.()); setLanguage('en'); vi.useRealTimers(); vi.unstubAllGlobals() })
 
-it.each([false, true])('puts link, copy and export in one Share menu (live link=%s)', async linked => {
+runIt.each([false, true])('puts link, copy and export in one Share menu (live link=%s)', async linked => {
   list.mockResolvedValue(linked ? [live] : [])
   await open()
   expect(find('share-export-menu')).toBeUndefined()
@@ -71,7 +75,7 @@ it.each([false, true])('puts link, copy and export in one Share menu (live link=
   expect(beforeUse).not.toHaveBeenCalled()
 })
 
-it.each([false, true])('opens the existing dialog only after saving succeeds (%s)', async saved => {
+runIt.each([false, true])('opens the existing dialog only after saving succeeds (%s)', async saved => {
   beforeUse.mockResolvedValue(saved)
   await open()
   await choose('share-create-link')
@@ -80,7 +84,7 @@ it.each([false, true])('opens the existing dialog only after saving succeeds (%s
   if (!saved) expect(find('share-said').props['data-tone']).toBe('error')
 })
 
-it('copies the existing link with Copied feedback and opens settings through the same save guard', async () => {
+runIt('copies the existing link with Copied feedback and opens settings through the same save guard', async () => {
   list.mockResolvedValue([live]); await open()
   await choose('share-copy-link')
   expect(copyLink).toHaveBeenCalledExactlyOnceWith('note')
@@ -92,14 +96,14 @@ it('copies the existing link with Copied feedback and opens settings through the
   expect(elements(tree).some(el => typeof el.type === 'function' && el.type.name === 'ShareDialog')).toBe(true)
 })
 
-it('reports a failed copy without claiming the link was copied', async () => {
+runIt('reports a failed copy without claiming the link was copied', async () => {
   list.mockResolvedValue([live]); copyLink.mockRejectedValueOnce(new Error('clipboard'))
   await open(); await choose('share-copy-link')
   expect(find('share-said').props['data-tone']).toBe('error')
   expect(find('share-success')).toBeUndefined()
 })
 
-it('updates from share changes, ignores an older response, and switches back at expiry', async () => {
+runIt('updates from share changes, ignores an older response, and switches back at expiry', async () => {
   await open()
   let reply!: (value: SharedLink[]) => void
   list.mockImplementationOnce(() => new Promise(resolve => { reply = resolve }))
@@ -112,7 +116,7 @@ it('updates from share changes, ignores an older response, and switches back at 
   expect(find('share-create-link').props.disabled).toBe(false)
 })
 
-it('ignores a previous note response and allows the existing dialog to handle a metadata read failure', async () => {
+runIt('ignores a previous note response and allows the existing dialog to handle a metadata read failure', async () => {
   let reply!: (value: SharedLink[]) => void
   list.mockImplementationOnce(() => new Promise(resolve => { reply = resolve }))
   draw(); props = { ...props, id: 'second' }; list.mockRejectedValue(new Error('read')); draw(); await settle()
@@ -124,7 +128,7 @@ it('ignores a previous note response and allows the existing dialog to handle a 
   expect(dialog.props.id).toBe('second')
 })
 
-it.each(['waiting', 'writing'] as const)('keeps Create link available while summary copy/export wait during %s', async status => {
+runIt.each(['waiting', 'writing'] as const)('keeps Create link available while summary copy/export wait during %s', async status => {
   props = { ...props, status }; await open()
   expect(find('share-create-link').props).toMatchObject({ disabled: false, 'aria-description': undefined })
   expect(JSON.stringify(find('share-create-link').props.children)).not.toContain('Summarizing…')
@@ -141,7 +145,7 @@ it.each(['waiting', 'writing'] as const)('keeps Create link available while summ
   expect(elements(tree).some(el => typeof el.type === 'function' && el.type.name === 'ShareDialog')).toBe(true)
 })
 
-it('disables empty copy choices and leaves existing link settings usable for an unavailable note', async () => {
+runIt('disables empty copy choices and leaves existing link settings usable for an unavailable note', async () => {
   props = { ...props, hasEnhanced: false, hasNotes: false, hasTranscript: false, trashed: true }; await open()
   for (const id of ['share-copy-summary', 'share-copy-notes', 'share-copy-transcript']) {
     expect(find(id).props.disabled).toBe(true)
@@ -154,7 +158,7 @@ it('disables empty copy choices and leaves existing link settings usable for an 
   expect(find('share-link-settings').props.disabled).toBeUndefined()
 })
 
-it('preserves copy targets, the save guard, transcript copying and the copy shortcut', async () => {
+runIt('preserves copy targets, the save guard, transcript copying and the copy shortcut', async () => {
   await open(); await choose('share-copy-summary')
   expect(copy).toHaveBeenLastCalledWith('note', 'notes', 'enhanced')
   await open(); await choose('share-copy-notes')
@@ -169,7 +173,7 @@ it('preserves copy targets, the save guard, transcript copying and the copy shor
   expect(beforeUse).toHaveBeenCalledOnce()
 })
 
-it.each([
+runIt.each([
   ['a Mac', 'darwin', { metaKey: true, ctrlKey: false }, 'ç'],
   ['Windows', 'win32', { metaKey: false, ctrlKey: true }, 'c'],
 ] as const)('copies the transcript from the keyboard on %s, whichever tab is showing, and says so', async (_, os, mods, typed) => {
@@ -194,7 +198,7 @@ it.each([
   expect(prevented).toHaveBeenCalledOnce()
 })
 
-it('says there is nothing to copy when the shortcut finds no transcript', async () => {
+runIt('says there is nothing to copy when the shortcut finds no transcript', async () => {
   copy.mockResolvedValue('nothing')
   draw(); await settle()
   const key = vi.mocked(window.addEventListener).mock.calls.filter(([name]) => name === 'keydown').at(-1)![1] as (e: unknown) => void
@@ -203,7 +207,7 @@ it('says there is nothing to copy when the shortcut finds no transcript', async 
   expect(find('share-success')).toBeUndefined()
 })
 
-it.each(['enhanced', 'mine'] as const)('confirms a %s copy at Share, announces it once, then clears feedback', async shown => {
+runIt.each(['enhanced', 'mine'] as const)('confirms a %s copy at Share, announces it once, then clears feedback', async shown => {
   props = { ...props, shown }
   await open()
   expect(find('note-copy')).toBeUndefined()
@@ -219,7 +223,7 @@ it.each(['enhanced', 'mine'] as const)('confirms a %s copy at Share, announces i
   expect(find('share-button').props['data-state']).toBe('idle')
 })
 
-it.each([
+runIt.each([
   ['failed', "Couldn't copy. Try again."], ['nothing', 'Nothing to copy yet'], ['rejected', "Couldn't copy. Try again."],
   ['unsaved', "Couldn't save your latest changes. Try again before copying."], ['save rejected', "Couldn't save your latest changes. Try again before copying."],
 ])('reports the %s copy outcome at Share without a success indicator', async (result, text) => {
@@ -235,7 +239,7 @@ it.each([
   if (result === 'unsaved' || result === 'save rejected') expect(copy).not.toHaveBeenCalled()
 })
 
-it.each([
+runIt.each([
   ['enhanced', 'done', 'enhanced', 'Copied'],
   ['mine', 'done', 'mine', 'Copied'],
   ['enhanced', 'empty', 'mine', 'Copied your notes'],
@@ -250,7 +254,7 @@ it.each([
   expect(elements(tree).filter(el => el.props.role === 'status').map(el => el.props.children)).toEqual([message])
 })
 
-it.each(['share-copy-summary', 'share-copy-notes', 'share-copy-link'])('keeps %s feedback under Share with a single announcement', async action => {
+runIt.each(['share-copy-summary', 'share-copy-notes', 'share-copy-link'])('keeps %s feedback under Share with a single announcement', async action => {
   list.mockResolvedValue([live])
   await open(); await choose(action)
   expect(find('share-said').props['data-tone']).toBe('copied')
@@ -259,7 +263,7 @@ it.each(['share-copy-summary', 'share-copy-notes', 'share-copy-link'])('keeps %s
   expect(elements(tree).filter(el => el.props.role === 'status').map(el => el.props.children)).toEqual(['Copied'])
 })
 
-it('uses Base UI focus and delays the dialog until the menu releases focus', async () => {
+runIt('uses Base UI focus and delays the dialog until the menu releases focus', async () => {
   await open()
   const focus = vi.fn()
   find('share-button').props.ref.current = { focus }
@@ -277,7 +281,7 @@ it('uses Base UI focus and delays the dialog until the menu releases focus', asy
   expect(elements(tree).some(el => typeof el.type === 'function' && el.type.name === 'ShareDialog')).toBe(true)
 })
 
-it.each([false, true])('suppresses hover until the shared entry motion settles or the pointer moves (%s)', async moved => {
+runIt.each([false, true])('suppresses hover until the shared entry motion settles or the pointer moves (%s)', async moved => {
   await open()
   expect(root().highlightItemOnHover).toBe(false)
   expect(find('share-menu').props['data-suppress-hover']).toBe(true)
@@ -290,7 +294,7 @@ it.each([false, true])('suppresses hover until the shared entry motion settles o
   expect(find('share-menu').props['data-suppress-hover']).toBeUndefined()
 })
 
-it.each(['darwin', 'win32', 'linux'])('shows each copy shortcut on its actual target on %s', async os => {
+runIt.each(['darwin', 'win32', 'linux'])('shows each copy shortcut on its actual target on %s', async os => {
   Object.assign(window.yogurt, { os }); await open()
   const hinted = () => rows().filter(row => elements(row).some(el => el.type === 'kbd')).map(row => row.props['data-testid'])
   expect(hinted()).toEqual(['share-copy-summary', 'share-copy-transcript'])
@@ -303,7 +307,7 @@ it.each(['darwin', 'win32', 'linux'])('shows each copy shortcut on its actual ta
   expect(hinted()).toEqual(['share-copy-notes', 'share-copy-transcript'])
 })
 
-it('translates both new link actions in every locale', async () => {
+runIt('translates both new link actions in every locale', async () => {
   for (const locale of LOCALES) {
     setLanguage(locale.id); await open()
     const text = JSON.stringify(find('share-create-link').props.children)
@@ -316,7 +320,7 @@ it('translates both new link actions in every locale', async () => {
 })
 
 
-it('keeps Download a copy on one line and exposes the writing reason separately', async () => {
+runIt('keeps Download a copy on one line and exposes the writing reason separately', async () => {
   await open()
   expect(find('share-export').props).toMatchObject({ label: 'Download a copy…', 'aria-description': undefined, disabled: false })
   expect(JSON.stringify(find('share-export').props.children)).not.toContain('Summary, notes and transcript')
@@ -325,7 +329,7 @@ it('keeps Download a copy on one line and exposes the writing reason separately'
   expect(JSON.stringify(find('share-export').props.children)).not.toContain('Summary, notes and transcript')
 })
 
-it('leaves one failed note save to its inline message instead of adding an export toast', async () => {
+runIt('leaves one failed note save to its inline message instead of adding an export toast', async () => {
   beforeUse.mockResolvedValue(false)
   await open()
   find('share-button').props.ref.current = { isConnected: true }
@@ -338,7 +342,7 @@ it('leaves one failed note save to its inline message instead of adding an expor
   expect(find('share-said').props.children).toBeUndefined()
 })
 
-it('keeps the fallback toast when the person leaves the note before its save fails', async () => {
+runIt('keeps the fallback toast when the person leaves the note before its save fails', async () => {
   let finish!: (saved: boolean) => void
   beforeUse.mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
   await open()
@@ -351,7 +355,7 @@ it('keeps the fallback toast when the person leaves the note before its save fai
   expect(retryToast).toHaveBeenCalledExactlyOnceWith('share-export-error-note', "Couldn't save your latest changes.", 'share-export-retry', expect.any(Function), 'share-export-error')
 })
 
-it.each(['failed', 'rejected'] as const)('keeps a %s file export retryable', async result => {
+runIt.each(['failed', 'rejected'] as const)('keeps a %s file export retryable', async result => {
   if (result === 'failed') save.mockResolvedValueOnce('failed')
   else save.mockRejectedValueOnce(new Error('write failed'))
   await open()
@@ -364,7 +368,7 @@ it.each(['failed', 'rejected'] as const)('keeps a %s file export retryable', asy
   expect(find('share-said').props['data-tone']).toBe('saved')
 })
 
-it('keeps the retry fallback for another editor whose save error is not on this note', async () => {
+runIt('keeps the retry fallback for another editor whose save error is not on this note', async () => {
   save.mockResolvedValueOnce('failed')
   await open()
   find('share-button').props.ref.current = { isConnected: true }
@@ -376,7 +380,7 @@ it('keeps the retry fallback for another editor whose save error is not on this 
   expect(retryToast).toHaveBeenLastCalledWith('share-export-error-note', "Couldn't save your latest changes.", 'share-export-retry', expect.any(Function), 'share-export-error')
 })
 
-it('retains the export fallback if the save guard unexpectedly rejects', async () => {
+runIt('retains the export fallback if the save guard unexpectedly rejects', async () => {
   beforeUse.mockRejectedValueOnce(new Error('save guard failed'))
   await open()
   find('share-button').props.ref.current = { isConnected: true }

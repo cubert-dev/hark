@@ -1,3 +1,5 @@
+import { SHARING_ENABLED } from '../src/shared/sharing'
+const runIt = SHARING_ENABLED ? it : it.skip
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { isValidElement, type ReactElement, type ReactNode } from 'react'
 import { SharedLinks } from '../src/renderer/src/screens/SharedLinks'
@@ -58,7 +60,7 @@ beforeEach(() => {
 })
 afterEach(() => { mounted.forEach(unmount => unmount()); mounted = []; vi.unstubAllGlobals() })
 
-it('an open row opens its meeting with the link dialog already over it, and closing leaves you on the meeting', async () => {
+runIt('an open row opens its meeting with the link dialog already over it, and closing leaves you on the meeting', async () => {
   const links = await list()
   // Enter on the row is the same click: rows are buttons
   row(links(), 'Planning').props.onClick({ currentTarget: {} })
@@ -80,7 +82,7 @@ it('an open row opens its meeting with the link dialog already over it, and clos
   expect(dialog(menu('note')())).toBeUndefined()
 })
 
-it('a row whose meeting was deleted manages its link on the list, and ended rows only open the meeting', async () => {
+runIt('a row whose meeting was deleted manages its link on the list, and ended rows only open the meeting', async () => {
   const links = await list()
   row(links(), 'Retro').props.onClick({ currentTarget: {} })
   expect(go).not.toHaveBeenCalled()
@@ -92,14 +94,14 @@ it('a row whose meeting was deleted manages its link on the list, and ended rows
   expect(dialog(menu('past')())).toBeUndefined()
 })
 
-it('another meeting opened first drops the request', async () => {
+runIt('another meeting opened first drops the request', async () => {
   const links = await list()
   row(links(), 'Planning').props.onClick({ currentTarget: {} })
   expect(dialog(menu('other')())).toBeUndefined()
   expect(dialog(menu('note')())).toBeUndefined()
 })
 
-it('explains sharing only after a successful empty list, without status tabs or the list subtitle', async () => {
+runIt('explains sharing only after a successful empty list, without status tabs or the list subtitle', async () => {
   links = []
   const draw = mount(() => SharedLinks())
   expect(elements(draw()).some(el => el.props.testId === 'shared-links-none')).toBe(false)
@@ -115,7 +117,7 @@ it('explains sharing only after a successful empty list, without status tabs or 
   expect(tree.some(el => el.props.role === 'tablist' || el.props.role === 'tabpanel' || el.props.className === 'trash-note')).toBe(false)
 })
 
-it('keeps the status tabs when all links have ended, including the empty Open tab', async () => {
+runIt('keeps the status tabs when all links have ended, including the empty Open tab', async () => {
   links = [link('past', 'Kickoff', { status: 'ended', endedAt: 3 })]
   const draw = await list()
   expect(elements(draw()).some(el => el.props.testId === 'shared-links-none')).toBe(false)
@@ -124,7 +126,7 @@ it('keeps the status tabs when all links have ended, including the empty Open ta
   expect(row(draw(), 'Kickoff')).toBeDefined()
 })
 
-it('replaces the explanation with status tabs when the first link arrives', async () => {
+runIt('replaces the explanation with status tabs when the first link arrives', async () => {
   links = []
   let changed = () => {}
   window.yogurt.share.onChange = fn => { changed = fn; return () => {} }
@@ -137,7 +139,7 @@ it('replaces the explanation with status tabs when the first link arrives', asyn
   expect(row(draw(), 'Planning')).toBeDefined()
 })
 
-it('does not describe a failed read as never shared, and retry can recover to empty', async () => {
+runIt('does not describe a failed read as never shared, and retry can recover to empty', async () => {
   links = []
   window.yogurt.share.list = vi.fn().mockRejectedValueOnce(new Error('unavailable')).mockResolvedValue([])
   const draw = await list()

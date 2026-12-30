@@ -1,3 +1,4 @@
+import { SHARING_ENABLED } from '../src/shared/sharing'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -48,7 +49,7 @@ beforeEach(() => {
 })
 afterEach(() => { store.close(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.clearAllTimers(); vi.useRealTimers() })
 
-describe('encrypted sharing', () => {
+describe.skipIf(!SHARING_ENABLED)('encrypted sharing', () => {
   it('creates and copies a link, sends only ciphertext to the fixed API, and reopens locally', async () => {
     const result = await service.create(meetingId, opts), parsed = parseLink(result.url!)!
     expect(await open<SharedSummary>(parsed.key, 'summary', body().summary)).toMatchObject({ v: 1, title: 'Project review', summary: '## Plan\n\nA fictional summary.', people: ['Demo Person'], durationMs: 1000 })
@@ -332,7 +333,7 @@ describe('encrypted sharing', () => {
   })
 })
 
-describe('sharing boundaries', () => {
+describe.skipIf(!SHARING_ENABLED)('sharing boundaries', () => {
   it('round-trips through safeStorage and validates unsealed credentials', () => {
     const secret = { key: newShareKey(), ownerToken: token(32) }, vault = shareSecrets(storage)
     const sealed = vault.seal(secret)
@@ -375,7 +376,7 @@ describe('sharing boundaries', () => {
   })
 })
 
-describe('a meeting in the Trash is not shared', () => {
+describe.skipIf(!SHARING_ENABLED)('a meeting in the Trash is not shared', () => {
   // index.ts gives every route to the Trash (window, AI apps, iPhone) this same moved hook, and Delete forever ends the same way
   const trash = (id = meetingId) => moveToTrash(id, { store, moved: id => { void service.end(id) } })
   const methods = () => fetcher.mock.calls.map(call => call[1]?.method)

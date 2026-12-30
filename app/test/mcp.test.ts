@@ -107,12 +107,12 @@ describe('the MCP server', () => {
   })
   it('gives each meeting a link that opens it in Hark, wherever it names one', async () => {
     const { mcp, older } = setup()
-    const link = `yogurt://meeting/${older.id}`
+    const link = `hark://meeting/${older.id}`
     expect((await json(mcp, 'list_meetings', { query: 'travel' }))[0].link).toBe(link)
     expect((await json(mcp, 'get_meeting', { id: older.id })).link).toBe(link)
     expect((await json(mcp, 'search', { query: 'travel' }))[0].link).toBe(link)
     const said = await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) as { result: { instructions: string } }
-    expect(said.result.instructions).toContain('yogurt://meeting/')
+    expect(said.result.instructions).toContain('hark://meeting/')
   })
   it("gives the audio files' paths on this Mac", async () => {
     const { mcp, older, dir } = setup()
