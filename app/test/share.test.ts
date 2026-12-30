@@ -97,7 +97,7 @@ describe('share:copy', () => {
     expect(written.at(-1)!['text/plain']).toMatch(on ? /\nPlan\n\nRecorded with Hark · github\.com$/ : /\nPlan$/)
     expect(written.at(-1)!['text/html']).toMatch(/^<h2>Sync<\/h2>/)
     if (on) {
-      expect(written.at(-1)!['text/html']).toMatch(/<h2>Plan<\/h2><p[^>]*><small>Recorded with <a href="https:\/\/github.com\/cubert-dev\/hark"[^>]*>Hark<\/a> · github\.com<\/small><\/p>$/)
+      expect(written.at(-1)!['text/html']).toMatch(/<h2>Plan<\/h2><p[^>]*><small>Recorded with <a href="https:\/\/github.com\/hpascual\/hark"[^>]*>Hark<\/a> · github\.com<\/small><\/p>$/)
     } else {
       expect(written.at(-1)!['text/html']).toMatch(/<h2>Plan<\/h2>$/)
     }

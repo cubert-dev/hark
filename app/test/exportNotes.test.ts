@@ -67,7 +67,7 @@ describe('toMarkdownFile', () => {
     expect(file).toContain('**Them** (1:10)\n\nHm.')
   })
   it('says on the date line that Hark recorded it, with a link', () => {
-    expect(file.split('\n')[2]).toMatch(/^.*2026.* · Recorded with \[Hark\]\(https:\/\/github.com\/cubert-dev\/hark\)$/)
+    expect(file.split('\n')[2]).toMatch(/^.*2026.* · Recorded with \[Hark\]\(https:\/\/github.com\/hpascual\/hark\)$/)
   })
   it('leaves out the transcript section when nothing was heard', () => expect(toMarkdownFile(meeting, 'x', [])).not.toContain('Transcript'))
   it.each(['| --- | --- |', '| :--- | ---: |'])('keeps table text and its alignment row when copying or exporting: %s', rule => {
