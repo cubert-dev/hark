@@ -2,6 +2,7 @@ import { ActionTooltip } from '../components/ActionTooltip'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Search, X } from '../components/Icons'
 import { ShareDialog, shareDate } from '../components/ShareDialog'
+import { SHARING_ENABLED } from '../../../shared/sharing'
 import { openWithLinkDialog } from '../components/ShareMenu'
 import { InlineError } from '../components/InlineError'
 import { LoadingContent } from '../components/LoadingContent'
@@ -79,7 +80,7 @@ export function SharedLinks() {
       </section>
       </>}
     </LoadingContent>
-  </div>{manage && <ShareDialog id={manage} onClose={() => {
+  </div>{SHARING_ENABLED && manage && <ShareDialog id={manage} onClose={() => {
     setManage(undefined)
     requestAnimationFrame(() => {
       const remaining = [...document.querySelectorAll<HTMLElement>('[data-testid=manage-link]')]

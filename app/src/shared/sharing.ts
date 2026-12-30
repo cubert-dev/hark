@@ -1,3 +1,7 @@
+/** Hark no comparte enlaces: la función subía las notas cifradas a share-api.yogurt.so (servidor de Frigade).
+ *  Se apaga en toda la app; el código queda por si algún día se autoaloja el servidor. */
+export const SHARING_ENABLED = false
+
 export const SHARE_DAYS = [1, 7, 30] as const
 export type ShareDays = typeof SHARE_DAYS[number]
 export type ShareOptions = { days: ShareDays; transcript: boolean }

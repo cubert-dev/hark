@@ -43,13 +43,14 @@ La identidad prohíbe introducir colores de marca para estados y pide tonos sobr
 (`--danger-soft`, `--danger-control-ink`) ajustados al mismo tono. Se documentan como tokens
 funcionales, no de marca.
 
-### D4 — Degradados decorativos: decisión pendiente, no silenciosa
+### D4 — Degradados decorativos: se conservan en dos piezas (decisión de Hugo)
 
-La identidad dice "sin degradados en la interfaz". Hoy hay dos piezas con degradados decorativos: el
-orbe de grabación (`.orb-material` en `workspace.css`) y el escenario de bienvenida (`--ob-stage-bg` en
-`setup.css`). El resto son máscaras, fades y sliders (funcionales, se quedan). Apagar el orbe cambia el
-aspecto de la pieza más visible de la app, así que se decide con dos capturas comparadas y la elección
-de Hugo, no por criterio del agente.
+La identidad dice "sin degradados en la interfaz", pero hay dos piezas con degradados decorativos: el
+orbe de grabación (`.orb-material` en `workspace.css`) y el escenario de bienvenida (`--ob-stage-bg`
+en `setup.css`). Hugo decidió **conservarlos**: son la firma visual de la app y pierden su volumen sin
+ellos. Quedan como las dos únicas excepciones explícitas; el resto de la interfaz permanece plano y los
+degradados funcionales (máscaras, fades de borde, sliders) no cuentan como decoración. La regla queda
+así: **ningún degradado nuevo fuera de esas dos piezas**.
 
 ## Pruebas
 

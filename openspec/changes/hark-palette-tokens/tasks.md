@@ -17,5 +17,5 @@
 
 ## 3. Decisiones abiertas
 
-- [ ] 3.1 Degradados decorativos que la identidad prohíbe: orbe de grabación (`.orb-material`) y escenario de bienvenida (`--ob-stage-bg`). Renderizar dos variantes (con y sin degradado), mandar las capturas y decidir con Hugo; no tocarlo por deducción
+- [x] 3.1 Degradados decorativos: **Hugo decidió conservarlos** en el orbe de grabación (`.orb-material`) y en el escenario de bienvenida (`--ob-stage-bg`). Son las dos únicas excepciones a "sin degradados"; el resto de la interfaz se queda plano. Se documenta en `design.md`
 - [ ] 3.2 Compartir enlaces: hoy sube notas cifradas a `share-api.yogurt.so` (servidor de Frigade). Decidir con Hugo si se deshabilita la función para Hark

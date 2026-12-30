@@ -10,7 +10,7 @@ import { command, keys, onMac, pressed } from '../keys'
 import { flushOpenNotes } from '../noteAutosave'
 import { shareTarget } from '../../../shared/exportNotes'
 import type { NoteStatus } from '../../../shared/types'
-import type { SharedLink } from '../../../shared/sharing'
+import { SHARING_ENABLED, type SharedLink } from '../../../shared/sharing'
 import { useBoundaryTime } from '../dates'
 import { PopupLayer } from './PopupLayer'
 import { summaryActivityLabel } from '../summaryPresentation'
@@ -136,6 +136,8 @@ export function ShareMenu({ id, shown, status, summaryLabel, hasEnhanced, hasNot
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [copy])
+
+  if (!SHARING_ENABLED) return null
 
   const copied = said?.kind === 'copied'
   return (
