@@ -64,7 +64,9 @@ cd app && python3 scripts/hark-icons.py build/hark-icono-1024.png
   TestFlight) que aún apuntan al proyecto original.
 
 La documentación del proyecto vive en [`openspec/`](openspec/): `openspec list` muestra los cambios
-abiertos y `openspec/specs/` lo que el sistema ya garantiza.
+abiertos y `openspec/specs/` lo que el sistema ya garantiza. El trabajo pendiente y las ideas se
+siguen en el [Project del repo](https://github.com/users/hpascual/projects/7) (Backlog · En análisis ·
+En desarrollo · Desplegado), con una issue por tema.
 
 **Distribución sin firma**: los instaladores no van firmados ni notarizados. macOS 15+ pide "Abrir
 igualmente" en Ajustes → Privacidad y Seguridad (el clic derecho ya no sirve desde Sequoia) y Windows
