@@ -20,13 +20,16 @@ Frigade, y la creación de un enlace SHALL responder "no disponible" sin salir a
 
 ### Requirement: La interfaz no ofrece compartir enlaces
 
-El botón de compartir, la entrada "Enlaces compartidos" de la búsqueda y la pantalla de enlaces
-compartidos SHALL NOT mostrarse mientras compartir esté deshabilitado.
+El menú de la nota SHALL conservar copiar y exportar, y SHALL NOT mostrar los ítems de enlace
+("Crear enlace", "Ajustes del enlace", "Copiar enlace"). La entrada "Enlaces compartidos" de la
+búsqueda y la pantalla de enlaces compartidos SHALL NOT mostrarse mientras compartir esté
+deshabilitado.
 
 #### Scenario: Abrir el menú de una reunión
 
 - **WHEN** el usuario abre el menú de una nota
-- **THEN** no aparece el botón "Compartir"
+- **THEN** están "Copiar resumen", "Copiar mis notas", "Copiar transcripción" y "Descargar una copia"
+- **AND** no aparece ningún ítem para crear, copiar o ajustar un enlace
 
 #### Scenario: Buscar destinos
 

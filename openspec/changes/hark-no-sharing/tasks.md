@@ -8,7 +8,7 @@
 
 ## 2. Interfaz
 
-- [x] 2.1 `ShareMenu` no renderiza el botón "Compartir"
+- [x] 2.1 `ShareMenu` conserva copiar y exportar y oculta los ítems de enlace (crear, ajustes, copiar enlace)
 - [x] 2.2 `Search` no ofrece "Enlaces compartidos"
 - [x] 2.3 `App` no renderiza `/shared-links` y `SharedLinks` no abre el diálogo
 

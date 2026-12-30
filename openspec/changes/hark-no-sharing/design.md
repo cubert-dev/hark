@@ -21,9 +21,11 @@ Ocultar el botón no impide una llamada IPC. El corte real es en `sharingIpc.ts`
 responden `unavailable` antes de tocar la red y el intervalo de `tick` no se programa. Así, aunque una
 versión vieja del renderer llame, nada sale de la máquina.
 
-### D3 — Qué se oculta en la interfaz
+### D3 — Qué se oculta en la interfaz (y qué se conserva)
 
-- `ShareMenu`: devuelve `null` (desaparece el botón "Compartir").
+- `ShareMenu`: **se conserva** el menú con copiar y exportar (copiar resumen, copiar mis notas, copiar
+  transcripción, descargar una copia) y se ocultan solo los ítems de enlace. Primero se probó devolver
+  `null`, pero eso borraba funciones útiles que no tienen nada que ver con compartir.
 - `Search`: la entrada "Enlaces compartidos" no se construye.
 - `App`: la ruta `/shared-links` no renderiza la pantalla.
 - `SharedLinks`: no abre su diálogo.
