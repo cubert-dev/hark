@@ -170,9 +170,11 @@ jobs:
           if-no-files-found: error
 
   # Windows and Linux: the preview build and its checks, with the files installed copies update from
+  # Windows y Linux quedan apagados hasta que haya una PC Windows donde verificar el instalador:
+  # se prenden poniendo la variable del repositorio BUILD_WINDOWS=true (Settings → Secrets and variables → Actions).
   other:
     needs: plan
-    if: needs.plan.outputs.build == 'true'
+    if: needs.plan.outputs.build == 'true' && vars.BUILD_WINDOWS == 'true'
     uses: ./.github/workflows/preview.yml
     with:
       ref: ${{ needs.plan.outputs.ref }}
@@ -182,9 +184,10 @@ jobs:
       contents: read
       id-token: write
 
-  # only a pushed tag publishes, and only once all three built; a run by hand never does
+  # Solo un tag empujado publica (una corrida a mano nunca publica). Hoy publica lo que exista:
+  # macOS siempre; Windows y Linux cuando BUILD_WINDOWS esté prendido.
   publish:
-    needs: [plan, build, other]
+    needs: [plan, build]
     if: github.event_name == 'push' && github.ref_type == 'tag' && needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -197,22 +200,28 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -la files
-          # the website's copies are there and identical, and installed copies keep updating from the plain names
           cd files
-          for f in Hark-windows-x64.exe Hark-windows-x64-setup.exe latest.yml Hark-linux-x86_64.AppImage Hark-linux-x86_64-setup.AppImage latest-linux.yml; do
+          # macOS es obligatorio: es la plataforma que el equipo usa hoy
+          for f in Hark-mac-arm64.dmg Hark-mac-arm64.zip latest-mac.yml; do
             [ -f "$f" ] || { echo "::error::$f is missing"; exit 1; }
           done
-          cmp Hark-windows-x64.exe Hark-windows-x64-setup.exe
-          cmp Hark-linux-x86_64.AppImage Hark-linux-x86_64-setup.AppImage
-          grep -q 'Hark-windows-x64\.exe' latest.yml && grep -q 'Hark-linux-x86_64\.AppImage' latest-linux.yml || { echo "::error::latest*.yml lost the installer"; exit 1; }
-          if grep -q -- '-setup\.' latest*.yml; then echo "::error::latest*.yml must not name the website's copies"; exit 1; fi
+          # Windows y Linux: opcionales, y si están se comprueban como antes
+          if [ -f Hark-windows-x64-setup.exe ]; then
+            cmp Hark-windows-x64.exe Hark-windows-x64-setup.exe
+            grep -q 'Hark-windows-x64\.exe' latest.yml || { echo "::error::latest.yml lost the installer"; exit 1; }
+          fi
+          if [ -f Hark-linux-x86_64-setup.AppImage ]; then
+            cmp Hark-linux-x86_64.AppImage Hark-linux-x86_64-setup.AppImage
+            grep -q 'Hark-linux-x86_64\.AppImage' latest-linux.yml || { echo "::error::latest-linux.yml lost the installer"; exit 1; }
+          fi
+          if grep -q -- '-setup\.' latest*.yml 2>/dev/null; then echo "::error::latest*.yml must not name the website's copies"; exit 1; fi
           cd ..
           gh release create "${{ github.ref_name }}" files/* --repo "${{ github.repository }}" --title "Hark ${GITHUB_REF_NAME#v}" --generate-notes --latest
 
   # a draft with a Mac built by hand gets the Windows and Linux files; it stays a draft
   draft:
     needs: [plan, other]
-    if: github.event_name == 'workflow_dispatch' && inputs.draft != '' && needs.plan.outputs.build == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.draft != '' && needs.plan.outputs.build == 'true' && vars.BUILD_WINDOWS == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -242,43 +251,3 @@ jobs:
           gh release upload "$DRAFT" files/* --repo "$REPO"
           gh api "repos/$REPO/releases/$id" --jq '.assets[].name'
           echo "::notice::Added to the draft $DRAFT. Check it, then publish: gh release edit $DRAFT --draft=false --latest"
-
-  # the Microsoft Store gets the published release's Windows installer (app/scripts/store-update.sh, docs/building.md).
-  # Here rather than in a workflow on `release: published`, because a release this workflow publishes with
-  # GITHUB_TOKEN starts no other workflow. It also runs when a tag finds its release already published from a draft.
-  # A job of its own after publishing: a Store failure never holds up or undoes the GitHub release.
-  store:
-    needs: [plan, publish]
-    if: >-
-      always() && github.event_name == 'push' && github.ref_type == 'tag' &&
-      (needs.publish.result == 'success' || (needs.plan.result == 'success' && needs.plan.outputs.build == 'false'))
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Update the Microsoft Store
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MS_STORE_TENANT_ID: ${{ secrets.MS_STORE_TENANT_ID }}
-          MS_STORE_CLIENT_ID: ${{ secrets.MS_STORE_CLIENT_ID }}
-          MS_STORE_CLIENT_SECRET: ${{ secrets.MS_STORE_CLIENT_SECRET }}
-          MS_STORE_SELLER_ID: ${{ secrets.MS_STORE_SELLER_ID }}
-        run: |
-          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern Hark-windows-x64-setup.exe --dir "$RUNNER_TEMP"
-          bash app/scripts/store-update.sh "${GITHUB_REF_NAME#v}" "$RUNNER_TEMP/Hark-windows-x64-setup.exe"
-
-  # ask Vercel to rebuild the site so the Updates page shows this release
-  refresh-site:
-    needs: publish
-    runs-on: ubuntu-latest
-    steps:
-      - name: Rebuild the website
-        env:
-          DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$DEPLOY_HOOK" ]; then
-            echo "::notice::SITE_DEPLOY_HOOK is not set, so the site was not rebuilt"
-            exit 0
-          fi
-          curl --fail --silent --show-error --output /dev/null --request POST "$DEPLOY_HOOK"

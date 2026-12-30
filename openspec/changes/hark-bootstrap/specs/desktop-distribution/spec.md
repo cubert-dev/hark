@@ -2,21 +2,27 @@
 
 ## ADDED Requirements
 
-### Requirement: Un tag `v*` produce instalables de macOS y Windows en el repo propio
+### Requirement: Un tag `v*` publica el instalable de macOS (y Windows cuando esté habilitado)
 
-El repo SHALL compilar, en GitHub Actions y sin intervención manual, un `.dmg`/`.zip` para macOS
-arm64 y un instalador `.exe` para Windows x64, y SHALL publicarlos en un Release del repo del equipo
-junto con sus checksums y los archivos `latest-mac.yml` / `latest.yml`.
+El repo SHALL compilar en GitHub Actions, sin intervención manual, un `.dmg`/`.zip` para macOS arm64 y
+SHALL publicarlo en un Release del repo del equipo junto con `latest-mac.yml`. Windows SHALL producirse
+solo cuando la variable `BUILD_WINDOWS` del repositorio esté encendida, porque todavía no hay una PC
+Windows donde verificar el instalador.
 
 #### Scenario: Publicar la primera versión
 
-- **WHEN** se empuja un tag `v0.1.0`
-- **THEN** el workflow termina en verde y el Release contiene los instalables de ambas plataformas
-- **AND** los nombres de archivo son estables (`Hark-mac-arm64.dmg`, `Hark-windows-x64-setup.exe`)
+- **WHEN** se empuja un tag `v0.1.0` con Windows apagado
+- **THEN** el workflow termina en verde y el Release contiene el `.dmg`/`.zip` de macOS y `latest-mac.yml`
+- **AND** el nombre del archivo es estable (`Hark-mac-arm64.dmg`) para que el enlace de descarga no cambie
+
+#### Scenario: Windows habilitado más adelante
+
+- **WHEN** `BUILD_WINDOWS` está en `true` y se empuja un tag
+- **THEN** el mismo Release incluye además `Hark-windows-x64-setup.exe` y `latest.yml`
 
 #### Scenario: Build roto
 
-- **WHEN** una de las dos plataformas falla al compilar o en sus pruebas
+- **WHEN** una plataforma habilitada falla al compilar o en sus pruebas
 - **THEN** no se publica el Release
 - **AND** el log dice qué plataforma falló y en qué paso
 
