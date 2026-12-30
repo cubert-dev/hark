@@ -1,0 +1,39 @@
+# Tasks: hark-bootstrap
+
+## 1. Repo y andamiaje
+
+- [ ] 1.1 Repo `hark` con el código de Yogurt v0.3.128 en `main`, remotos `origin` (propio) y `upstream` (FrigadeHQ/yogurt)
+- [ ] 1.2 OpenSpec inicializado (`openspec init`), `hermes skills trust` ejecutado y andamiaje commiteado
+- [ ] 1.3 `README.md` de Hark: qué es, stack, cómo construir, cómo instalar, estado y enlace a `openspec/`
+- [ ] 1.4 `LICENSE` intacto + nota de fork en README; `TRADEMARKS.md` conservado sin editar
+
+## 2. Identidad de la app (`app-identity`)
+
+- [ ] 2.1 `electron-builder.yml`: `appId: so.hark.app`, `productName: Hark`, `copyright`, `publish` al repo propio, `protocols` con `hark`, nombres de artefacto `Hark-*`
+- [ ] 2.2 Directorio de datos propio (`Hark`) verificado en macOS y Windows por ruta, sin migrar datos de Yogurt
+- [ ] 2.3 Iconos y tray propios generados desde un SVG (icns, ico, PNG 16–1024, tray monocromo) y cableados en `build/` y `resources/`
+- [ ] 2.4 Cadenas visibles sin la marca ajena: `en.json` y `es.json` con "Hark" donde corresponde; crédito de fork en Acerca de
+- [ ] 2.5 Prueba de marca: falla si una cadena visible de `es.json`/`en.json` contiene "Yogurt" (salvo crédito)
+
+## 3. Proveedor OpenRouter (`company-llm-provider`)
+
+- [ ] 3.1 Preset "OpenRouter" en Ajustes → Modelos: URL canónica fija, campo único de API key, selector poblado desde `GET /api/v1/models`
+- [ ] 3.2 Verificación previa a activar (pregunta corta al modelo elegido) y mensajes de error claros para key inválida / sin saldo / sin red
+- [ ] 3.3 Rechazo de guardado en claro: en darwin/win32 sin `safeStorage` disponible la app no guarda la key y explica por qué
+- [ ] 3.4 Texto de privacidad junto al proveedor (transcripciones y resúmenes van a la dirección configurada; el audio no sale) y vuelta al modelo local
+- [ ] 3.5 Pruebas: preset produce `kind: 'server'` con URL canónica; no acepta URL arbitraria; key no aparece en claro en el archivo de ajustes
+
+## 4. Distribución (`desktop-distribution`)
+
+- [ ] 4.1 `release.yml` adaptado: sin firma Azure, `publish` al repo propio, macOS arm64 + Windows x64, nombres estables
+- [ ] 4.2 Workflow de build manual (`workflow_dispatch`) para probar sin publicar Release
+- [ ] 4.3 First build en verde en GitHub Actions con los artefactos descargables (verificación real, con enlace al run)
+- [ ] 4.4 Guía de instalación en el repo: macOS "Abrir igualmente", Windows SmartScreen, y comprobación de Smart App Control con `VerifiedAndReputablePolicyState`
+- [ ] 4.5 Verificar que no queda ninguna petición a dominios de Frigade en el código de actualizaciones
+
+## 5. Verificación y entrega
+
+- [ ] 5.1 `pnpm -C app test` y `pnpm -C app typecheck` en verde con salida real
+- [ ] 5.2 Tag `v0.1.0` → Release con `.dmg`/`.zip` de Mac y `.exe` de Windows + `latest*.yml` + checksums
+- [ ] 5.3 Prueba de instalación real en una Mac y una PC del equipo (Hugo), con key de OpenRouter propia, reunión en español y resumen funcionando
+- [ ] 5.4 Reportar resultado, pendientes y costo mensual real (minutos de CI consumidos)

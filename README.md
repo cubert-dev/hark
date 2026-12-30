@@ -1,3 +1,8 @@
+> **Hark** es un fork interno de [Yogurt](https://github.com/FrigadeHQ/yogurt) (MIT, Frigade Inc.) para un
+> equipo de 6 personas: mismas capacidades, con identidad propia, el proveedor corporativo de OpenRouter y
+> un canal de instalación sin firma. Estado y plan: [`openspec/changes/hark-bootstrap/`](openspec/changes/hark-bootstrap/proposal.md).
+> El texto de abajo es el README original de Yogurt y se conserva mientras el rebranding está en curso.
+
 <div align="center"><strong>English</strong><span> · </span><a href="README.fr.md">Français</a><span> · </span><a href="README.de.md">Deutsch</a><span> · </span><a href="README.es.md">Español</a><span> · </span><a href="README.pt-BR.md">Português (Brasil)</a><span> · </span><a href="README.it.md">Italiano</a><span> · </span><a href="README.ja.md">日本語</a><span> · </span><a href="README.zh-CN.md">简体中文</a><span> · </span><a href="README.ar.md">العربية</a><span> · </span><a href="README.tr.md">Türkçe</a><span> · </span><a href="README.vi.md">Tiếng Việt</a><span> · </span><a href="README.ru.md">Русский</a><span> · </span><a href="README.uk.md">Українська</a></div>
 <br />
 
