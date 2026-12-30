@@ -19,7 +19,7 @@ export function electronArgs(platform, env, args) {
 }
 
 /**
- * pnpm dev:real: the real recorder and models, in a profile of its own, never the one an installed Yogurt has.
+ * pnpm dev:real: the real recorder and models, in a profile of its own, never the one an installed Hark has.
  * On a Mac Electron is opened the way Finder opens it (scripts/dev-real.sh, run in Electron's place), so the
  * microphone and the computer's sound are asked for, and allowed, in Electron's name and not the terminal's.
  */
@@ -27,7 +27,7 @@ export function realRun({ env, home, electronDir, scripts }) {
   return {
     // real, even from a terminal that is set up for test mode
     YOGURT_FAKE: '',
-    YOGURT_USER_DATA: env.YOGURT_USER_DATA || join(home, 'Library', 'Application Support', 'Yogurt Dev'),
+    YOGURT_USER_DATA: env.YOGURT_USER_DATA || join(home, 'Library', 'Application Support', 'Hark Dev'),
     YOGURT_DEV_ELECTRON: join(electronDir, 'dist', 'Electron.app'),
     ELECTRON_EXEC_PATH: join(scripts, 'dev-real.sh'),
   }

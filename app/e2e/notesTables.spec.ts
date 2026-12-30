@@ -39,7 +39,7 @@ test('a Markdown table in My notes shows as a table: written over MCP, pasted, a
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible()
-    // the helper only talks to a running Yogurt: start it once the app is up
+    // the helper only talks to a running Hark: start it once the app is up
     ai = aiApp(userData)
     await (await app.browserWindow(page)).evaluate(w => w.setContentSize(1200, 850))
     await fake(app, 'manyMeetings', { n: 2, clean: true })

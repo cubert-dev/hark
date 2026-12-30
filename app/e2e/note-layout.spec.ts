@@ -230,7 +230,7 @@ test('edited summaries can dismiss an attendee change until membership changes a
     await expect(close).not.toHaveAttribute('title')
     await close.hover()
     await expect(page.getByRole('tooltip')).toHaveText('Close')
-    await page.emulateMedia({ colorScheme: null }) // Let the window follow Yogurt's appearance setting.
+    await page.emulateMedia({ colorScheme: null }) // Let the window follow Hark's appearance setting.
     for (const theme of ['light', 'dark'] as const) {
       await page.evaluate(theme => window.yogurt.settings.setTheme(theme), theme)
       await expect.poll(() => page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches)).toBe(theme === 'dark')

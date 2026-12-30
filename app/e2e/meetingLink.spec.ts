@@ -9,7 +9,7 @@ const state = (app: ElectronApplication) => app.evaluate(() => {
   const { route, presented } = (globalThis as any).__fake__.main()
   return { route, presented, recording: (globalThis as any).__fake__.widget().view }
 }) as Promise<{ route: string; presented: number; recording: unknown }>
-/** the link as a Mac hands it to a running Yogurt, and as Windows and Linux do: a second start with it as an argument */
+/** the link as a Mac hands it to a running Hark, and as Windows and Linux do: a second start with it as an argument */
 const openUrl = (app: ElectronApplication, link: string) => app.evaluate(({ app }, link) => { app.emit('open-url', { preventDefault() {} }, link) }, link)
 const startAgain = (app: ElectronApplication, link: string) => app.evaluate(({ app }, link) => { app.emit('second-instance', {}, ['yogurt', link]) }, link)
 
@@ -44,7 +44,7 @@ test('@everywhere a yogurt://meeting link opens that meeting, and the meeting li
     }
   } finally { await app.close() }
 
-  // Yogurt closed: Windows and Linux start it with the link, and its window opens on the meeting
+  // Hark closed: Windows and Linux start it with the link, and its window opens on the meeting
   app = await launch(userData, `yogurt://meeting/${id}`)
   try {
     const page = await app.firstWindow()

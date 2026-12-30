@@ -19,7 +19,7 @@
   --bg: #F2F4F2;
   --card: #FFFFFF;
   --ink: #1A2326;
-  --muted: #666C6D;
+  --muted: #5F6768;
   --line: #CDD8D8;
   --accent: #35665F;
   --primary: #122B31;
@@ -74,7 +74,7 @@
   --row-hover: color-mix(in srgb, var(--ink) 5%, transparent);
   --float: #FFFFFF;
   --ink: #1A2326;
-  --muted: #666C6D;
+  --muted: #5F6768;
   --heading: #1A2326;
   --written: #3A4446;
   --line: #CDD8D8;

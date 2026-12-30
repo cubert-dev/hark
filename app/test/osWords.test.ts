@@ -29,6 +29,8 @@ describe('Mac text', () => {
     "Calendars from the Mac's Calendar app appear above automatically.",
     'Connect the calendars on this Mac to see your upcoming meetings.',
     'Everything stays on your Mac.',
+    'Hark can’t answer this on this Mac yet. It needs the notes model, which was removed. Once you download it again, Hark will answer this question.',
+    'Hark needs a Mac with at least 8 GB of memory.',
     'Its notes, transcript and recording are removed from this Mac for good.',
     'Kept on this Mac, even after the meeting is deleted.',
     'Local model on this Mac',
@@ -46,8 +48,6 @@ describe('Mac text', () => {
     'Uses the Codex app on this Mac with your ChatGPT account. Hark never sees your sign-in.',
     'Uses {name} on this Mac. Nothing leaves it.',
     'Written on this Mac because {name} couldn’t be reached.',
-    'Hark can’t answer this on this Mac yet. It needs the notes model, which was removed. Once you download it again, Hark will answer this question.',
-    'Hark needs a Mac with at least 8 GB of memory.',
     'this Mac',
     '{count} meetings, with their notes, transcripts and recordings, are removed from this Mac for good.',
   ]

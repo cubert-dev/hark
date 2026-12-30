@@ -53,12 +53,12 @@ test('first run records as soon as speech and speakers are in; notes say they ar
     await expect.poll(async () => (await page.evaluate((id) => window.yogurt.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
     await page.getByTestId('note-stop').click()
     await page.getByRole('tab', { name: 'Summary', exact: true }).click()
-    await expect(page.getByTestId('note-enhanced-model-download')).toContainText("Waiting for Yogurt AI to download")
+    await expect(page.getByTestId('note-enhanced-model-download')).toContainText("Waiting for Hark AI to download")
     // a question waits too, and says why (never as if notes were being written)
     await page.getByTestId('chat-open').click()
     await page.getByTestId('chat-input').fill('What was decided?')
     await page.getByTestId('chat-input').press('Enter')
-    await expect(page.getByTestId('chat-turn').last()).toContainText("Your question is waiting for Yogurt's AI to download.")
+    await expect(page.getByTestId('chat-turn').last()).toContainText("Your question is waiting for Hark's AI to download.")
     await expect(page.getByTestId('chat-turn').last()).not.toContainText('Generating notes')
     // the notes model lands: the notes are written without anyone asking, and the question is answered
     await expect(page.getByTestId('note-enhanced')).toHaveAttribute('data-status', 'done', { timeout: 60_000 })
@@ -76,13 +76,13 @@ const settingsOf = (dir: string) => JSON.parse(readFileSync(join(dir, 'settings.
 const firstRun = { YOGURT_FAKE_PERMISSIONS: 'unknown', YOGURT_FAKE_CALENDAR: 'notDetermined' }
 const focus = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('focus')))
 
-test('a slow start shows the launch screen until Yogurt is ready, then goes', async () => {
+test('a slow start shows the launch screen until Hark is ready, then goes', async () => {
   const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
   const app = await launchWith(userData, { YOGURT_FAKE_BOOT_MS: '2000' })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('boot-screen')).toBeVisible()
-    await expect(page.getByTestId('boot-screen')).toHaveAttribute('aria-label', 'Yogurt')
+    await expect(page.getByTestId('boot-screen')).toHaveAttribute('aria-label', 'Hark')
     await expect(page.getByTestId('home')).toBeVisible({ timeout: 15_000 })
     await expect(page.getByTestId('boot-screen')).toHaveCount(0)
   } finally { await app.close() }
@@ -98,7 +98,7 @@ test('a quick start goes straight to home, with the launch screen gone', async (
   } finally { await app.close() }
 })
 
-test('the welcome says what Yogurt is on one screen, and Get started goes on to the permissions', async () => {
+test('the welcome says what Hark is on one screen, and Get started goes on to the permissions', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
   const app = await launchWith(dir, firstRun)
   try {
@@ -202,7 +202,7 @@ test('one page asks for every permission: each row says why and whether recordin
     await expect(page.getByTestId('settings-guide')).toBeVisible()
     await expect(art).toHaveCount(0)
     await expect(page.getByTestId('settings-window-art')).toContainText('Accessibility')
-    await expect(page.getByRole('region', { name: 'Turn on Yogurt in System Settings', exact: true })).toContainText('In Accessibility, find Yogurt and turn it on.')
+    await expect(page.getByRole('region', { name: 'Turn on Hark in System Settings', exact: true })).toContainText('In Accessibility, find Hark and turn it on.')
     await expect(row('accessibility')).toHaveAttribute('data-state', 'away')
     await expect(row('accessibility').getByTestId('permission-waiting')).toHaveText('Finish in System Settings')
     await expect(allow('accessibility')).toHaveCount(0)
@@ -223,7 +223,7 @@ test('one page asks for every permission: each row says why and whether recordin
   } finally { await app.close() }
 })
 
-test('turned off before: the row says so, opens System Settings with the guide, notices it on return, and can reopen Yogurt', async () => {
+test('turned off before: the row says so, opens System Settings with the guide, notices it on return, and can reopen Hark', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
   const app = await launchWith(dir, { YOGURT_FAKE_PERMISSIONS: 'denied', YOGURT_FAKE_CALENDAR: 'granted' })
   try {
@@ -234,7 +234,7 @@ test('turned off before: the row says so, opens System Settings with the guide, 
     await expect(mic.getByTestId('permission-detail')).toHaveText('Turned off before. Turn it on in System Settings.')
     await mic.getByTestId('permission-allow').click()
     const guide = page.getByTestId('settings-guide')
-    await expect(guide).toContainText('In Microphone, find Yogurt and turn it on.')
+    await expect(guide).toContainText('In Microphone, find Hark and turn it on.')
     await expect(page.getByTestId('settings-window-art')).toContainText('Microphone')
     expect((await fake(app, 'main') as { systemSettings: string[] }).systemSettings).toEqual([expect.stringContaining('Privacy_Microphone')])
     await page.getByText('Still not working?', { exact: true }).click()
@@ -248,7 +248,7 @@ test('turned off before: the row says so, opens System Settings with the guide, 
     await expect(audio).toHaveAttribute('data-state', 'denied')
     // the call audio pane, and its own list
     await audio.getByTestId('permission-allow').click()
-    await expect(guide).toContainText('under System Audio Recording Only, turn on Yogurt.')
+    await expect(guide).toContainText('under System Audio Recording Only, turn on Hark.')
     // it cannot be fixed right now: Continue stays shut, and "Set up later" goes on anyway
     await expect(page.getByTestId('step-continue')).toBeDisabled()
     await page.getByTestId('step-later').click()
@@ -370,7 +370,7 @@ test('starting a recording without the mic says so under the note, with a button
     await page.getByTestId('new-note').or(page.getByTestId('past-empty').getByRole('button')).first().click()
     const hint = page.getByTestId('rec-hint')
     await expect(hint).toHaveAttribute('data-code', 'no-mic')
-    await expect(hint).toContainText("Yogurt can't hear your mic.")
+    await expect(hint).toContainText("Hark can't hear your mic.")
     // call audio was never asked: asked as the recording started (the fake Mac says yes), so no message for it
     await expect.poll(async () => (await fake(app, 'permissions') as Record<string, string>).systemAudio).toBe('granted')
     await hint.getByTestId('rec-hint-fix').click()

@@ -72,7 +72,7 @@ test('another AI for notes: only what is here is offered, tested before it is us
     // Claude Code not signed in: one banner says so, with the way to sign in and Try again in it; the old choice kept and nothing removed
     writeFileSync(join(bin, 'signed-out'), '')
     await pick(page, 'notes-ai-choice', 'Claude')
-    await expect(ai.getByTestId('notes-ai-about')).toHaveText('Uses the Claude Code app on this Mac with your Claude account. Yogurt never sees your sign-in.')
+    await expect(ai.getByTestId('notes-ai-about')).toHaveText('Uses the Claude Code app on this Mac with your Claude account. Hark never sees your sign-in.')
     await expect(ai.getByTestId('notes-ai-privacy')).toHaveText('Meeting transcripts, summaries and questions go through Claude to Anthropic.')
     await expect(ai.getByTestId('notes-ai-use')).toHaveText('Switch to Claude')
     await ai.getByTestId('notes-ai-use').click()
@@ -92,7 +92,7 @@ test('another AI for notes: only what is here is offered, tested before it is us
     // asked once, in its own banner below the AI model (not in its row): keep the local models as a backup, or free the space
     const backup = page.getByTestId('notes-ai-backup')
     await expect(ai.locator('.settings-group').getByTestId('notes-ai-backup')).toHaveCount(0)
-    await expect(backup.getByTestId('notes-ai-backup-text')).toContainText('Yogurt uses them when Claude can’t be reached.')
+    await expect(backup.getByTestId('notes-ai-backup-text')).toContainText('Hark uses them when Claude can’t be reached.')
     await backup.getByTestId('notes-ai-keep').click()
     await expect(backup).toHaveCount(0)
     await expect(ai.getByTestId('notes-ai-use')).toHaveCount(0)
@@ -126,7 +126,7 @@ test('another AI for notes: only what is here is offered, tested before it is us
     ollama.server.closeAllConnections(); await new Promise<void>((r) => ollama.server.close(() => r()))
     await page.getByTestId('settings-nav-storage').click()
     await page.getByTestId('settings-nav-models').click()
-    await expect(page.getByTestId('notes-ai-problem')).toHaveText('Yogurt couldn’t reach Ollama. Check that it’s running.')
+    await expect(page.getByTestId('notes-ai-problem')).toHaveText('Hark couldn’t reach Ollama. Check that it’s running.')
 
     // back to the local model: before anything downloads, it says what will, and how much
     await pick(page, 'notes-ai-choice', 'Local model on this Mac')

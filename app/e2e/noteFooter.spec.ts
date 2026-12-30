@@ -21,7 +21,7 @@ test('one title-bar recorder and window-corner Ask stay usable at minimum size, 
     await reminder.getByRole('button', { name: 'Close', exact: true }).click()
     await expect(page.locator('.note-footer-bar')).toHaveCount(0)
     await expect(page.getByTestId('note-save-status')).toHaveAttribute('role', 'status')
-    await expect(page.locator('.note-footer').getByRole('status').filter({ hasText: 'Mic on in Yogurt' })).toHaveText('Mic on in Yogurt')
+    await expect(page.locator('.note-footer').getByRole('status').filter({ hasText: 'Mic on in Hark' })).toHaveText('Mic on in Hark')
     await expect(page.getByTestId('note-notes-tab')).toHaveAttribute('aria-selected', 'true')
     await page.getByTestId('note-transcript-toggle').click()
     const header = page.locator('.note-header'), recorder = page.getByTestId('rec-bar')

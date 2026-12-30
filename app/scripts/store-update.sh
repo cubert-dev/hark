@@ -2,14 +2,14 @@
 # Puts a release's Windows installer in the Microsoft Store: copies it to a fixed, versioned address in Azure storage
 # (the Store needs an https link that doesn't redirect, which GitHub's download links do) and submits the Store
 # listing's package with that link. Run by release.yml after a release is published; see docs/building.md.
-#   bash app/scripts/store-update.sh 0.3.121 path/to/Yogurt-windows-x64-setup.exe
+#   bash app/scripts/store-update.sh 0.3.121 path/to/Hark-windows-x64-setup.exe
 # Needs MS_STORE_TENANT_ID, MS_STORE_CLIENT_ID, MS_STORE_CLIENT_SECRET and MS_STORE_SELLER_ID; without them it says so and stops,
 # successfully, before touching anything.
 # API reference for every Store call below: https://learn.microsoft.com/en-us/windows/apps/publish/store-submission-api
 set -euo pipefail
 
 version=${1:?version, like 0.3.121}
-file=${2:?path to Yogurt-windows-x64-setup.exe}
+file=${2:?path to Hark-windows-x64-setup.exe}
 
 for v in MS_STORE_TENANT_ID MS_STORE_CLIENT_ID MS_STORE_CLIENT_SECRET MS_STORE_SELLER_ID; do
   if [ -z "${!v:-}" ]; then echo "::notice::Microsoft Store update skipped: secrets not set"; exit 0; fi
@@ -20,7 +20,7 @@ product=abd8b3ab-d6b8-4283-ae76-47a1b11203ac # Partner Center product id (Store 
 blob_base=${BLOB_BASE:-https://yogurtdownloads.blob.core.windows.net/releases}
 store_api=${STORE_API:-https://api.store.microsoft.com}
 login=${LOGIN_BASE:-https://login.microsoftonline.com}
-url="$blob_base/v$version/Yogurt-windows-x64-setup.exe"
+url="$blob_base/v$version/Hark-windows-x64-setup.exe"
 tmp=$(mktemp -d)
 
 # to stderr: it is often called inside $(...)
@@ -101,4 +101,4 @@ submission=$(echo "$submitted" | jq -r .responseData.submissionId)
 # Submission status polling API (GET .../submission/{submissionId}/status): certification can take more than a day,
 # so this only reports where it is now; Partner Center shows the rest
 state=$(api GET "/submission/v1/product/$product/submission/$submission/status" | jq -r .responseData.publishingStatus)
-echo "::notice::Submitted Yogurt $version to the Microsoft Store (submission $submission, $state). Certification follows in Partner Center."
+echo "::notice::Submitted Hark $version to the Microsoft Store (submission $submission, $state). Certification follows in Partner Center."

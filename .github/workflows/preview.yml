@@ -39,11 +39,11 @@ jobs:
           - os: windows-latest
             platform: --win
             unpacked: win-unpacked
-            files: app/dist/Yogurt-windows-*.exe
+            files: app/dist/Hark-windows-*.exe
           - os: ubuntu-22.04
             platform: --linux
             unpacked: linux-unpacked
-            files: app/dist/Yogurt-linux-*.AppImage
+            files: app/dist/Hark-linux-*.AppImage
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     # Azure trusts sign-in tokens from this repository's signing environment only (managed identity yogurt-github-signing)
@@ -145,32 +145,32 @@ jobs:
         if: runner.os == 'Windows' && env.SIGNED == 'true'
         shell: pwsh
         run: |
-          foreach ($f in @('app/dist/Yogurt-windows-x64.exe', 'app/dist/win-unpacked/Yogurt.exe')) {
+          foreach ($f in @('app/dist/Hark-windows-x64.exe', 'app/dist/win-unpacked/Hark.exe')) {
             $s = Get-AuthenticodeSignature $f
             Write-Host "$f : $($s.Status) $($s.SignerCertificate.Subject)"
             if ($s.Status -ne 'Valid') { throw "$f is not signed: $($s.Status)" }
           }
-          # every program and library Yogurt ships is signed: Code Integrity blocks an unsigned one from loading (#99).
-          # Yogurt's own helpers must be; anything else unsigned is listed, so it can be added
+          # every program and library Hark ships is signed: Code Integrity blocks an unsigned one from loading (#99).
+          # Hark's own helpers must be; anything else unsigned is listed, so it can be added
           $all = Get-ChildItem app/dist/win-unpacked -Recurse -File -Include *.exe,*.dll,*.node
           $unsigned = $all | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' }
           Write-Host "signed $($all.Count - $unsigned.Count) of $($all.Count) programs and libraries"
           $unsigned | ForEach-Object { Write-Host "::warning::not signed: $($_.FullName)" }
           $ours = $unsigned | Where-Object { $_.FullName -match '\\resources\\bin\\' }
-          if ($ours) { throw "Yogurt's own helpers are not all signed: $($ours.Name -join ', ')" }
+          if ($ours) { throw "Hark's own helpers are not all signed: $($ours.Name -join ', ')" }
       # and so is every program file inside the installer: the uninstaller, and the small libraries the installer and
       # the uninstaller carry for their own use (scripts/sign-installer-helpers.cjs signs those). Microsoft's Store
       # policy 10.2.9 wants all of them signed, so a release stops here if one is not
       - name: Check inside the installer
         if: runner.os == 'Windows' && env.SIGNED == 'true'
-        run: node app/scripts/installer-signed-check.mjs app/dist/Yogurt-windows-x64.exe
+        run: node app/scripts/installer-signed-check.mjs app/dist/Hark-windows-x64.exe
       # a release also carries a website-only copy of the installer under its own name, so GitHub's download counts tell
       # new installs (the website's links) from updates (latest.yml / latest-linux.yml keep the plain name; never change it)
       - name: Website copy (release)
         if: inputs.release
         run: |
-          if [ "$RUNNER_OS" = Windows ]; then from=Yogurt-windows-x64.exe; to=Yogurt-windows-x64-setup.exe
-          else from=Yogurt-linux-x86_64.AppImage; to=Yogurt-linux-x86_64-setup.AppImage; fi
+          if [ "$RUNNER_OS" = Windows ]; then from=Hark-windows-x64.exe; to=Hark-windows-x64-setup.exe
+          else from=Hark-linux-x86_64.AppImage; to=Hark-linux-x86_64-setup.AppImage; fi
           cp "app/dist/$from" "app/dist/$to"
           cmp "app/dist/$from" "app/dist/$to"
           if grep -q -- "$to" app/dist/latest*.yml; then echo "::error::latest*.yml must name $from, not $to"; exit 1; fi
@@ -202,13 +202,13 @@ jobs:
       - name: Install it
         run: |
           if [ "$RUNNER_OS" = Windows ]; then
-            # one-click, per user: %LOCALAPPDATA%\Programs\Yogurt, as on a person's PC
-            ./app/dist/Yogurt-windows-x64.exe //S
-            dir="$LOCALAPPDATA/Programs/Yogurt/resources"
+            # one-click, per user: %LOCALAPPDATA%\Programs\Hark, as on a person's PC
+            ./app/dist/Hark-windows-x64.exe //S
+            dir="$LOCALAPPDATA/Programs/Hark/resources"
             for i in $(seq 1 60); do [ -f "$dir/bin/yogurt-audio.exe" ] && break; sleep 2; done
           else
             mkdir -p "$RUNNER_TEMP/appimage" && cd "$RUNNER_TEMP/appimage"
-            "$GITHUB_WORKSPACE"/app/dist/Yogurt-linux-x86_64.AppImage --appimage-extract >/dev/null
+            "$GITHUB_WORKSPACE"/app/dist/Hark-linux-x86_64.AppImage --appimage-extract >/dev/null
             dir="$RUNNER_TEMP/appimage/squashfs-root/resources"
           fi
           ls -la "$dir/bin"

@@ -1,4 +1,4 @@
-// A tiny desktop stand-in for YogurtKit's interop tests: runs the pairing exchange and then Noise KK echo
+// A tiny desktop stand-in for HarkKit's interop tests: runs the pairing exchange and then Noise KK echo
 // sessions with the real companion crypto from src/main/companion.
 //   node app/scripts/companion-peer.mjs desktop <port> [code]
 // Prints JSON lines: {"listening": port}, then {"paired": {isk, phoneKey, desktopKey}} or {"pairFail": reason}.

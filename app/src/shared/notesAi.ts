@@ -22,7 +22,7 @@ export type NotesAiResult = { ok: true; localBytes: number } | { ok: false; erro
 
 /** La cuenta corporativa: la única dirección que Hark ofrece como preset, para que nadie la escriba a mano. */
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1'
-export const isOpenRouter = (url?: string): boolean => !!url && serverAddress(url) === OPENROUTER_URL
+export const isOpenRouter = (url?: string): boolean => { try { return new URL(url ?? '').hostname === 'openrouter.ai' } catch { return false } }
 
 /** where Ollama and LM Studio answer on this computer, the OpenAI way */
 export const LOCAL_SERVERS = { ollama: 'http://127.0.0.1:11434/v1', lmstudio: 'http://127.0.0.1:1234/v1' } as const

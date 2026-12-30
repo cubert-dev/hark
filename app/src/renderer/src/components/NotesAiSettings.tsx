@@ -138,26 +138,23 @@ export function NotesAiSettings() {
             onValueChange={model => { setSaid(undefined); setDraft({ ...pick, model }) }} items={[...new Set([...(pick.model ? [pick.model] : []), ...models])].map(m => ({ value: m, label: m }))} />}
         </div>}
         {pick.kind === 'server' && <>
-          {/* La cuenta de la empresa se elige aquí; la dirección queda fija para que nadie la escriba. */}
+          {/* OpenRouter es la cuenta de la empresa: el botón rellena su dirección, para que nadie la escriba. */}
           <div className="settings-row">
             <div className="settings-row-copy">
-              <SettingsLabel>{t('Server')}</SettingsLabel>
-              <p className="settings-description">{t('OpenRouter uses your company’s account key. Another server takes its address and an optional key.')}</p>
+              <p className="settings-description">{t('Any server with an OpenAI-style API, like Ollama, LM Studio or OpenRouter.')}</p>
             </div>
             <SettingsActions className="settings-row-actions">
               <button type="button" data-testid="notes-ai-preset-openrouter" className="workspace-button settings-action" aria-pressed={isOpenRouter(pick.url)} disabled={busy}
-                onClick={() => { setSaid(undefined); setDraft({ ...pick, url: OPENROUTER_URL }) }}>{t('OpenRouter')}</button>
-              <button type="button" data-testid="notes-ai-preset-other" className="workspace-button settings-action" aria-pressed={!isOpenRouter(pick.url)} disabled={busy}
-                onClick={() => { setSaid(undefined); setDraft({ ...pick, url: '' }) }}>{t('Another server')}</button>
+                onClick={() => { setSaid(undefined); setDraft({ ...pick, url: OPENROUTER_URL }); void listModels() }}>OpenRouter</button>
             </SettingsActions>
           </div>
-          {!isOpenRouter(pick.url) && <div className="settings-row">
+          <div className="settings-row">
             <label htmlFor={field('url')} className="settings-row-copy settings-label">{t('Address')}</label>
             <input id={field('url')} data-testid="notes-ai-url" className="settings-name-field notes-ai-field" type="url" inputMode="url" autoComplete="off" spellCheck={false} disabled={busy}
-              placeholder="http://localhost:8080/v1" value={pick.url ?? ''} onChange={e => { setSaid(undefined); setDraft({ ...pick, url: e.target.value }) }} />
-          </div>}
+              placeholder="https://openrouter.ai/api/v1" value={pick.url ?? ''} onChange={e => { setSaid(undefined); setDraft({ ...pick, url: e.target.value }) }} />
+          </div>
           <div className="settings-row">
-            <label htmlFor={field('key')} className="settings-row-copy settings-label">{isOpenRouter(pick.url) ? t('API key') : t('Key (optional)')}</label>
+            <label htmlFor={field('key')} className="settings-row-copy settings-label">{t('Key (optional)')}</label>
             <input id={field('key')} data-testid="notes-ai-key" className="settings-name-field notes-ai-field" type="password" autoComplete="off" spellCheck={false} disabled={busy}
               placeholder={current?.hasKey && url === current.url ? '••••••••' : ''} value={key} onChange={e => { setSaid(undefined); setKey(e.target.value) }} onBlur={listModels} />
           </div>

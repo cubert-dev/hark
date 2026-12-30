@@ -4,27 +4,27 @@ import { linkInArgs, linkRoute, linkedMeeting, meetingLink, registersLinks } fro
 const ID = '3f2b8c1e-5a47-4d09-9c1b-7e2a6f0d4b11'
 
 describe('a link to a meeting', () => {
-  it('is yogurt://meeting/<id>, and reads back to the same id', () => {
-    expect(meetingLink(ID)).toBe(`yogurt://meeting/${ID}`)
+  it('is hark://meeting/<id>, and reads back to the same id', () => {
+    expect(meetingLink(ID)).toBe(`hark://meeting/${ID}`)
     expect(linkedMeeting(meetingLink(ID))).toBe(ID)
     // an uploaded file's meeting has a token for an id, not a UUID
-    expect(linkedMeeting('yogurt://meeting/aB3_x-9')).toBe('aB3_x-9')
+    expect(linkedMeeting('hark://meeting/aB3_x-9')).toBe('aB3_x-9')
   })
 
   it('names no meeting when it is anything but exactly that', () => {
     for (const link of [
-      '', 'yogurt:', 'yogurt://', 'yogurt://meeting', 'yogurt://meeting/', `yogurt:meeting/${ID}`, `yogurt:/meeting/${ID}`, `yogurt:///meeting/${ID}`,
+      '', 'yogurt:', 'hark://', 'hark://meeting', 'hark://meeting/', `yogurt:meeting/${ID}`, `yogurt:/meeting/${ID}`, `hark:///meeting/${ID}`,
       // other schemes, hosts and actions
-      `https://meeting/${ID}`, `file://meeting/${ID}`, `yogurt-audio://meeting/${ID}`, `YOGURT://meeting/${ID}`, `yogurt://Meeting/${ID}`,
-      `yogurt://note/${ID}`, `yogurt://settings`, `yogurt://record/${ID}`, `yogurt://meeting.evil.example/${ID}`, `yogurt://user:pw@meeting/${ID}`, `yogurt://meeting:80/${ID}`,
+      `https://meeting/${ID}`, `file://meeting/${ID}`, `yogurt-audio://meeting/${ID}`, `YOGURT://meeting/${ID}`, `hark://Meeting/${ID}`,
+      `hark://note/${ID}`, `hark://settings`, `hark://record/${ID}`, `hark://meeting.evil.example/${ID}`, `hark://user:pw@meeting/${ID}`, `hark://meeting:80/${ID}`,
       // more than an id
-      `yogurt://meeting/${ID}/`, `yogurt://meeting/${ID}/delete`, `yogurt://meeting//${ID}`, `yogurt://meeting/${ID}?record=1`, `yogurt://meeting/${ID}#stop`,
-      `yogurt://meeting/${ID} --hidden`, ` yogurt://meeting/${ID}`, `yogurt://meeting/${ID}\n`, `yogurt://meeting/${ID}\0`,
+      `hark://meeting/${ID}/`, `hark://meeting/${ID}/delete`, `hark://meeting//${ID}`, `hark://meeting/${ID}?record=1`, `hark://meeting/${ID}#stop`,
+      `hark://meeting/${ID} --hidden`, ` hark://meeting/${ID}`, `hark://meeting/${ID}\n`, `hark://meeting/${ID}\0`,
       // paths and encodings
-      'yogurt://meeting/..', 'yogurt://meeting/../settings', 'yogurt://meeting/..%2Fsettings', 'yogurt://meeting/%2e%2e', `yogurt://meeting/${ID}%00`, 'yogurt://meeting/a%20b',
-      'yogurt://meeting/a\\b', 'yogurt://meeting/a.b', 'yogurt://meeting/mötet', 'yogurt://meeting/<script>',
+      'hark://meeting/..', 'hark://meeting/../settings', 'hark://meeting/..%2Fsettings', 'hark://meeting/%2e%2e', `hark://meeting/${ID}%00`, 'hark://meeting/a%20b',
+      'hark://meeting/a\\b', 'hark://meeting/a.b', 'hark://meeting/mötet', 'hark://meeting/<script>',
       // too long for an id
-      `yogurt://meeting/${'a'.repeat(65)}`, `yogurt://meeting/${'a'.repeat(1_000_000)}`,
+      `hark://meeting/${'a'.repeat(65)}`, `hark://meeting/${'a'.repeat(1_000_000)}`,
     ]) expect(linkedMeeting(link), JSON.stringify(link.slice(0, 80))).toBeNull()
   })
 
@@ -32,22 +32,22 @@ describe('a link to a meeting', () => {
     const there = (id: string) => id === ID
     expect(linkRoute(meetingLink(ID), there)).toBe(`/note/${ID}`)
     expect(linkRoute(meetingLink('gone'), there)).toBe('')
-    expect(linkRoute('yogurt://settings', there)).toBe('')
-    expect(linkRoute(`yogurt://meeting/${ID}/../../settings`, there)).toBe('')
+    expect(linkRoute('hark://settings', there)).toBe('')
+    expect(linkRoute(`hark://meeting/${ID}/../../settings`, there)).toBe('')
     // a bad link is never looked up
-    expect(linkRoute('yogurt://meeting/../x', () => { throw new Error('looked up') })).toBe('')
+    expect(linkRoute('hark://meeting/../x', () => { throw new Error('looked up') })).toBe('')
   })
 
   it('is found among the arguments Windows and Linux start Hark with', () => {
     expect(linkInArgs(['C:\\Hark\\Hark.exe', meetingLink(ID)])).toBe(meetingLink(ID))
-    expect(linkInArgs(['/opt/yogurt', '--no-sandbox', 'yogurt://anything else'])).toBe('yogurt://anything else')
-    expect(linkInArgs(['/opt/yogurt', 'YOGURT://meeting/x'])).toBe('YOGURT://meeting/x')
-    expect(linkInArgs(['/opt/yogurt', '--hidden', '--started-by=ai-app'])).toBeUndefined()
-    expect(linkInArgs(['/opt/yogurt', '--url=yogurt://meeting/x', '/home/me/yogurt:notes'])).toBeUndefined()
+    expect(linkInArgs(['/opt/hark', '--no-sandbox', 'hark://anything else'])).toBe('hark://anything else')
+    expect(linkInArgs(['/opt/hark', 'HARK://meeting/x'])).toBe('HARK://meeting/x')
+    expect(linkInArgs(['/opt/hark', '--hidden', '--started-by=ai-app'])).toBeUndefined()
+    expect(linkInArgs(['/opt/hark', '--url=hark://meeting/x', '/home/me/yogurt:notes'])).toBeUndefined()
   })
 })
 
-describe('registering yogurt:// with the system', () => {
+describe('registering hark:// with the system', () => {
   const installed = { packaged: true, fake: false, profile: false, appImage: false }
   it('is done by the installed app on Windows and by the Linux AppImage; a Mac reads it from the app itself', () => {
     expect(registersLinks({ ...installed, platform: 'win32' })).toBe(true)

@@ -2,7 +2,7 @@
 # Electron for "pnpm dev:real" (scripts/dev.mjs has electron-vite run this in Electron's place): opens Electron the
 # way Finder does. A Mac asks for the microphone and the computer's sound in the name of the app that was opened.
 # Started from a terminal that is the terminal, and everything else run in that terminal could then listen too.
-# The settings Yogurt reads are handed over by name, whether or not the terminal's own come along, and what it
+# The settings Hark reads are handed over by name, whether or not the terminal's own come along, and what it
 # prints is only in its log (logs/main.log in the profile).
 app=$(cd "$(dirname "$0")/.." && pwd)
 # Ctrl-C ends this script, which Electron is no child of, so Electron is asked to quit. It is found by its command

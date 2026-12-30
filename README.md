@@ -60,11 +60,21 @@ cd app && python3 scripts/hark-icons.py build/hark-icono-1024.png
 - Identidad, preset de OpenRouter y paleta de la marca: implementados (`openspec/changes/hark-bootstrap`
   y `openspec/changes/hark-palette-tokens`).
 - Builds de macOS/Windows en GitHub Actions: pendientes de correr (ver `openspec/changes/`).
-- Pendientes conocidos: versión plana del ícono para 16–22 px, decisión sobre los degradados
-  decorativos del orbe y sobre Compartir enlaces (sube a servidores de Frigade).
+- Pendientes conocidos: versión plana del ícono para 16–22 px y los enlaces de la comunidad (Discord,
+  TestFlight) que aún apuntan al proyecto original.
 
 La documentación del proyecto vive en [`openspec/`](openspec/): `openspec list` muestra los cambios
 abiertos y `openspec/specs/` lo que el sistema ya garantiza.
+
+**Distribución sin firma**: los instaladores no van firmados ni notarizados. macOS 15+ pide "Abrir
+igualmente" en Ajustes → Privacidad y Seguridad (el clic derecho ya no sirve desde Sequoia) y Windows
+muestra SmartScreen, salvo que Smart App Control esté encendido, que bloquea apps sin firma sin opción de
+continuar.
+
+## Créditos de terceros
+
+La app incluye o descarga componentes con sus propias licencias, listadas en
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): `whisper.cpp`, Silero VAD, TitaNet Large (NVIDIA, CC BY 4.0) para separar voces, `sherpa-onnx` y ONNX Runtime, libopus y WebRTC AEC3.
 
 ## Licencia y marcas
 

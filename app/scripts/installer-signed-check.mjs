@@ -1,7 +1,7 @@
 // Every program file inside a Windows installer is signed (Microsoft's Store policy 10.2.9): the app's files, the
 // uninstaller, and the small libraries the installer and the uninstaller carry for their own use (NSIS plugins, which
 // scripts/sign-installer-helpers.cjs signs). The installer is unpacked with 7-Zip, never run, so this works on any system:
-//   node scripts/installer-signed-check.mjs dist/Yogurt-windows-x64.exe
+//   node scripts/installer-signed-check.mjs dist/Hark-windows-x64.exe
 // It says which files carry a signature, not whose: Windows checks that part (preview.yml, Get-AuthenticodeSignature).
 import { execFileSync } from 'node:child_process'
 import { closeSync, mkdtempSync, openSync, readdirSync, readSync, rmSync, statSync } from 'node:fs'

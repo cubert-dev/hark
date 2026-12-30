@@ -19,7 +19,7 @@ test('The corner button opens the approved menu by keyboard without a restart it
   const { app, page } = await launch()
   try {
     const button = page.getByRole('button', { name: 'Help and settings' })
-    const menu = page.getByRole('menu', { name: 'Yogurt menu' })
+    const menu = page.getByRole('menu', { name: 'Hark menu' })
     const restart = page.getByTestId('update-restart')
     await expect(restart).toHaveAccessibleName('Restart to update')
     await expect(restart).toBeEnabled()
@@ -303,7 +303,7 @@ for (const failure of ['false', 'reject'] as const) test(`keeps the update ready
     for (let attempt = 0; attempt < 2; attempt++) {
       await restart.click()
       await expect(restart).toBeEnabled()
-      await expect(error).toHaveText(["Yogurt couldn't restart."])
+      await expect(error).toHaveText(["Hark couldn't restart."])
       await expect(error).toBeVisible()
       await expect(page.locator('.sidebar-update')).toHaveText('Restart to update')
       await expect(restart.locator('svg')).toHaveAttribute('data-icon', 'ArrowLeft')
